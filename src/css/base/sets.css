@@ -8,5 +8,9 @@
 
   [data-set] {
     padding-block: var(--sj-space-lg);
+
+    @media (width >= 1024px) {
+      padding-block: var(--sj-space-xl);
+    }
   }
 }

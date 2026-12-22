@@ -71,8 +71,10 @@ Variables you can set:
 
 - **Colors:** `--sj-color-primary`, `-text`, `-text-muted`, `-bg`, `-surface`, `-border`, `-link`, `-link-hover` and `-focus`, plus `-inverse-bg` for bands
 - **Fonts:** `--sj-font-body`, `--sj-font-heading`, `--sj-font-mono`
-- **Type:** `--sj-font-size` (1.1rem) plus small, large and h1 to h6 sizes, two weights and two line heights
-- **Spacing:** `--sj-space-md` and `--sj-space-lg`
+- **Type:** `--sj-font-size-base` (1.1rem), `-sm` and `-h1` to `-h6`, two weights, and `--sj-line-height-body` and `-heading`
+- **Spacing:** `--sj-space-sm`, `-md`, `-lg` and `-xl` (0.5, 1, 2 and 4rem)
+- **Focus ring:** `--sj-focus-width` and `--sj-focus-offset`
+- **Components:** `--sj-card-padding` and `--sj-card-radius`. Set these on the component, not `:root`: `[data-card] { --sj-card-radius: 0; }`
 - **Layout:** `--sj-radius`, `--sj-measure` (the longest line of prose, 65ch), plus the content widths below
 
 ## Accessibility

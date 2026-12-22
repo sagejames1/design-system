@@ -1,9 +1,9 @@
 @layer base {
   body {
     font-family: var(--sj-font-body);
-    font-size: var(--sj-font-size);
+    font-size: var(--sj-font-size-base);
     font-weight: var(--sj-font-weight-normal);
-    line-height: var(--sj-line-height);
+    line-height: var(--sj-line-height-body);
     /* A word too long for its column, such as a heading at 200% text, wraps instead of spilling out */
     overflow-wrap: break-word;
     color: var(--sj-color-text);
@@ -84,8 +84,8 @@
 
   /* Visible keyboard focus (WCAG 2.4.7, 2.4.13) */
   :focus-visible {
-    outline: 3px solid var(--sj-color-focus);
-    outline-offset: 2px;
+    outline: var(--sj-focus-width) solid var(--sj-color-focus);
+    outline-offset: var(--sj-focus-offset);
   }
 
   small {

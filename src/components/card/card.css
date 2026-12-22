@@ -1,9 +1,17 @@
 @layer components {
   [data-card] {
-    padding: var(--sj-space-lg);
+    /* Component tokens: a brand can set them on [data-card] */
+    --sj-card-padding: clamp(var(--sj-space-md), 5cqi, var(--sj-space-lg));
+    --sj-card-radius: var(--sj-radius);
+
+    padding: var(--sj-card-padding);
     background-color: var(--sj-color-surface);
     border: 1px solid var(--sj-color-border);
-    border-radius: var(--sj-radius);
+    border-radius: var(--sj-card-radius);
+
+    > :first-child:is(h2, h3, h4, h5, h6) {
+      margin-block-end: var(--sj-space-sm);
+    }
 
     > :last-child {
       margin-block-end: 0;

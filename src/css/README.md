@@ -54,10 +54,10 @@ Do not put set or component CSS in `base/`. A CSS file that no `.jsx` imports do
 - Take every color, font, size and spacing value from an `--sj-*` variable in `base/tokens.css`. Do not hard-code colors, and do not use a fixed gray for text. Use `--sj-color-text` and `--sj-color-text-muted`, which a brand and the color scheme can change.
 - Color tokens are `light-dark(light, dark)` values. Write new ones that way, and never add a `prefers-color-scheme` block for colors. To change the theme of a region, set `data-color-scheme` on it in the markup.
 - Check a variable exists before you use it. A misspelled `var()` fails silently: `grep -rn -e '--sj-font-size-h4:' src/css`.
-- Do not create a `:root` block or new custom properties in a set or component file.
+- Do not create a `:root` block in a set or component file. A component may declare its own tokens, named `--sj-<component>-*`, on its scope selector, with a global token as the default: `--sj-card-padding: var(--sj-space-lg)`. Brands override them on the same selector.
 - When you set a heading's size, use the matching `--sj-font-size-h1` to `-h6` variable. The scale has six levels.
 - Paragraphs stop at `--sj-measure`, about 65 characters, because longer lines are hard to read. Do not widen them.
-- Spacing and sizes are `rem`. Reuse `--sj-space-md` and `--sj-space-lg` before adding a step. Use `px` only for borders, outlines, radii and queries.
+- Spacing and sizes are `rem`. Reuse `--sj-space-sm`, `-md`, `-lg` and `-xl` before adding a step. Use `px` only for borders, outlines, radii and queries.
 
 ### Responsive layout
 
@@ -100,7 +100,7 @@ Prettier formats CSS, but it only formats. No linter reads the CSS, so these rul
 - logical properties only, and queries in range syntax, nested in the rule they change, small screens first
 - selectors scoped to `[data-set]` or `[data-<component>]`, no invented classes and no BEM
 - no `!important`, and no selectors for markup that no component outputs
-- no `:root` blocks in set or component files
+- no `:root` blocks in set or component files, and component tokens named `--sj-<component>-*`
 - reduced motion, forced colors and print handled where they apply
 
 The tests catch some of the results: too little contrast, sideways scrolling and overflow, and, through the screenshot tests, a misspelled variable or a hard-coded value that changes how a set looks. ESLint checks the `.jsx` files for hooks, keys and accessibility rules such as `alt` text.

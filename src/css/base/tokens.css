@@ -22,25 +22,31 @@
     --sj-font-heading: Georgia, "Times New Roman", serif;
     --sj-font-mono: ui-monospace, Menlo, Consolas, monospace;
 
-    /* Font sizes */
-    --sj-font-size: 1.1rem;
+    /* Font sizes: body text, small print, and one step per heading level, none below the body size */
+    --sj-font-size-base: 1.1rem;
     --sj-font-size-sm: 0.9rem;
     --sj-font-size-h1: 2.5rem;
     --sj-font-size-h2: 2rem;
-    --sj-font-size-h3: 1.5rem;
-    --sj-font-size-h4: 1.25rem;
-    --sj-font-size-h5: 1.1rem;
-    --sj-font-size-h6: 0.9rem;
+    --sj-font-size-h3: 1.6rem;
+    --sj-font-size-h4: 1.35rem;
+    --sj-font-size-h5: 1.2rem;
+    --sj-font-size-h6: 1.1rem;
 
-    /* Font weights and line height */
+    /* Font weights and line heights */
     --sj-font-weight-normal: 400;
     --sj-font-weight-bold: 700;
-    --sj-line-height: 1.6;
+    --sj-line-height-body: 1.6;
     --sj-line-height-heading: 1.2;
 
     /* Spacing */
+    --sj-space-sm: 0.5rem;
     --sj-space-md: 1rem;
     --sj-space-lg: 2rem;
+    --sj-space-xl: 4rem;
+
+    /* Focus ring */
+    --sj-focus-width: 3px;
+    --sj-focus-offset: 2px;
 
     /* Layout */
     --sj-radius: 6px;
