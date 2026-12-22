@@ -17,7 +17,7 @@ A page is an array of sections. Every section has:
 | `intro` | `text`: a paragraph |
 | `headings` | `items`: `[{ level: 1 to 6, text }]` |
 | `text` | `paragraphs`: a list of paragraphs, each a list of runs. A run is a string, `{ link: { href, label } }`, `{ code }` or `{ small }` |
-| `widths` | `items`: `[{ size: "narrow" \| "base" \| "full", title, text }]` |
+| `widths` | `items`: `[{ size: "narrow" \| "base" \| "full", title, text, link?: { href, label } }]` |
 | `cards` | `items`: `[{ title, text, link?: { href, label } }]` |
 
 ## Rules

@@ -15,6 +15,13 @@
     background-color: var(--sj-color-bg);
   }
 
+  /* A band repaints its own text and background, so the colors it inherits do not leak in */
+  [data-color-scheme="inverse"] {
+    color-scheme: dark;
+    color: var(--sj-color-text);
+    background-color: var(--sj-color-inverse-bg);
+  }
+
   h1,
   h2,
   h3,

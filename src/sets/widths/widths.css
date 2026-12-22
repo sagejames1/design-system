@@ -5,7 +5,10 @@
 
     .content-full {
       padding-block: var(--sj-space-lg);
-      background-color: var(--sj-color-primary);
+
+      p:last-child {
+        margin-block-end: 0;
+      }
     }
   }
 }

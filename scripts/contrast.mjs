@@ -42,30 +42,33 @@ function apca(text, background) {
   return s > -0.1 ? 0 : (s + 0.027) * 100;
 }
 
-// Split a stylesheet into its `:root` colors and its dark-mode colors
-function readColors(path) {
-  const css = readFileSync(path, "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
-  const start = css.search(/@media\s*\(\s*prefers-color-scheme:\s*dark\s*\)\s*\{/);
-  let root = css;
-  let dark = "";
-  if (start !== -1) {
-    let depth = 0;
-    let end = css.indexOf("{", start);
-    for (let i = end; i < css.length; i++) {
-      if (css[i] === "{") depth++;
-      if (css[i] === "}" && --depth === 0) {
-        end = i;
-        break;
-      }
+// Cut the first block that starts with `pattern` out of `css`
+function cut(css, pattern) {
+  const start = css.search(pattern);
+  if (start === -1) return [css, ""];
+  let depth = 0;
+  let end = css.indexOf("{", start);
+  for (let i = end; i < css.length; i++) {
+    if (css[i] === "{") depth++;
+    if (css[i] === "}" && --depth === 0) {
+      end = i;
+      break;
     }
-    dark = css.slice(start, end + 1);
-    root = css.slice(0, start) + css.slice(end + 1);
   }
+  return [css.slice(0, start) + css.slice(end + 1), css.slice(start, end + 1)];
+}
+
+// Split a stylesheet into its `:root` colors, its dark-mode colors and its inverse band colors
+function readColors(path) {
+  let css = readFileSync(path, "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+  let dark, inverse;
+  [css, dark] = cut(css, /@media\s*\(\s*prefers-color-scheme:\s*dark\s*\)\s*\{/);
+  [css, inverse] = cut(css, /\[data-color-scheme="inverse"\]\s*\{/);
   const read = (text) =>
     Object.fromEntries(
       [...text.matchAll(/--sj-color-([a-z-]+)\s*:\s*([^;]+);/g)].map(([, name, value]) => [name, value.trim()]),
     );
-  return { root: read(root), dark: read(dark) };
+  return { root: read(css), dark: read(dark), inverse: read(inverse) };
 }
 
 const normalize = (value, colors, seen = []) => {
@@ -82,12 +85,14 @@ const normalize = (value, colors, seen = []) => {
 
 const defaults = readColors(TOKENS);
 const brandPath = process.argv[2];
-const brand = brandPath ? readColors(brandPath) : { root: {}, dark: {} };
+const brand = brandPath ? readColors(brandPath) : { root: {}, dark: {}, inverse: {} };
 
-// The cascade: tokens :root, tokens dark, then the brand's :root, then the brand's dark
+// The cascade: tokens :root, tokens dark, then the brand's :root, then the brand's dark.
+// An inverse band sets its own colors on top of the page's, in either theme.
 const themes = {
   light: { ...defaults.root, ...brand.root },
   dark: { ...defaults.root, ...defaults.dark, ...brand.root, ...brand.dark },
+  "inverse band": { ...defaults.root, ...brand.root, ...defaults.inverse, ...brand.inverse },
 };
 
 // kind: text needs 4.5:1 and Lc 75. ui (focus ring) needs 3:1 and Lc 45.
@@ -107,11 +112,19 @@ const pairs = [
   ["card border on bg", "border", "bg", "boundary"],
   ["card border on surface", "border", "surface", "boundary"],
 ];
+const bandPairs = [
+  ["text on band", "text", "inverse-bg", "text"],
+  ["muted text on band", "text-muted", "inverse-bg", "text"],
+  ["link on band", "link", "inverse-bg", "text"],
+  ["link hover on band", "link-hover", "inverse-bg", "text"],
+  ["focus ring on band", "focus", "inverse-bg", "ui"],
+  ["card border on band", "border", "inverse-bg", "boundary"],
+];
 
 let failures = 0;
 for (const [theme, colors] of Object.entries(themes)) {
   console.log(`\n${theme}${brandPath ? ` (with ${brandPath})` : ""}`);
-  for (const [label, fg, bg, kind] of pairs) {
+  for (const [label, fg, bg, kind] of theme === "inverse band" ? [...pairs, ...bandPairs] : pairs) {
     const [a, b] = [fg, bg].map((name) => (name in colors ? normalize(colors[name], colors) : null));
     if (!a || !b) {
       console.log(`  FAIL  ${label.padEnd(24)} could not read --sj-color-${!a ? fg : bg} as a hex color`);

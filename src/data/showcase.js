@@ -44,7 +44,12 @@ export const sections = [
     items: [
       { size: "narrow", title: "Narrow", text: "Best for long reading." },
       { size: "base", title: "Base", text: "The default width. Every set uses it." },
-      { size: "full", title: "Full", text: "Edge to edge, for background colors. The content inside still uses base." },
+      {
+        size: "full",
+        title: "Full",
+        text: "Edge to edge, for background bands. The band uses the inverse color scheme, and the content inside still uses base.",
+        link: { href: "#cards", label: "A link on the band, going to the cards" },
+      },
     ],
   },
   {

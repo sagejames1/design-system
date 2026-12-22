@@ -13,6 +13,7 @@
   --sj-color-link: var(--sj-color-primary);
   --sj-color-link-hover: #1e3a8a;
   --sj-color-focus: var(--sj-color-primary);
+  --sj-color-inverse-bg: #172554;
 
   /* Fonts */
   --sj-font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -66,4 +67,20 @@
 
     color-scheme: dark;
   }
+}
+
+/* ==========================================================================
+   Inverse bands: dark-theme colors on --sj-color-inverse-bg, in both themes
+   ========================================================================== */
+
+[data-color-scheme="inverse"] {
+  --sj-color-primary: #bfdbfe;
+  --sj-color-text: #f3f4f6;
+  --sj-color-text-muted: #cbd5e1;
+  --sj-color-bg: #111827;
+  --sj-color-surface: #1f2937;
+  --sj-color-border: #7c8594;
+  --sj-color-link: var(--sj-color-primary);
+  --sj-color-link-hover: #eff6ff;
+  --sj-color-focus: var(--sj-color-primary);
 }

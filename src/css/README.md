@@ -59,7 +59,7 @@ Things that catch people out:
 
 - **An element cannot query itself.** A set's query container is `.content-width`. `@container` rules work on elements inside it, not on `.content-width` or the `<section>`. To change the top-level layout of a set, add an inner `<div>` and style `.content-width > div`.
 - **Do not add outer margin or padding to a set.** `base/sets.css` gives every `[data-set]` its vertical padding.
-- **`.content-full` is only for background colors.** Put its content in a `.content-base`.
+- **`.content-full` is only for background bands.** Put its content in a `.content-base`, and color the band with `data-color-scheme="inverse"`, not a background color of its own.
 - **Base styles add margins** to headings, paragraphs and lists. Reset the ones you do not want.
 - **Do not limit the width of a full-width element**, such as with `max-inline-size`, or its background gets cut off. Limit the content inside it.
 - **Nothing may scroll sideways at 320px.** Use `minmax(0, 1fr)` in grids, and `overflow-wrap` where long content could push a column wider.

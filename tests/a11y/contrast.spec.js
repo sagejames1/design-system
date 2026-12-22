@@ -10,6 +10,7 @@ import { apcaLc, apcaTextMinimum, contrastRatio, hex, openShowcase, wcagTextMini
 //   border*                       boundaries of UI components
 //   focus*                        focus indicators
 //   anything else                 text (body, muted, links, primary, accents)
+// inverse-* tokens belong to bands ([data-color-scheme="inverse"]), so they are checked only inside one.
 const ROLES = {
   // WCAG 1.4.3: 4.5:1. APCA: Lc 75, the minimum for body text
   text: { ratio: 4.5, lc: 75 },
@@ -26,18 +27,29 @@ function roleOf(name) {
   return "text";
 }
 
-// Every foreground token on every background token, in the current color scheme and brand
+// The page in the current color scheme, and an inverse band inside it
+const REGIONS = [
+  { label: "page", scheme: null },
+  { label: "inverse band", scheme: "inverse" },
+];
+
+// Every foreground token on every background token that can sit under it, in the current color scheme and brand
 async function tokenPairs(page) {
-  const tokens = await page.evaluate(() => window.a11y.colorTokens());
-  const names = Object.keys(tokens);
-  const backgrounds = names.filter((n) => roleOf(n) === "background");
-  expect(backgrounds.length, "no --sj-color-bg or --sj-color-surface tokens found").toBeGreaterThan(0);
-  return names
-    .filter((n) => roleOf(n) !== "background")
-    .flatMap((fg) => backgrounds.map((bg) => {
+  const pairs = [];
+  for (const region of REGIONS) {
+    const tokens = await page.evaluate((scheme) => window.a11y.colorTokens(scheme), region.scheme);
+    const names = Object.keys(tokens).filter((n) => region.scheme === "inverse" || !n.startsWith("inverse-"));
+    const backgrounds = names.filter((n) => roleOf(n) === "background");
+    expect(backgrounds.length, "no --sj-color-bg or --sj-color-surface tokens found").toBeGreaterThan(0);
+    for (const fg of names.filter((n) => roleOf(n) !== "background")) {
       const role = roleOf(fg);
-      return { ...ROLES[role], fg: tokens[fg], bg: tokens[bg], label: `--sj-color-${fg} ${hex(tokens[fg])} (${role}) on --sj-color-${bg} ${hex(tokens[bg])}` };
-    }));
+      for (const bg of backgrounds) {
+        const label = `${region.label}: --sj-color-${fg} ${hex(tokens[fg])} (${role}) on --sj-color-${bg} ${hex(tokens[bg])}`;
+        pairs.push({ ...ROLES[role], fg: tokens[fg], bg: tokens[bg], label });
+      }
+    }
+  }
+  return pairs;
 }
 
 test.beforeEach(async ({ page }) => {

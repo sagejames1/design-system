@@ -50,7 +50,7 @@ The brand file loads after the defaults, so its values win in both themes. A col
 
 Variables you can set:
 
-- **Colors:** `--sj-color-primary`, `-text`, `-text-muted`, `-bg`, `-surface`, `-border`, `-link`, `-link-hover` and `-focus`
+- **Colors:** `--sj-color-primary`, `-text`, `-text-muted`, `-bg`, `-surface`, `-border`, `-link`, `-link-hover` and `-focus`, plus `-inverse-bg` for bands
 - **Fonts:** `--sj-font-body`, `--sj-font-heading`, `--sj-font-mono`
 - **Type:** `--sj-font-size` (1.1rem) plus small, large and h1 to h6 sizes, two weights and two line heights
 - **Spacing:** `--sj-space-md` and `--sj-space-lg`
@@ -79,7 +79,7 @@ The tests use Playwright and axe-core on the built showcase page, for every bran
 New work is covered without editing the tests, as long as it follows the conventions:
 
 - Every folder in `src/sets` and `src/components` must appear on the showcase page. Add a section to `src/data/showcase.js` for a new set, and render each component with a `data-<folder>` attribute, like `data-card`.
-- Every `--sj-color-*` token is checked against every background token in both themes. The name sets its role: `bg`, `surface`, `surface-*` and `*-bg` are backgrounds, `border*` are borders, `focus*` are focus rings, and everything else is text.
+- Every `--sj-color-*` token is checked against every background token in both themes. The name sets its role: `bg`, `surface`, `surface-*` and `*-bg` are backgrounds, `border*` are borders, `focus*` are focus rings, and everything else is text. `inverse-*` tokens are checked only inside an inverse band.
 
 Automated tests can't judge everything, so still check new work with a screen reader and the keyboard.
 
@@ -105,7 +105,9 @@ Automated tests can't judge everything, so still check new work with a screen re
 | `.content-base` | 72rem, the default. `.content-width`, which every set uses, is the same width |
 | `.content-full` | 160rem, with no gutter |
 
-`.content-full` is for background colors. Put the content inside it in a `.content-base`.
+`.content-full` is for background bands. Put the content inside it in a `.content-base`.
+
+**Bands.** Give a band `data-color-scheme="inverse"`. It paints `--sj-color-inverse-bg`, a dark brand color, and everything inside it uses the dark-theme colors, so text, links, the focus ring and cards stay readable in both themes. Never paint a band with `--sj-color-primary`: links and the focus ring use that color and would disappear.
 
 Change the sizes with `--sj-content-narrow`, `--sj-content-base`, `--sj-content-full` and `--sj-content-gutter`.
 

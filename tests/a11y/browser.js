@@ -39,8 +39,9 @@ window.a11y = (() => {
     return `${set ? `[data-set="${set}"] ` : ""}<${el.localName}> "${text}"`;
   }
 
-  // Every --sj-color-* variable declared on :root, resolved through var() and the brand file
-  function colorTokens() {
+  // Every --sj-color-* variable declared on :root, resolved the way an element renders it,
+  // inside a [data-color-scheme] region when `scheme` is given
+  function colorTokens(scheme) {
     const names = new Set();
     const walk = (rules) => {
       for (const rule of rules) {
@@ -51,10 +52,18 @@ window.a11y = (() => {
       }
     };
     for (const sheet of document.styleSheets) walk(sheet.cssRules);
-    const root = getComputedStyle(document.documentElement);
-    return Object.fromEntries(
-      [...names].map((name) => [name.slice("--sj-color-".length), toRGBA(root.getPropertyValue(name).trim())]),
+    const region = document.body.appendChild(document.createElement("div"));
+    if (scheme) region.dataset.colorScheme = scheme;
+    const probe = region.appendChild(document.createElement("span"));
+    const tokens = Object.fromEntries(
+      [...names].map((name) => {
+        // background-color does not inherit, so an unresolvable token reads as transparent
+        probe.style.backgroundColor = `var(${name})`;
+        return [name.slice("--sj-color-".length), toRGBA(getComputedStyle(probe).backgroundColor)];
+      }),
     );
+    region.remove();
+    return tokens;
   }
 
   // Every visible element that directly holds text, with its rendered colors and type
