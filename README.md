@@ -36,7 +36,7 @@ src/
   data/showcase.js    the content for that page
   App.jsx
   main.jsx            imports the CSS and the brand (@brand), mounts React
-index.html            empty React shell
+index.html            empty React shell (pages render in the browser)
 scripts/contrast.mjs   color contrast check (npm run contrast)
 ```
 
@@ -104,6 +104,8 @@ Automated tests can't judge everything, so still check new work with a screen re
 - `card`: `<Card title="...">children</Card>` renders `<article data-card>`.
 - `button`: `<Button href variant>label</Button>` renders `<a data-button data-variant>`, a link styled as a button. Only `variant="secondary"` (outlined, in the link color) exists so far.
 - `section-header`: `<SectionHeader id title description action />` renders the `<h2>` (with the anchor `id`), an optional description and an optional action, shown as a secondary `Button`, inside `<header data-section-header>`. It renders nothing when it has nothing to show. Every set opens with it.
+
+**Pages** render in the browser today. Prerendering them to HTML at build time is recommended and waiting for a decision; see [src/pages/README.md](src/pages/README.md#rendering), which also lists the rules that keep components prerenderable.
 
 **Pages** render a list of sections from data. Each section has an `id` (also the section's anchor, like `#cards`), a `type` and its content. `src/sets/index.js` maps the `type` to a set, so adding a section type means adding a set and one line there. The data can come from a CMS later.
 
