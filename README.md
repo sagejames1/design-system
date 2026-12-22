@@ -55,9 +55,30 @@ Variables you can set:
 
 ## Accessibility
 
-The default colors meet WCAG 2 contrast (4.5:1 for text, 3:1 for UI) and APCA Lc 75 or higher for text, in both themes. The stylesheet also keeps link underlines, shows a 3px focus ring on `:focus-visible`, and uses `rem` units so text scales with the browser setting.
+The default colors meet WCAG 2 contrast (4.5:1 for text, 3:1 for UI) in both themes, and APCA Lc 75 or higher for text. The stylesheet also keeps link underlines, shows a 3px focus ring on `:focus-visible`, and uses `rem` units so text scales with the browser setting.
 
 Recheck contrast whenever a brand changes colors.
+
+### Accessibility tests
+
+```sh
+npx playwright install chromium   # once, downloads the test browser
+npm test                          # builds the site and runs the tests
+```
+
+The tests use Playwright and axe-core on the built showcase page, in light and dark mode, at desktop and phone sizes. CI runs them on every push and pull request (`.github/workflows/test.yml`). They fail on:
+
+- any axe violation of WCAG 2.0, 2.1 or 2.2 A/AA, or an axe best practice, on the whole page and on each set and component
+- a color token pair or rendered text below WCAG 2 contrast (4.5:1 text, 3:1 large text, borders and focus rings) or below its APCA Lc target (Lc 75 body text, 60/45 for larger text, 30 borders, 45 focus ring)
+- controls that Tab cannot reach in order, that lack a visible focus ring with contrast, or that are hidden behind other content when focused; target size comes from axe
+- vague link text, links in text without underlines, motion under `prefers-reduced-motion: reduce`, sideways scrolling at 320px wide, and content clipped at 200% text or with wider text spacing
+
+New work is covered without editing the tests, as long as it follows the conventions:
+
+- Every folder in `src/sets` and `src/components` must appear on the showcase page. Add a section to `src/data/showcase.js` for a new set, and render each component with a `data-<folder>` attribute, like `data-card`.
+- Every `--sj-color-*` token is checked against every background token in both themes. The name sets its role: `bg`, `surface`, `surface-*` and `*-bg` are backgrounds, `border*` are borders, `focus*` are focus rings, and everything else is text.
+
+Automated tests can't judge everything, so still check new work with a screen reader and the keyboard.
 
 ## Pages, sets and components
 
