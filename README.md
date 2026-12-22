@@ -7,7 +7,8 @@ A foundation for marketing sites. Colors, fonts and sizes are `--sj-*` CSS varia
 ```sh
 npm install
 npm run dev     # preview the showcase page
-npm run build   # production build in dist/
+npm run build   # every brand's site, prerendered to HTML, in dist/<brand>/
+npm run preview # serves the built site (BRAND=acme npm run preview for a brand)
 npm run typecheck  # checks the JSDoc types, such as the data shapes
 npm run lint    # ESLint, and Prettier formatting (npm run format fixes it)
 ```
@@ -39,9 +40,11 @@ src/
   pages/Page.jsx      renders a page's list of sections
   data/showcase.js    the content of the showcase page
   site.js             the active brand's pages and section types
+  entry-server.jsx    renders pages to HTML for the build
   App.jsx
   main.jsx            imports the CSS, mounts React
-index.html            empty React shell (pages render in the browser)
+index.html            the HTML template for every page
+scripts/build.mjs      prerenders each brand's site (npm run build)
 scripts/contrast.mjs   color contrast check (npm run contrast)
 scripts/contrast-rules.js contrast math and pair rules, shared with the tests
 ```
@@ -51,7 +54,7 @@ scripts/contrast-rules.js contrast math and pair rules, shared with the tests
 1. Copy `src/brands/default` to `src/brands/<name>`.
 2. In `theme.css`, set only the variables that differ from `src/css/base/tokens.css`.
 3. Write its pages in `content/`. [src/brands/README.md](src/brands/README.md) has the folder layout, including brand-local components.
-4. Run it with `BRAND=<name> npm run dev`. `BRAND=<name> npm run build` builds it to `dist-<name>/`. Without `BRAND`, the `default` brand is used.
+4. Run it with `BRAND=<name> npm run dev`. `npm run build` builds every brand into `dist/<brand>/`; `BRAND=<name> npm run build` builds one. Without `BRAND`, dev and preview use the `default` brand.
 
 `src/brands/acme` is a sample brand with real overrides: colors, the heading font and the radius. The tests run against every brand folder, in light and dark.
 
@@ -124,7 +127,7 @@ Automated tests can't judge everything, so still check new work with a screen re
 - `button`: `<Button href variant>label</Button>` renders `<a data-button data-variant>`, a link styled as a button. Only `variant="secondary"` (outlined, in the link color) exists so far.
 - `section-header`: `<SectionHeader id title description action />` renders the `<h2>` (with the anchor `id`), an optional description and an optional action, shown as a secondary `Button`, inside `<header data-section-header>`. It renders nothing when it has nothing to show. Every set opens with it.
 
-**Pages** render in the browser today. Prerendering them to HTML at build time is recommended and waiting for a decision; see [src/pages/README.md](src/pages/README.md#rendering), which also lists the rules that keep components prerenderable.
+**Pages** are prerendered to static HTML at build time, for each brand, and ship no JavaScript; see [src/pages/README.md](src/pages/README.md#rendering), which also lists the rules that keep components prerenderable.
 
 **Pages** render a list of sections from data. Each section has an `id` (also the section's anchor, like `#cards`), a `type` and its content. `src/sets/index.js` maps the `type` to a set, so adding a section type means adding a set and one line there. The data can come from a CMS later.
 

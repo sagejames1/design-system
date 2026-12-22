@@ -11,19 +11,15 @@ A page renders a list of sections. `Page.jsx` looks up each section's `type` in 
 
 ## Rendering
 
-**Today pages render only in the browser.** `index.html` ships an empty `<div id="root">`, and React fills it from a JavaScript bundle of about 70 kB gzipped. That is fine for the showcase.
+**Decision: pages are prerendered to HTML at build time, and ship no JavaScript.** `npm run build` builds every brand's site from the same code into `dist/<brand>/`, one `index.html` per page, so visitors, search engines and link previews get the full content from the HTML, and `#anchor` links work without JavaScript.
 
-**Recommendation: prerender real pages to HTML at build time.** This is a proposal waiting for a decision; nothing is built yet. The reasons:
+How it works: `scripts/build.mjs` runs a Vite client build for the CSS and the HTML template, then a Vite server build of `src/entry-server.jsx`, which renders each page in `src/site.js` with React's `prerender` from `react-dom/static`. The script writes each page into the template with its `title` and `description`, and removes the script tag. A console error while rendering, such as an unknown section type, fails the build.
 
-- Visitors see content before, and without, JavaScript, so first paint is faster on slow phones.
-- Search engines and link previews read the full page from the HTML.
-- `#anchor` links work natively, so the re-scroll workaround in `src/App.jsx` can go.
-- Marketing pages change when content is published, not per visitor, so a page can be built once and served as a static file.
-- It is cheap here: there is no data fetching, and React's `prerender` (from `react-dom/static`) with a small Vite server entry renders each page to a file. Pages without interactive parts can ship no client JavaScript at all.
+`npm run dev` still renders in the browser, through `src/main.jsx` and `src/App.jsx`, so edits show at once.
 
-The costs are a second build entry, a list of pages to render (a small router), and the rules below. The alternative is to keep the system a client-rendered showcase that real sites copy into their own framework, which a CMS such as Statamic would render anyway.
+No page has interactive parts yet, so no page ships JavaScript, and a test checks it. When a component needs the browser, such as a menu, give the pages that use it a small client entry that hydrates only that component, and keep every other page free of JavaScript.
 
-Either way, write components so they can prerender:
+Write components so they can prerender:
 
 - Render the same output from the same props. Do not read `window`, `document`, `localStorage` or the current time while rendering. Use `useEffect` for anything that needs the browser.
 - Make ids with `useId()`, not counters or random values, so server and browser agree.

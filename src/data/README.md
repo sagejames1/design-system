@@ -1,6 +1,6 @@
 # Data
 
-Page content as plain data. `showcase.js` drives the showcase page: every heading level, text style, content width and component. Brand pages live in `src/brands/<brand>/content/`, one file per page, each exporting `{ title, description, sections }`. A CMS can supply the same shapes later.
+Page content as plain data. `showcase.js` drives the showcase page: every heading level, text style, content width and component. Brand pages live in `src/brands/<brand>/content/`, one file per page, each exporting `{ title, description, sections }`; the build puts `title` and `description` in the page's `<title>` and meta description. A CMS can supply the same shapes later.
 
 ## Shape
 

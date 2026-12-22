@@ -1,21 +1,10 @@
 // @ts-check
-import { useEffect } from "react";
+// The page for a path, rendered in the browser by `npm run dev`. The build prerenders pages instead.
 import Page from "./pages/Page.jsx";
 import { pages } from "./site.js";
 
 /** @param {{ path: string }} props */
 export default function App({ path }) {
-  // The page renders after the browser has tried to jump to a #hash, so jump again
-  useEffect(() => {
-    let id;
-    try {
-      id = decodeURIComponent(window.location.hash.slice(1));
-    } catch {
-      return; // a malformed hash such as #%E0 is not an anchor on this page
-    }
-    if (id) document.getElementById(id)?.scrollIntoView();
-  }, []);
-
   const page = pages[path] ?? pages[`${path}/`];
   if (!page) {
     return (

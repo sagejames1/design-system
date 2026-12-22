@@ -2,13 +2,13 @@
 
 A foundation design system for marketing sites. A new brand is one CSS file. Read `README.md` for the overview.
 
-Stack: React 19, Vite 8, and plain CSS (cascade layers, native nesting, container queries) driven by `--sj-*` variables. No Tailwind, no TypeScript and no router. Accessibility tests run with Playwright and axe.
+Stack: React 19, Vite 8, and plain CSS (cascade layers, native nesting, container queries) driven by `--sj-*` variables. No Tailwind, no TypeScript and no router: pages are prerendered to static HTML, one site per brand. Accessibility tests run with Playwright and axe.
 
 ## Commands
 
 - `npm install`
 - `npm run dev` starts the showcase page. `BRAND=<name> npm run dev` shows another brand; `npm run build` takes `BRAND` too. Edits to CSS and `src/data/showcase.js` reload live.
-- `npm run build` must pass before you finish. Its output, `dist/`, is gitignored.
+- `npm run build` prerenders every brand's site into `dist/<brand>/`. It must pass before you finish, and it fails on any console error while rendering. `dist/` is gitignored.
 - `npm test` builds each brand's site and runs the accessibility tests (axe, contrast, keyboard, reflow) in light and dark. Run `npx playwright install --with-deps chromium webkit` once first. It must pass before you finish when you change anything the site or tests use. CI runs it on pushes that change `src/` (except READMEs), `tests/`, or the build and test config, and skips docs-only changes.
 - `npm run lint` runs ESLint and checks Prettier formatting. It must pass before you finish. `npm run format` fixes the formatting.
 - `npm run typecheck` checks the JSDoc types in files that start with `// @ts-check`. It must pass before you finish. Start new `.js` and `.jsx` files with `// @ts-check`.

@@ -1,7 +1,7 @@
 import { readdirSync } from "node:fs";
 import { defineConfig, devices } from "@playwright/test";
 
-// Accessibility and screenshot tests run against the production build of the showcase page.
+// Accessibility and screenshot tests run against the prerendered site of each brand.
 // Each project runs only what can differ there:
 //   light          every test, in desktop Chromium
 //   dark           tests tagged @scheme, which depend on the colors
@@ -63,6 +63,7 @@ export default defineConfig({
   webServer: [
     {
       command: `npm run build && npm run preview -- --port 4173 --strictPort --bypass-lock`,
+      env: { BRAND: "default" },
       url: url(0),
     },
     ...brands.map((brand, i) => ({

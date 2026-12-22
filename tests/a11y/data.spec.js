@@ -1,6 +1,6 @@
 // The showcase renders all of its data: no section or text run is dropped, and nothing logs an error.
 import { test, expect } from "@playwright/test";
-import { brandOf, openShowcase, showcaseSections } from "./support.js";
+import { brandOf, contentPaths, openShowcase, showcaseSections } from "./support.js";
 
 test("every showcase section renders, without console errors", async ({ page }) => {
   const errors = [];
@@ -13,10 +13,9 @@ test("every showcase section renders, without console errors", async ({ page }) 
   expect(errors).toEqual([]);
 });
 
-test("a malformed #hash in the address does not break the page", async ({ page }) => {
-  const errors = [];
-  page.on("pageerror", (error) => errors.push(error.message));
-  await page.goto("/showcase/#%E0");
-  await page.locator("main [data-set]").first().waitFor();
-  expect(errors).toEqual([]);
+test("pages ship no JavaScript, since none has interactive parts", async ({ page }) => {
+  for (const path of ["/showcase/", ...contentPaths(brandOf())]) {
+    await page.goto(path);
+    await expect.soft(page.locator("script"), `${path} should be plain HTML`).toHaveCount(0);
+  }
 });
