@@ -25,9 +25,10 @@
     /* Font sizes: body text, small print, and one step per heading level, none below the body size */
     --sj-font-size-base: 1.1rem;
     --sj-font-size-sm: 0.9rem;
-    --sj-font-size-h1: 2.5rem;
-    --sj-font-size-h2: 2rem;
-    --sj-font-size-h3: 1.6rem;
+    /* h1 to h3 grow with the screen, from phone size to their full size at about 1024px */
+    --sj-font-size-h1: clamp(2rem, 1.6rem + 2vi, 2.5rem);
+    --sj-font-size-h2: clamp(1.65rem, 1.4rem + 1.25vi, 2rem);
+    --sj-font-size-h3: clamp(1.45rem, 1.3rem + 0.5vi, 1.6rem);
     --sj-font-size-h4: 1.35rem;
     --sj-font-size-h5: 1.2rem;
     --sj-font-size-h6: 1.1rem;
