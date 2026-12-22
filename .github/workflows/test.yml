@@ -12,8 +12,16 @@ on:
       - "index.html"
       - "package.json"
       - "package-lock.json"
+      - "public/**"
+      - "scripts/**"
       - "playwright.config.js"
       - "vite.config.js"
+      - "jsconfig.json"
+      - "eslint.config.js"
+      - "eslint-boundaries.js"
+      - ".prettierrc.json"
+      - ".prettierignore"
+      - ".nvmrc"
       - ".github/workflows/test.yml"
   pull_request:
     paths: *tested

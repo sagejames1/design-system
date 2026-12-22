@@ -134,7 +134,7 @@ Change the sizes with `--sj-content-narrow`, `--sj-content-base` and `--sj-conte
 
 [ARCHITECTURE.md](ARCHITECTURE.md) explains the layers, what a brand may change and how a component moves from one brand to core. Each source directory has a README with the rules for that directory. Read it before you change anything there: [css](src/css/README.md), [sets](src/sets/README.md), [components](src/components/README.md), [brands](src/brands/README.md), [data](src/data/README.md) and [pages](src/pages/README.md).
 
-Agents also get step-by-step skills in `.agents/skills/` for adding a brand, adding a set or component, reviewing token changes and syncing these docs. Each one follows the READMEs and adds checks: `adding-brands/scripts/suggest-color.mjs` proposes the nearest color that passes contrast, and `reviewing-token-changes/scripts/check-tokens.mjs` finds misspelled tokens and brand colors with no dark value.
+Agents also get step-by-step skills in `.agents/skills/` for adding a brand, adding a set or component, reviewing token changes and syncing these docs. Each one follows the READMEs and adds checks: `adding-brands/scripts/suggest-color.mjs` proposes the nearest color that passes contrast, and `reviewing-token-changes/scripts/check-tokens.mjs` finds misspelled, removed and unused tokens.
 
 ## CSS conventions
 

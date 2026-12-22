@@ -9,11 +9,11 @@ A set is one section of a page, `<section data-set="<type>">`, picked by a secti
 
 ## A new set touches five places
 
-Missing any one of these is the usual failure. A section whose `type` is not registered is skipped with no error, and the tests fail when a folder in `src/sets` or `src/components` is not on the showcase page.
+Missing any one of these is the usual failure. A section whose `type` is not registered fails `npm run build`, and the tests fail when a folder in `src/sets` or `src/components` is not on the showcase page.
 
-1. `src/sets/<type>/<Type>.jsx`, plus `<type>.css` only if it needs styles, imported by the `.jsx`. The folder name is lowercase and equals the `type`.
+1. `src/sets/<type>/<Type>.jsx`, starting with `// @ts-check`, plus `<type>.css` only if it needs styles, imported by the `.jsx`. The folder name is lowercase and equals the `type`.
 2. One line in the registry, `src/sets/index.js`.
-3. A row for the type's fields in the table in `src/data/README.md`.
+3. A row for the type's fields in the table in `src/data/README.md`, and its JSDoc type in `src/data/types.js`.
 4. An example section in `src/data/showcase.js`.
 5. A mention in the root `README.md` where sets or components are listed, if the change adds something a reader would look for.
 
@@ -21,14 +21,16 @@ A new component needs its folder (`<Name>.jsx` and `<name>.css`), a use on the s
 
 ## Markup and CSS the house way
 
-- Set markup is `<section data-set="<type>">` with a `<div className="content-width">` inside. Open it with `<SectionHeader id={id} title={title} description={description} action={action} />` from `src/components/section-header/`, which renders the `<h2>` and puts the anchor `id` on it. Use `<h3>` for item titles. Only the intro set, which has the page `<h1>`, skips `SectionHeader`.
+- Set markup is `<section aria-labelledby={id} data-set="<type>">` with a `<div className="content-width">` inside. Open it with `<SectionHeader id={id} title={title} description={description} action={action} />` from `src/components/section-header/`, which renders the `<h2>` and puts the anchor `id` on it. Use `<h3>` for item titles. Only the intro set, which has the page `<h1>`, skips `SectionHeader`.
 - Props are plain data and children. A set never imports from `src/data/` and nothing fetches data.
 - All CSS sits inside `@layer components`, scoped to `[data-set="<type>"]` or `[data-<name>]`, with element selectors and `data-*` attributes nested under the scope. Options are `data-*` attributes, not classes; the only classes are the shared layout ones.
 - Layout changes inside a set use `@container` on elements inside `.content-width`, never on `.content-width` itself; to change the set's top-level layout, add an inner `<div>` and style `.content-width > div`. Breakpoints are 640, 768, 1024, 1280 and 1536px, in range syntax such as `(width >= 768px)`.
 - Every value comes from an existing `--sj-*` variable, and every length uses logical properties. Ask before adding a token, breakpoint, layer, shared class, or an option the design does not ask for.
 
+A component only one brand needs goes in that brand's `components/` folder instead; see `src/brands/README.md`.
+
 ## Before you finish
 
 1. `node .agents/skills/reviewing-token-changes/scripts/check-tokens.mjs` passes, so every `var(--sj-…)` you used exists.
-2. `npm run build` and `npm test` pass. The tests cover every brand, both themes and phone size.
-3. You looked at the showcase (`npm run dev`) at 320px, tablet and desktop width, in light and dark, with keyboard focus visible and nothing scrolling sideways at 320px.
+2. `npm run lint`, `npm run typecheck`, `npm run build` and `npm test` pass. The tests cover every brand, both themes, phone size and screenshots; check and accept new screenshots with `npx playwright test tests/visual --update-snapshots`.
+3. You looked at the showcase (`npm run dev`, then `/showcase/`) at 320px, tablet and desktop width, in light and dark, with keyboard focus visible and nothing scrolling sideways at 320px.

@@ -33,7 +33,8 @@ test.describe("names and roles", () => {
   });
 
   test("links are underlined, so color is not the only cue (WCAG 1.4.1)", async ({ page }) => {
-    for (const link of await page.locator("main a[href]").all()) {
+    // A link styled as a button has its border as the cue instead
+    for (const link of await page.locator("main a[href]:not([data-button])").all()) {
       await expect.soft(link).toHaveCSS("text-decoration-line", /underline/);
     }
   });
