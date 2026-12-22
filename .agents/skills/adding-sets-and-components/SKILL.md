@@ -21,7 +21,7 @@ A new component needs its folder (`<Name>.jsx` and `<name>.css`), a use on the s
 
 ## Markup and CSS the house way
 
-- Set markup is `<section id={id} data-set="<type>">` with a `<div className="content-width">` inside, an `<h2>` title first, and `<h3>` for item titles.
+- Set markup is `<section data-set="<type>">` with a `<div className="content-width">` inside. Open it with `<SectionHeader id={id} title={title} description={description} action={action} />` from `src/components/section-header/`, which renders the `<h2>` and puts the anchor `id` on it. Use `<h3>` for item titles. Only the intro set, which has the page `<h1>`, skips `SectionHeader`.
 - Props are plain data and children. A set never imports from `src/data/` and nothing fetches data.
 - All CSS sits inside `@layer components`, scoped to `[data-set="<type>"]` or `[data-<name>]`, with element selectors and `data-*` attributes nested under the scope. Options are `data-*` attributes, not classes; the only classes are the shared layout ones.
 - Layout changes inside a set use `@container` on elements inside `.content-width`, never on `.content-width` itself; to change the set's top-level layout, add an inner `<div>` and style `.content-width > div`. Breakpoints are 640, 768, 1024, 1280 and 1536px, in range syntax such as `(width >= 768px)`.
