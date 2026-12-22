@@ -36,6 +36,16 @@ A brand component is a section only this brand needs, such as Acme's `stats`. It
 - `example.js` exports an array of sections, so the showcase, the accessibility tests and the screenshot tests cover it.
 - When a second brand needs it, move it to shared code rather than copying it.
 
+## Variables a brand can set
+
+- **Colors:** `--sj-color-primary`, `-text`, `-text-muted`, `-bg`, `-surface`, `-border`, `-link`, `-link-hover` and `-focus`, plus `-inverse-bg` for bands
+- **Fonts:** `--sj-font-body`, `--sj-font-heading`, `--sj-font-mono`
+- **Type:** `--sj-font-size-base` (1.1rem), `-sm` and `-h1` to `-h6` (h1 to h3 shrink on small screens with `clamp()`), two weights, and `--sj-line-height-body` and `-heading`
+- **Spacing:** `--sj-space-sm`, `-md`, `-lg` and `-xl` (0.5, 1, 2 and 4rem)
+- **Focus ring:** `--sj-focus-width` and `--sj-focus-offset`
+- **Components:** `--sj-card-padding` and `--sj-card-radius`. Set these on the component, not `:root`: `[data-card] { --sj-card-radius: 0; }`
+- **Layout:** `--sj-radius`, `--sj-measure` (the longest line of prose, 65ch), plus the content widths below
+
 ## Rules
 
 - Change variables, not rules. Colors, fonts, sizes, spacing, radius and content widths are all variables. Only add a rule to `theme.css` when a variable cannot do the job.

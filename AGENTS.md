@@ -1,15 +1,15 @@
 # Agent guide
 
-A foundation design system for marketing sites. A new brand is one CSS file. Read `README.md` for the overview.
+A foundation design system for marketing sites: one shared codebase, and a folder per brand that changes values, not shared code. Read `README.md` for the overview and [ARCHITECTURE.md](ARCHITECTURE.md) for the layers and what a brand may change.
 
 Stack: React 19, Vite 8, and plain CSS (cascade layers, native nesting, container queries) driven by `--sj-*` variables. No Tailwind, no TypeScript and no router: pages are prerendered to static HTML, one site per brand. Accessibility tests run with Playwright and axe.
 
 ## Commands
 
 - `npm install`
-- `npm run dev` starts the showcase page. `BRAND=<name> npm run dev` shows another brand; `npm run build` takes `BRAND` too. Edits to CSS and `src/data/showcase.js` reload live.
+- `npm run dev` serves the default brand's site, rendered in the browser; the showcase page is `/showcase/`. `BRAND=<name> npm run dev` serves another brand. Edits reload live.
 - `npm run build` prerenders every brand's site into `dist/<brand>/`. It must pass before you finish, and it fails on any console error while rendering. `dist/` is gitignored.
-- `npm test` builds each brand's site and runs the accessibility tests (axe, contrast, keyboard, reflow) in light and dark. Run `npx playwright install --with-deps chromium webkit` once first. It must pass before you finish when you change anything the site or tests use. CI runs it on pushes that change `src/` (except READMEs), `tests/`, or the build and test config, and skips docs-only changes.
+- `npm test` builds each brand's site and runs the accessibility tests (axe, contrast, keyboard, reflow), the CSS token checks and the screenshot tests, in light and dark. Run `npx playwright install --with-deps chromium webkit` once first. It must pass before you finish when you change anything the site or tests use. CI runs it on pushes that change `src/` (except READMEs), `tests/`, or the build and test config, and skips docs-only changes.
 - `npm run lint` runs ESLint and checks Prettier formatting. It must pass before you finish. `npm run format` fixes the formatting.
 - `npm run typecheck` checks the JSDoc types in files that start with `// @ts-check`. It must pass before you finish. Start new `.js` and `.jsx` files with `// @ts-check`.
 - A visual change fails the screenshot tests in `tests/visual`. Check the diff, then run `npx playwright test tests/visual --update-snapshots` and commit the images with the change. Never update them to silence a change you did not intend.
@@ -45,9 +45,8 @@ Ask first:
 
 Never:
 
-- Hard-code a color, font or spacing value. Use an `--sj-*` variable.
-- Write CSS outside a layer. Sets and components use `@layer components`; `src/css/README.md` lists the others. Brand `theme.css` files are the exception: `site.css` layers them.
-- Put a brand name or brand condition in a shared file, or edit another brand's folder.
+- Break a rule in `src/css/README.md`, such as hard-coding a color, font or spacing value, or writing CSS outside its layer.
+- Change shared code for one brand. Put a brand name or brand condition in a shared file, or edit another brand's folder. [ARCHITECTURE.md](ARCHITECTURE.md) says where brand code goes instead.
 - Style markup or variants that do not exist yet.
 - Commit `node_modules/`, `dist/` or secrets.
 
@@ -56,7 +55,7 @@ Never:
 - A CSS file does nothing unless a `.jsx` file or `src/css/site.css` imports it.
 - Colors are `light-dark(light, dark)` values. A plain color in a brand's `theme.css` applies in both themes.
 - `.content-width` is the container for `@container` queries, and an element cannot query itself.
-- A section whose `type` is not in `src/sets/index.js` is skipped and logs a console error. `npm run typecheck` catches it in `showcase.js`.
+- A section whose `type` is neither a core set nor a brand component fails `npm run build`. `npm run typecheck` catches it in `showcase.js` sooner.
 - The showcase page, `/showcase/`, has several `h1` elements on purpose. Real pages, in `src/brands/<brand>/content/`, have one, and a test checks it.
 - A brand is a folder: `theme.css`, `content/` and optional `components/`. Everything is found by folder name, so never register a brand or a brand component in shared code.
 

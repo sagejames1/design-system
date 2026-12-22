@@ -1,12 +1,12 @@
 # design-system
 
-A foundation for marketing sites. Colors, fonts and sizes are `--sj-*` CSS variables, so a new brand is one CSS file. It ships with a dark theme, accessible contrast, and React components built with Vite.
+A foundation for marketing sites. Colors, fonts and sizes are `--sj-*` CSS variables, so a brand changes values, not code, and every brand builds its own static site from the same code. It ships with a dark theme, accessible contrast, and React components built with Vite.
 
 ## Quick start
 
 ```sh
 npm install
-npm run dev     # preview the showcase page
+npm run dev     # the default brand's site; the showcase is /showcase/
 npm run build   # every brand's site, prerendered to HTML, in dist/<brand>/
 npm run preview # serves the built site (BRAND=acme npm run preview for a brand)
 npm run typecheck  # checks the JSDoc types, such as the data shapes
@@ -49,16 +49,9 @@ scripts/contrast.mjs   color contrast check (npm run contrast)
 scripts/contrast-rules.js contrast math and pair rules, shared with the tests
 ```
 
-## Making a new brand
+## Brands
 
-1. Copy `src/brands/default` to `src/brands/<name>`.
-2. In `theme.css`, set only the variables that differ from `src/css/base/tokens.css`.
-3. Write its pages in `content/`. [src/brands/README.md](src/brands/README.md) has the folder layout, including brand-local components.
-4. Run it with `BRAND=<name> npm run dev`. `npm run build` builds every brand into `dist/<brand>/`; `BRAND=<name> npm run build` builds one. Without `BRAND`, dev and preview use the `default` brand.
-
-`src/brands/acme` is a sample brand with real overrides: colors, the heading font and the radius. The tests run against every brand folder, in light and dark.
-
-The brand file loads after the defaults, so its values win. Write each color once, with both themes in it: `--sj-color-primary: light-dark(#0f766e, #99f6e4);`. Then recheck contrast in both themes.
+A brand is one folder in `src/brands/`: a `theme.css` with the token values that differ, its pages in `content/`, and optional components of its own. `src/brands/acme` is a sample. `BRAND=<name> npm run dev` shows one; `npm run build` builds every brand's site. How to make one, the variables a brand can set, and the rules are in [src/brands/README.md](src/brands/README.md); why it works this way is in [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## Light, dark and inverse
 
@@ -71,16 +64,6 @@ Every color is a `light-dark(light, dark)` value, and the `color-scheme` of the 
 | `inverse` | a band: the dark theme on `--sj-color-inverse-bg`, in both themes |
 
 A theme toggle sets `data-color-scheme` on `<html>`. The element repaints its own text and background, so it works on a `<section>`, a band or a single panel. The `schemes` set on the showcase page shows all three.
-
-Variables you can set:
-
-- **Colors:** `--sj-color-primary`, `-text`, `-text-muted`, `-bg`, `-surface`, `-border`, `-link`, `-link-hover` and `-focus`, plus `-inverse-bg` for bands
-- **Fonts:** `--sj-font-body`, `--sj-font-heading`, `--sj-font-mono`
-- **Type:** `--sj-font-size-base` (1.1rem), `-sm` and `-h1` to `-h6` (h1 to h3 shrink on small screens with `clamp()`), two weights, and `--sj-line-height-body` and `-heading`
-- **Spacing:** `--sj-space-sm`, `-md`, `-lg` and `-xl` (0.5, 1, 2 and 4rem)
-- **Focus ring:** `--sj-focus-width` and `--sj-focus-offset`
-- **Components:** `--sj-card-padding` and `--sj-card-radius`. Set these on the component, not `:root`: `[data-card] { --sj-card-radius: 0; }`
-- **Layout:** `--sj-radius`, `--sj-measure` (the longest line of prose, 65ch), plus the content widths below
 
 ## Accessibility
 
@@ -149,16 +132,10 @@ Change the sizes with `--sj-content-narrow`, `--sj-content-base` and `--sj-conte
 
 ## Working in this repo
 
-Each source directory has a README with the rules for that directory. Read it before you change anything there: [css](src/css/README.md), [sets](src/sets/README.md), [components](src/components/README.md), [brands](src/brands/README.md), [data](src/data/README.md) and [pages](src/pages/README.md).
+[ARCHITECTURE.md](ARCHITECTURE.md) explains the layers, what a brand may change and how a component moves from one brand to core. Each source directory has a README with the rules for that directory. Read it before you change anything there: [css](src/css/README.md), [sets](src/sets/README.md), [components](src/components/README.md), [brands](src/brands/README.md), [data](src/data/README.md) and [pages](src/pages/README.md).
 
 Agents also get step-by-step skills in `.agents/skills/` for adding a brand, adding a set or component, reviewing token changes and syncing these docs. Each one follows the READMEs and adds checks: `adding-brands/scripts/suggest-color.mjs` proposes the nearest color that passes contrast, and `reviewing-token-changes/scripts/check-tokens.mjs` finds misspelled tokens and brand colors with no dark value.
 
 ## CSS conventions
 
-The short version. The full rules are in [src/css/README.md](src/css/README.md).
-
-- `site.css` declares the layers `reset, base, layouts, components, brand`. Sets and components sit in `@layer components`, and the brand comes last so it wins.
-- Selectors are scoped with `[data-set="name"]` and use element selectors, not invented class names.
-- Options and state use `data-*` attributes.
-- Layout uses logical properties, such as `margin-inline` and `inline-size`.
-- Container queries use range syntax. Breakpoints are written as pixel values, such as `768px`.
+The rules are in [src/css/README.md](src/css/README.md): cascade layers, scoped `data-*` selectors, logical properties, container queries in range syntax, and values only from `--sj-*` tokens.

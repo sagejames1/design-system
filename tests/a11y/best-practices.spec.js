@@ -70,7 +70,10 @@ test.describe("reduced motion (WCAG 2.3.3, best practice)", () => {
       }
       return found;
     });
-    expect(moving, "wrap motion in @media (prefers-reduced-motion: no-preference)").toEqual([]);
+    expect(
+      moving,
+      "nest @media (prefers-reduced-motion: reduce) in the rule and turn the motion off (src/css/README.md)",
+    ).toEqual([]);
   });
 });
 
