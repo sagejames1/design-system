@@ -6,7 +6,9 @@ A brand is one folder with a `theme.css` that changes the look of the whole syst
 
 1. Copy `src/brands/default` to `src/brands/<name>`.
 2. In `theme.css`, set the `--sj-*` variables that differ.
-3. Point the brand import in `src/main.jsx` at your folder.
+3. Preview and build it with `BRAND=<name>`, such as `BRAND=acme npm run dev`. Without `BRAND`, the `default` brand is used.
+
+`npm test` and CI build and test every brand folder, in light and dark, so a brand must pass the accessibility tests before it is done.
 
 ## Rules
 

@@ -33,7 +33,7 @@ src/
   pages/Showcase.jsx  a page: renders a list of sections
   data/showcase.js    the content for that page
   App.jsx
-  main.jsx            imports the CSS and the brand, mounts React
+  main.jsx            imports the CSS and the brand (@brand), mounts React
 index.html            empty React shell
 scripts/contrast.mjs   color contrast check (npm run contrast)
 ```
@@ -42,7 +42,7 @@ scripts/contrast.mjs   color contrast check (npm run contrast)
 
 1. Copy `src/brands/default` to `src/brands/<name>`.
 2. In `theme.css`, set only the variables that differ from `src/css/base/tokens.css`.
-3. Point the import in `src/main.jsx` at your folder.
+3. Preview and build it with `BRAND=<name>`, such as `BRAND=acme npm run dev` or `BRAND=acme npm run build`. Without `BRAND`, the `default` brand is used.
 
 The brand file loads after the defaults, so its values win in both themes. A color you set replaces the default dark value too, so a brand that sets only `--sj-color-primary` gets its light primary on the dark background. For every color you set, also set its dark value in a `@media (prefers-color-scheme: dark)` block, then recheck contrast in both themes.
 
@@ -64,10 +64,10 @@ Check contrast with `npm run contrast`, which reads `src/css/base/tokens.css`. F
 
 ```sh
 npx playwright install chromium   # once, downloads the test browser
-npm test                          # builds the site and runs the tests
+npm test                          # builds every brand and runs the tests
 ```
 
-The tests use Playwright and axe-core on the built showcase page, in light and dark mode, at desktop and phone sizes. CI runs them on every push and pull request (`.github/workflows/test.yml`). They fail on:
+The tests use Playwright and axe-core on the built showcase page, for every brand in `src/brands`, in light and dark mode, at desktop and phone sizes. Each brand is built into `dist-brands/<name>` and served on its own port, so a new brand is tested without editing the tests. CI runs them on every push and pull request (`.github/workflows/test.yml`). They fail on:
 
 - any axe violation of WCAG 2.0, 2.1 or 2.2 A/AA, or an axe best practice, on the whole page and on each set and component
 - a color token pair or rendered text below WCAG 2 contrast (4.5:1 text, 3:1 large text, borders and focus rings) or below its APCA Lc target (Lc 75 body text, 60/45 for larger text, 30 borders, 45 focus ring)

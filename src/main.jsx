@@ -1,7 +1,7 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "./css/site.css";
-import "./brands/default/theme.css"; // the brand: change this one line
+import "@brand/theme.css"; // the brand, chosen with BRAND=<name> (see vite.config.js)
 import App from "./App.jsx";
 
 createRoot(document.getElementById("root")).render(

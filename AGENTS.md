@@ -7,9 +7,9 @@ Stack: React 19, Vite 8, and plain CSS (cascade layers, native nesting, containe
 ## Commands
 
 - `npm install`
-- `npm run dev` starts the showcase page. Edits to CSS and `src/data/showcase.js` reload live.
+- `npm run dev` starts the showcase page. `BRAND=<name> npm run dev` shows another brand; `npm run build` takes `BRAND` too. Edits to CSS and `src/data/showcase.js` reload live.
 - `npm run build` must pass before you finish. Its output, `dist/`, is gitignored.
-- `npm test` builds the site and runs the accessibility tests (axe, contrast, keyboard, reflow) in light and dark. Run `npx playwright install chromium` once first. It must pass before you finish, and CI runs it on every push.
+- `npm test` builds the site and runs the accessibility tests (axe, contrast, keyboard, reflow) for every brand in `src/brands`, in light and dark. Run `npx playwright install chromium` once first. It must pass before you finish, and CI runs it on every push.
 - `npm run contrast` is a quick color check in light and dark, with no browser. Run it after any color change. For a brand: `npm run contrast -- src/brands/<name>/theme.css`.
 
 ## Read the README first
