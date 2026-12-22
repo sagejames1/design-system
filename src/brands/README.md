@@ -31,7 +31,7 @@ The build, the showcase page and the tests find all of this by folder name, so n
 
 A brand component is a section only this brand needs, such as Acme's `stats`. It follows the rules for sets in [../sets/README.md](../sets/README.md): a `<section aria-labelledby={id} data-set="<name>">` with a `.content-width` inside, CSS in `@layer components`, and its props typed with JSDoc. Its folder name must not be a core set's name; the build stops if it is.
 
-- Use only the public `--sj-*` tokens and core pieces from `src/components/`. Never import other core files or another brand's files.
+- Use only the public `--sj-*` tokens and core pieces from `src/components/`. Never import other core files or another brand's files. ESLint stops such imports, and a test fails on an unknown `--sj-*` name or a raw color in any brand file.
 - Put the pieces it needs in its own folder.
 - `example.js` exports an array of sections, so the showcase, the accessibility tests and the screenshot tests cover it.
 - When a second brand needs it, move it to shared code rather than copying it.

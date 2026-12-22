@@ -3,6 +3,7 @@ import globals from "globals";
 import reactHooks from "eslint-plugin-react-hooks";
 import jsxA11y from "eslint-plugin-jsx-a11y";
 import react from "eslint-plugin-react";
+import boundaries from "./eslint-boundaries.js";
 
 export default [
   { ignores: ["dist*", "playwright-report", "test-results", ".amp"] },
@@ -20,6 +21,11 @@ export default [
     // Tests pass functions to page.evaluate(), which run in the browser
     files: ["src/**/*.{js,jsx}", "tests/**/*.js"],
     languageOptions: { globals: { ...globals.browser } },
+  },
+  {
+    files: ["src/**/*.{js,jsx}"],
+    plugins: { local: { rules: { boundaries } } },
+    rules: { "local/boundaries": "error" },
   },
   {
     files: ["src/**/*.jsx"],
