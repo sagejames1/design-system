@@ -1,0 +1,19 @@
+@layer components {
+  [data-button] {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+    padding-inline: var(--sj-space-lg);
+    border-radius: var(--sj-radius);
+    text-decoration: none;
+
+    &[data-variant="secondary"] {
+      color: var(--sj-color-link);
+      border: 2px solid currentColor;
+
+      &:hover {
+        color: var(--sj-color-link-hover);
+      }
+    }
+  }
+}

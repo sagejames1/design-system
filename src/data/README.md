@@ -9,7 +9,7 @@ A page is an array of sections. Every section has:
 - `id`: unique on the page. It becomes the anchor on the section's heading, such as `/#cards`.
 - `type`: the set that renders it. It must match a key in `src/sets/index.js`.
 - `title`: the section's heading.
-- `description` and `action: { href, label }`: optional. They render in the section header next to the title. The action shows only when it has both an `href` and a `label`.
+- `description` and `action: { href, label }`: optional. They render in the section header next to the title. The action shows as a secondary button, and only when it has both an `href` and a `label`.
 - the content for its type, below.
 
 | `type` | Content fields |

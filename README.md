@@ -30,6 +30,7 @@ src/
   components/         small reusable pieces
     card/Card.jsx
     card/card.css
+    button/           a link styled as a button (secondary variant)
     section-header/   the heading, description and action that open a section
   pages/Showcase.jsx  a page: renders a list of sections
   data/showcase.js    the content for that page
@@ -86,10 +87,11 @@ Automated tests can't judge everything, so still check new work with a screen re
 
 **Sets** are page sections, like the sets in a CMS. Each one is a `<section id="…" data-set="name">` with a `.content-width` inside it (the widths set uses the width classes instead), and its CSS is scoped to `[data-set="name"]`. `.content-width` is the query container, so `@container` rules work on elements inside it, not on `.content-width` itself.
 
-**Components** are smaller pieces used inside sets. Each lives in its own folder with its own CSS, which it imports. Two so far:
+**Components** are smaller pieces used inside sets. Each lives in its own folder with its own CSS, which it imports. Three so far:
 
 - `card`: `<Card title="...">children</Card>` renders `<article data-card>`.
-- `section-header`: `<SectionHeader id title description action />` renders the `<h2>` (with the anchor `id`), an optional description and an optional action link inside `<header data-section-header>`. It renders nothing when it has nothing to show. Every set opens with it.
+- `button`: `<Button href variant>label</Button>` renders `<a data-button data-variant>`, a link styled as a button. Only `variant="secondary"` (outlined, in the link color) exists so far.
+- `section-header`: `<SectionHeader id title description action />` renders the `<h2>` (with the anchor `id`), an optional description and an optional action, shown as a secondary `Button`, inside `<header data-section-header>`. It renders nothing when it has nothing to show. Every set opens with it.
 
 **Pages** render a list of sections from data. Each section has an `id` (also the section's anchor, like `#cards`), a `type` and its content. `src/sets/index.js` maps the `type` to a set, so adding a section type means adding a set and one line there. The data can come from a CMS later.
 
