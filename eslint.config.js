@@ -5,7 +5,7 @@ import jsxA11y from "eslint-plugin-jsx-a11y";
 import react from "eslint-plugin-react";
 
 export default [
-  { ignores: ["dist*", "playwright-report", "test-results"] },
+  { ignores: ["dist*", "playwright-report", "test-results", ".amp"] },
   js.configs.recommended,
   {
     files: ["**/*.{js,jsx,mjs}"],

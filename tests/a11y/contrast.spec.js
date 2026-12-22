@@ -28,19 +28,19 @@ test.beforeEach(async ({ page }) => {
   await openShowcase(page);
 });
 
-test("color tokens meet WCAG 2.2 AA contrast on every background", async ({ page }) => {
+test("color tokens meet WCAG 2.2 AA contrast on every background", { tag: "@scheme" }, async ({ page }) => {
   for (const { fg, bg, label, ratio } of await tokenPairs(page)) {
     expect.soft(Number(contrastRatio(fg, bg).toFixed(2)), `${label} needs ${ratio}:1`).toBeGreaterThanOrEqual(ratio);
   }
 });
 
-test("color tokens meet APCA Lc targets on every background", async ({ page }) => {
+test("color tokens meet APCA Lc targets on every background", { tag: "@scheme" }, async ({ page }) => {
   for (const { fg, bg, label, lc } of await tokenPairs(page)) {
     expect.soft(Number(apcaLc(fg, bg).toFixed(1)), `${label} needs Lc ${lc}`).toBeGreaterThanOrEqual(lc);
   }
 });
 
-test("rendered text meets WCAG 2.2 AA and APCA contrast for its size", async ({ page }) => {
+test("rendered text meets WCAG 2.2 AA and APCA contrast for its size", { tag: "@scheme" }, async ({ page }) => {
   // Links are checked in their hover color as well, since that state is shown to pointer users
   const states = [{ name: "default" }, { name: "hover", hover: "main a[href]" }];
   const failures = [];

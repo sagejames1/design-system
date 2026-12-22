@@ -32,8 +32,8 @@ test.describe("names and roles", () => {
     expect(vague, "say where the link goes, or point aria-describedby at the card's heading").toEqual([]);
   });
 
-  test("links in text are underlined, so color is not the only cue (WCAG 1.4.1)", async ({ page }) => {
-    for (const link of await page.locator("main p a[href]").all()) {
+  test("links are underlined, so color is not the only cue (WCAG 1.4.1)", async ({ page }) => {
+    for (const link of await page.locator("main a[href]").all()) {
       await expect.soft(link).toHaveCSS("text-decoration-line", /underline/);
     }
   });
@@ -121,12 +121,12 @@ test.describe("resizing and reflow", () => {
     expect(await overflow(page)).toEqual([]);
   });
 
-  test("text resized to 200% loses no content (WCAG 1.4.4)", async ({ page }) => {
+  test("text resized to 200% loses no content (WCAG 1.4.4)", { tag: "@viewport" }, async ({ page }) => {
     await page.addStyleTag({ content: largeText });
     expect(await overflow(page)).toEqual([]);
   });
 
-  test("increased text spacing loses no content (WCAG 1.4.12)", async ({ page }) => {
+  test("increased text spacing loses no content (WCAG 1.4.12)", { tag: "@viewport" }, async ({ page }) => {
     await page.addStyleTag({ content: wideSpacing });
     expect(await overflow(page)).toEqual([]);
   });
