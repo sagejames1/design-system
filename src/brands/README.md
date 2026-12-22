@@ -5,6 +5,9 @@ A brand is one folder. It changes values, not shared code, and it can add code o
 ```text
 src/brands/<name>/
   theme.css            values for the --sj-* tokens that differ from src/css/base/tokens.css
+  site.js              the brand's name, and the links its header and footer show
+  header/Header.jsx    what goes inside the page's <header>, with header.css beside it
+  footer/Footer.jsx    what goes inside the page's <footer>, with footer.css beside it
   content/             the brand's pages, one file each
     index.js           the home page, /. about.js would be /about/
   components/          optional: components only this brand uses
@@ -21,11 +24,22 @@ The build, the showcase page and the tests find all of this by folder name, so n
 1. Copy `src/brands/default` to `src/brands/<name>`.
 2. In `theme.css`, set the `--sj-*` variables that differ.
 3. Write its pages in `content/`, in the shape in [../data/README.md](../data/README.md).
-4. Run it with `BRAND=<name> npm run dev`. The tests pick up every brand folder by themselves.
+4. Set its name and links in `site.js`, and design its header and footer in `header/` and `footer/`. The copies from `default` are a plain starting point.
+5. Run it with `BRAND=<name> npm run dev`. The tests pick up every brand folder by themselves.
 
 `npm test` and CI build and test every brand folder, in light and dark, so a brand must pass the accessibility tests before it is done.
 
-`acme/` is a sample brand to copy from, with a local `stats` component.
+`acme/` is a sample brand to copy from, with its own header and footer and a local `stats` component.
+
+## Header and footer
+
+Every page has the same shell, from `src/pages/Page.jsx`: a skip link, then `<header>`, `<main id="main">` and `<footer>`. The brand fills the header and footer with its own components, so each site can look completely different. [ARCHITECTURE.md](../../ARCHITECTURE.md#the-header-and-footer-are-slots-each-brand-fills) explains why.
+
+- `Header` and `Footer` get `{ site, path }`: the brand's `site.js` and the path of the page, such as `/` or `/about/`. Render the links in `site.nav` in the header and `site.footer` in the footer, and set `aria-current="page"` on any link whose `href` is the page's path.
+- Render only what goes inside the landmark: no `<header>`, `<footer>`, `<main>` or skip link of your own. Put each `<nav>` under a distinct `aria-label`, such as "Main" and "Footer".
+- Follow the rules for brand components: CSS in `@layer components`, scoped to a `data-*` attribute on your root element, such as `[data-site-header]`, using only public tokens. Use `@media` for the header and footer layout, not `@container`.
+- Every nav link must be reachable by Tab at 320px. A menu that collapses on small screens needs a button with `aria-expanded` that opens it with Enter.
+- `tests/a11y/shell.spec.js` checks all of this on every brand, without checking the design.
 
 ## Brand components
 

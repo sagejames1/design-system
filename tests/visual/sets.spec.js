@@ -23,8 +23,10 @@ for (const width of [320, 768, 1280]) {
       test(`${label} looks the same`, { tag: ["@scheme", "@visual"] }, async ({ page }) => {
         test.skip(brand !== null && brand !== brandOf(), `"${name}" belongs to the ${brand} brand`);
         await openShowcase(page);
-        // Alone at the top, so a set that grows above it does not shift it by a fraction of a pixel
-        await page.addStyleTag({ content: `main > [data-set]:not([data-set="${name}"]) { display: none; }` });
+        // Alone at the top, without the page header, so nothing above it shifts it by a fraction of a pixel
+        await page.addStyleTag({
+          content: `main > [data-set]:not([data-set="${name}"]), body header:not(main *), body footer:not(main *) { display: none; }`,
+        });
         await expect(page.locator(`[data-set="${name}"]`).first()).toHaveScreenshot(`${name}-${width}.png`, {
           animations: "disabled",
           caret: "hide",

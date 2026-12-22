@@ -8,6 +8,6 @@ export { pages };
 
 /** @param {string} path a key of `pages`, such as "/" or "/showcase/" */
 export async function render(path) {
-  const { prelude } = await prerender(<Page sections={pages[path].sections} />);
+  const { prelude } = await prerender(<Page path={path} sections={pages[path].sections} />);
   return new Response(prelude).text();
 }

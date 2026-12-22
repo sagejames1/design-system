@@ -1,0 +1,29 @@
+@layer components {
+  [data-site-header] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sj-space-sm) var(--sj-space-lg);
+    align-items: baseline;
+    justify-content: space-between;
+    padding-block: var(--sj-space-md);
+    border-block-end: 1px solid var(--sj-color-border);
+
+    > a {
+      font-family: var(--sj-font-heading);
+      font-weight: var(--sj-font-weight-bold);
+    }
+
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--sj-space-sm) var(--sj-space-md);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    [aria-current="page"] {
+      text-decoration-thickness: 2px;
+    }
+  }
+}

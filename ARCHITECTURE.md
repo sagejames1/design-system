@@ -25,6 +25,7 @@ A brand may:
 
 - set any public token in `theme.css`, including component tokens on their component, such as `[data-card] { --sj-card-radius: 0; }`
 - write its own pages in `content/`
+- design its own header and footer in `header/` and `footer/`, with their links in `site.js`
 - add components only it needs in `components/`, built from public tokens and core pieces in `src/components/`
 
 A brand may not:
@@ -34,6 +35,18 @@ A brand may not:
 - define new `--sj-*` tokens, or hard-code colors outside its color tokens
 
 ESLint enforces the imports, and `tests/css/tokens.spec.js` fails on an unknown `--sj-*` name or a raw color in any brand file. The accessibility and screenshot tests run against every brand.
+
+## The header and footer are slots each brand fills
+
+Some parts of a page must look completely different on each site, such as the header and footer. Theming one shared header into every brand does not work, so these are slots: core requires them and owns the page around them, and each brand supplies its own.
+
+**Core owns the page shell** in `src/pages/Page.jsx`: the skip link, and the `<header>`, `<main id="main">` and `<footer>` elements. Every page of every brand has the same landmarks and the same first stop for keyboard users, so no brand can lose them.
+
+**The brand fills the slots** with `header/Header.jsx` and `footer/Footer.jsx` in its folder, and their links come from its `site.js`, so a CMS can supply them later. Each brand writes its own markup and CSS. A brand that lacks one of the three files does not build. The default brand has a plain header and footer to copy.
+
+**Tests check what visitors can do, not the design.** `tests/a11y/shell.spec.js` runs on every brand: the skip link is the first stop and jumps to main, each landmark appears once and every `<nav>` has a distinct name, Tab reaches every nav link at 320px, tablet and desktop width, opening collapsed menus on the way, the footer shows its links, and only links to the current page carry `aria-current="page"`. The contrast, focus, reflow and axe tests cover the header and footer like the rest of the page.
+
+Core may add building blocks that brands can use in their slots, such as a disclosure menu for small screens. They go in `src/components/`, which brand code may import.
 
 ## The brand layer is a last resort
 

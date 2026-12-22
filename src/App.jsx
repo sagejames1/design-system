@@ -7,15 +7,8 @@ import { pages } from "./site.js";
 export default function App({ path }) {
   const page = pages[path] ?? pages[`${path}/`];
   if (!page) {
-    return (
-      <main>
-        <section aria-labelledby="not-found" data-set="intro">
-          <div className="content-width">
-            <h1 id="not-found">No page at this address</h1>
-          </div>
-        </section>
-      </main>
-    );
+    const notFound = { id: "not-found", type: "intro", title: "No page at this address", text: "Check the address." };
+    return <Page path={path} sections={[notFound]} />;
   }
-  return <Page sections={page.sections} />;
+  return <Page path={pages[path] ? path : `${path}/`} sections={page.sections} />;
 }

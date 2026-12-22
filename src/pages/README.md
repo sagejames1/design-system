@@ -1,13 +1,13 @@
 # Pages
 
-A page renders a list of sections. `Page.jsx` looks up each section's `type` in the core sets and the brand's components, and renders it with its `id` and content as props. `src/site.js` lists the pages of the active brand: one per file in its `content/` folder, plus `/showcase/`, built from `src/data/showcase.js` and the examples of the brand's components.
+A page renders a list of sections inside the page shell. `Page.jsx` renders the skip link, the brand's `Header` in `<header>`, the sections in `<main id="main">` and the brand's `Footer` in `<footer>`, so every page of every brand has the same landmarks; see [the brands README](../brands/README.md#header-and-footer). It looks up each section's `type` in the core sets and the brand's components, and renders it with its `id` and content as props. `src/site.js` lists the pages of the active brand: one per file in its `content/` folder, plus `/showcase/`, built from `src/data/showcase.js` and the examples of the brand's components.
 
 ## Rules
 
 - A page holds no styling. Layout belongs to sets, and shared layout to `src/css/base`.
 - A real page has exactly one `<h1>`, in its first section, and heading levels stay in order. The showcase is the exception.
 - Pages get their sections as data. A page does not reach into a set's internals.
-- Wrap sections in `<main>`.
+- `Page.jsx` owns the skip link and the `<header>`, `<main>` and `<footer>` elements. Sets and brand components never render them.
 
 ## Rendering
 

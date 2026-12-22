@@ -20,6 +20,12 @@
  *
  * A page of a brand's content (src/brands/<brand>/content/<name>.js). index.js is the home page.
  * @typedef {{ title: string, description: string, sections: (Section | BrandSection)[] }} Page
+ *
+ * A brand's site (src/brands/<brand>/site.js): its name and the links its header and footer show
+ * @typedef {{ name: string, nav: Link[], footer: Link[] }} Site
+ *
+ * The props of a brand's Header and Footer: the site, and the path of the page, such as "/" or "/about/"
+ * @typedef {{ site: Site, path: string }} ShellProps
  */
 
 export {};

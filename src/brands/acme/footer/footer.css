@@ -1,0 +1,27 @@
+@layer components {
+  [data-site-footer] {
+    padding-block: var(--sj-space-xl);
+    background-color: var(--sj-color-surface);
+
+    > div {
+      display: grid;
+      gap: var(--sj-space-lg);
+
+      @media (width >= 768px) {
+        grid-template-columns: minmax(0, 1fr) auto;
+      }
+    }
+
+    p {
+      margin: 0;
+    }
+
+    ul {
+      display: grid;
+      gap: var(--sj-space-sm);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+  }
+}

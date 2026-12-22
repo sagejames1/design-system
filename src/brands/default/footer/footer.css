@@ -1,0 +1,19 @@
+@layer components {
+  [data-site-footer] {
+    padding-block: var(--sj-space-lg);
+    border-block-start: 1px solid var(--sj-color-border);
+
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--sj-space-sm) var(--sj-space-md);
+      margin: 0 0 var(--sj-space-md);
+      padding: 0;
+      list-style: none;
+    }
+
+    p {
+      margin: 0;
+    }
+  }
+}

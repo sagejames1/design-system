@@ -4,6 +4,12 @@
 import sets from "./sets/index.js";
 import { sections as showcaseSections } from "./data/showcase.js";
 
+// The brand fills the page shell's header and footer, from the links in its site.js. Every brand
+// must have all three files; the build stops when one is missing.
+export { default as Header } from "@brand/header/Header.jsx";
+export { default as Footer } from "@brand/footer/Footer.jsx";
+export { default as site } from "@brand/site.js";
+
 /** @typedef {import("./data/types.js").Page} Page */
 
 const components = import.meta.glob("@brand/components/*/*.jsx", { eager: true, import: "default" });

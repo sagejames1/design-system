@@ -1,0 +1,94 @@
+// The page shell and each brand's header and footer. Brands design their own header and footer, so
+// these tests check what a visitor can do with them, not how they look: skip the header (WCAG 2.4.1),
+// find the landmarks, reach every navigation link by keyboard at any width, and see the current page.
+// Contrast, focus visibility and reflow are covered for them by the other tests, which scan the whole page.
+import { test, expect } from "@playwright/test";
+import { brandOf, contentPaths, openShowcase, siteOf } from "./support.js";
+
+const paths = () => ["/showcase/", ...contentPaths(brandOf())];
+
+test("the skip link is the first stop, shows when focused and jumps to the main content", async ({ page }) => {
+  await openShowcase(page, "/");
+  await page.keyboard.press("Tab");
+  const skip = page.locator(":focus");
+  await expect(skip, "the first Tab should reach the skip link").toHaveAttribute("href", "#main");
+  await expect(skip, "the skip link should be on screen while it has focus").toBeInViewport({ ratio: 1 });
+  await page.keyboard.press("Enter");
+  await page.keyboard.press("Tab");
+  const inMain = await page.evaluate(() => Boolean(document.activeElement?.closest("main")));
+  expect(inMain, "Tab after following the skip link should land on the first control in <main>").toBe(true);
+});
+
+test("every page has one banner, main and contentinfo landmark, and distinctly named navigation", async ({ page }) => {
+  for (const path of paths()) {
+    await openShowcase(page, path);
+    for (const role of ["banner", "main", "contentinfo"]) {
+      await expect.soft(page.getByRole(role), `${path} needs exactly one ${role} landmark`).toHaveCount(1);
+    }
+    const names = await page.getByRole("navigation").evaluateAll((navs) =>
+      navs.map((nav) => {
+        const labelledBy = nav.getAttribute("aria-labelledby");
+        return (labelledBy ? document.getElementById(labelledBy)?.textContent : nav.getAttribute("aria-label")) ?? "";
+      }),
+    );
+    if (names.length > 1) {
+      expect
+        .soft(
+          names.filter((name) => !name.trim()),
+          `${path}: name every <nav> with aria-label`,
+        )
+        .toEqual([]);
+      expect.soft(new Set(names).size, `${path}: each <nav> needs a different name, not ${names}`).toBe(names.length);
+    }
+  }
+});
+
+test("Tab reaches every link in the site's nav from the header, at every width", async ({ page }) => {
+  const { nav } = await siteOf(brandOf());
+  for (const width of [320, 768, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    await openShowcase(page, "/");
+    const reached = new Set();
+    // Tab through the header until focus enters main, opening any collapsed menu on the way
+    for (let i = 0; i < 100; i++) {
+      await page.keyboard.press("Tab");
+      const focus = await page.evaluate(() => {
+        const el = document.activeElement;
+        return {
+          inMain: Boolean(el?.closest("main")),
+          inHeader: Boolean(el?.closest("header") && !el.closest("main")),
+          href: el?.getAttribute("href"),
+          collapsed: el?.getAttribute("aria-expanded") === "false",
+        };
+      });
+      if (focus.inMain) break;
+      if (focus.inHeader && focus.href) reached.add(focus.href);
+      if (focus.inHeader && focus.collapsed) await page.keyboard.press("Enter");
+    }
+    const missing = nav.filter(({ href }) => !reached.has(href)).map(({ href, label }) => `${label} (${href})`);
+    expect.soft(missing, `at ${width}px, Tab through the header should reach every link in site.js nav`).toEqual([]);
+  }
+});
+
+test("the footer links to everything in the site's footer list", async ({ page }) => {
+  const { footer } = await siteOf(brandOf());
+  await openShowcase(page, "/");
+  for (const { href, label } of footer) {
+    await expect
+      .soft(page.getByRole("contentinfo").locator(`a[href="${href}"]`), `the footer should link to ${label} (${href})`)
+      .not.toHaveCount(0);
+  }
+});
+
+test('links in the header and footer mark the current page, and only it, with aria-current="page"', async ({
+  page,
+}) => {
+  for (const path of paths()) {
+    await openShowcase(page, path);
+    const links = await page
+      .locator("header:not(main header) a[href], footer:not(main footer) a[href]")
+      .evaluateAll((as) => as.map((a) => ({ href: a.getAttribute("href"), current: a.getAttribute("aria-current") })));
+    const wrong = links.filter(({ href, current }) => (href === path) !== (current === "page"));
+    expect.soft(wrong, `on ${path}, only links to ${path} should have aria-current="page"`).toEqual([]);
+  }
+});

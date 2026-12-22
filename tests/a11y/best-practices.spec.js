@@ -45,8 +45,9 @@ test.describe("reduced motion (WCAG 2.3.3, best practice)", () => {
 
   test("nothing moves when the visitor asks for reduced motion", async ({ page }) => {
     for (const control of await page.locator("a[href], button, [tabindex]").all()) {
-      await control.hover();
+      // Focus first: some controls, such as the skip link, are only on screen while focused
       await control.focus();
+      await control.hover();
     }
     const moving = await page.evaluate(() => {
       const motion =

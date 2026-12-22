@@ -1,0 +1,16 @@
+@layer components {
+  [data-skip-link] {
+    position: absolute;
+    inset-block-start: var(--sj-space-sm);
+    inset-inline-start: var(--sj-space-sm);
+    z-index: 1;
+    padding: var(--sj-space-sm) var(--sj-space-md);
+    background-color: var(--sj-color-bg);
+    border-radius: var(--sj-radius);
+
+    /* Moved above the top of the page, not hidden, so screen readers still find it */
+    &:not(:focus) {
+      translate: 0 -200%;
+    }
+  }
+}

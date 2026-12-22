@@ -41,6 +41,9 @@ export const contentPaths = (brand) =>
     .filter((file) => file.endsWith(".js"))
     .map((file) => (file === "index.js" ? "/" : `/${file.slice(0, -3)}/`));
 
+// A brand's site.js: its name and the links its header and footer must show
+export const siteOf = async (brand) => (await import(`${src}brands/${brand}/site.js`)).default;
+
 export async function openShowcase(page, path = "/showcase/") {
   await page.addInitScript({ path: fileURLToPath(new URL("./browser.js", import.meta.url)) });
   await page.goto(path);

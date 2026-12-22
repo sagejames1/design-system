@@ -12,7 +12,7 @@ src/components/<name>/
   <name>.css     its styles, imported by the .jsx
 ```
 
-Each component gets its own folder and its own CSS file. Look at `card/` for a plain component and `section-header/` for one that renders nothing when it has no content.
+Each component gets its own folder and its own CSS file. Look at `card/` for a plain component and `section-header/` for one that renders nothing when it has no content. `skip-link/` is placed by the page shell, not by sets, and brands may use components in their header and footer.
 
 ## Rules
 

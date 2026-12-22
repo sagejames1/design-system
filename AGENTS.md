@@ -57,7 +57,7 @@ Never:
 - `.content-width` is the container for `@container` queries, and an element cannot query itself.
 - A section whose `type` is neither a core set nor a brand component fails `npm run build`. `npm run typecheck` catches it in `showcase.js` sooner.
 - The showcase page, `/showcase/`, has several `h1` elements on purpose. Real pages, in `src/brands/<brand>/content/`, have one, and a test checks it.
-- A brand is a folder: `theme.css`, `content/` and optional `components/`. Everything is found by folder name, so never register a brand or a brand component in shared code.
+- A brand is a folder: `theme.css`, `site.js`, `header/`, `footer/`, `content/` and optional `components/`. The build stops if `site.js`, `header/Header.jsx` or `footer/Footer.jsx` is missing. Everything is found by folder name, so never register a brand or a brand component in shared code.
 
 ## Git
 
