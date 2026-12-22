@@ -22,8 +22,8 @@ src/
       reset.css       box sizing, body margin, images
       tokens.css      the --sj-* variables, colors as light-dark()
       elements.css    color schemes, body, headings, links, focus ring
-      sets.css        .content-width and section spacing
-      layouts.css     .content-narrow, -base, -full
+      sets.css        section spacing
+      layouts.css     .content-width, -narrow, -base, -full
   brands/
     default/theme.css brand overrides for the tokens (empty: the defaults)
     acme/theme.css    a sample brand
@@ -128,19 +128,19 @@ Automated tests can't judge everything, so still check new work with a screen re
 
 `src/data/showcase.js` drives the showcase page: every heading level, text style, content width and component. The page has several `h1` elements on purpose, so don't copy it as a real page.
 
-**Content widths.** `layouts.css` provides three classes that center a block and cap its width, minus a 2rem gutter on small screens:
+**Content widths.** `layouts.css` provides the width classes. Narrow and base center a block and cap its width, minus a 2rem gutter on small screens; full spans the screen:
 
 | Class             | Max width                                                                     |
 | ----------------- | ----------------------------------------------------------------------------- |
 | `.content-narrow` | 40rem                                                                         |
 | `.content-base`   | 72rem, the default. `.content-width`, which every set uses, is the same width |
-| `.content-full`   | 160rem, with no gutter                                                        |
+| `.content-full`   | none: edge to edge at any size, with no gutter                                |
 
 `.content-full` is for background bands. Put the content inside it in a `.content-base`.
 
 **Bands.** Give a band `data-color-scheme="inverse"`. It paints `--sj-color-inverse-bg`, a dark brand color, and everything inside it uses the dark-theme colors, so text, links, the focus ring and cards stay readable in both themes. Never paint a band with `--sj-color-primary`: links and the focus ring use that color and would disappear.
 
-Change the sizes with `--sj-content-narrow`, `--sj-content-base`, `--sj-content-full` and `--sj-content-gutter`.
+Change the sizes with `--sj-content-narrow`, `--sj-content-base` and `--sj-content-gutter`.
 
 ## Working in this repo
 

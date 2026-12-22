@@ -25,7 +25,7 @@ Do not put set or component CSS in `base/`. A CSS file that no `.jsx` imports do
 | ------------ | ----------------------------------------------------------------------------------------- |
 | `reset`      | `base/reset.css`: box sizing, body margin, images                                         |
 | `base`       | `base/tokens.css` and `base/elements.css`: the variables, color schemes and bare elements |
-| `layouts`    | `base/sets.css` and `base/layouts.css`: the shared layout classes and set spacing         |
+| `layouts`    | `base/layouts.css` and `base/sets.css`: the shared layout classes and set spacing         |
 | `components` | every set and component file                                                              |
 | `brand`      | the brand's `theme.css`, which `site.css` imports into it                                 |
 

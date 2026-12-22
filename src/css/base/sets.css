@@ -1,11 +1,4 @@
 @layer layouts {
-  /* Query container for everything inside a set */
-  .content-width {
-    container-type: inline-size;
-    inline-size: min(100% - var(--sj-content-gutter), var(--sj-content-base));
-    margin-inline: auto;
-  }
-
   [data-set] {
     padding-block: var(--sj-space-lg);
 

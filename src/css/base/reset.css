@@ -9,8 +9,10 @@
     margin: 0;
   }
 
+  /* block-size: auto keeps the ratio when max-inline-size shrinks an image with width and height attributes */
   img {
     display: block;
     max-inline-size: 100%;
+    block-size: auto;
   }
 }

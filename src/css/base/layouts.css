@@ -1,7 +1,7 @@
 @layer layouts {
   .content-narrow,
   .content-base,
-  .content-full {
+  .content-width {
     margin-inline: auto;
   }
 
@@ -10,11 +10,19 @@
     inline-size: min(100% - var(--sj-content-gutter), var(--sj-content-narrow));
   }
 
-  .content-base {
+  /* .content-width is the base width that every set uses */
+  .content-base,
+  .content-width {
     inline-size: min(100% - var(--sj-content-gutter), var(--sj-content-base));
   }
 
+  /* Query container for everything inside a set */
+  .content-width {
+    container-type: inline-size;
+  }
+
+  /* Edge to edge at any screen size. Its content sits in a .content-base, which caps the width */
   .content-full {
-    inline-size: min(100%, var(--sj-content-full));
+    inline-size: 100%;
   }
 }

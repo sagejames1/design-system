@@ -35,6 +35,11 @@
     background-color: var(--sj-color-inverse-bg);
   }
 
+  /* An anchor target keeps some room above it, and the room a sticky header will need */
+  [id] {
+    scroll-margin-block-start: var(--sj-space-lg);
+  }
+
   h1,
   h2,
   h3,
