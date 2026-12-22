@@ -1,9 +1,22 @@
 name: Test
 
+# Runs only when something the built site or the tests depend on changes, so
+# docs-only and skills-only changes skip it
 on:
   push:
     branches: [main]
+    paths: &tested
+      - "src/**"
+      - "!src/**/*.md"
+      - "tests/**"
+      - "index.html"
+      - "package.json"
+      - "package-lock.json"
+      - "playwright.config.js"
+      - "vite.config.js"
+      - ".github/workflows/test.yml"
   pull_request:
+    paths: *tested
 
 jobs:
   accessibility:

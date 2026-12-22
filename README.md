@@ -67,7 +67,7 @@ npx playwright install chromium   # once, downloads the test browser
 npm test                          # builds every brand and runs the tests
 ```
 
-The tests use Playwright and axe-core on the built showcase page, for every brand in `src/brands`, in light and dark mode, at desktop and phone sizes. Each brand is built into `dist-brands/<name>` and served on its own port, so a new brand is tested without editing the tests. CI runs them on every push and pull request (`.github/workflows/test.yml`). They fail on:
+The tests use Playwright and axe-core on the built showcase page, for every brand in `src/brands`, in light and dark mode, at desktop and phone sizes. Each brand is built into `dist-brands/<name>` and served on its own port, so a new brand is tested without editing the tests. CI runs them on pushes and pull requests that change the site, the tests or their config (`.github/workflows/test.yml`); changes to docs and `.agents/skills` alone skip them. They fail on:
 
 - any axe violation of WCAG 2.0, 2.1 or 2.2 A/AA, or an axe best practice, on the whole page and on each set and component
 - a color token pair or rendered text below WCAG 2 contrast (4.5:1 text, 3:1 large text, borders and focus rings) or below its APCA Lc target (Lc 75 body text, 60/45 for larger text, 30 borders, 45 focus ring)
