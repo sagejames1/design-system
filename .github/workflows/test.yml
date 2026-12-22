@@ -30,6 +30,7 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run typecheck
+      - run: npm run contrast
       - uses: actions/cache@v4
         id: browser
         with:

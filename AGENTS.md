@@ -13,7 +13,8 @@ Stack: React 19, Vite 8, and plain CSS (cascade layers, native nesting, containe
 - `npm run lint` runs ESLint and checks Prettier formatting. It must pass before you finish. `npm run format` fixes the formatting.
 - `npm run typecheck` checks the JSDoc types in files that start with `// @ts-check`. It must pass before you finish. Start new `.js` and `.jsx` files with `// @ts-check`.
 - A visual change fails the screenshot tests in `tests/visual`. Check the diff, then run `npx playwright test tests/visual --update-snapshots` and commit the images with the change. Never update them to silence a change you did not intend.
-- `npm run contrast` is a quick color check in light and dark, with no browser. Run it after any color change. For a brand: `npm run contrast -- src/brands/<name>/theme.css`.
+- `npm run contrast` is a quick color check of every brand in light, dark and on the inverse band, with no browser. Run it after any color change. For one brand: `npm run contrast -- src/brands/<name>/theme.css`.
+- `BRAND=<name> npm run dev` shows a brand. Without `BRAND`, it is `default`.
 
 ## Read the README first
 

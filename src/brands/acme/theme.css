@@ -1,0 +1,15 @@
+/* Acme: a sample brand with teal links, warm grays, a sans-serif heading font and rounder corners */
+
+:root {
+  --sj-color-primary: light-dark(#115e59, #5eead4);
+  --sj-color-text: light-dark(#1c1917, #f5f5f4);
+  --sj-color-text-muted: light-dark(#57534e, #d6d3d1);
+  --sj-color-bg: light-dark(#fffdf8, #1c1917);
+  --sj-color-surface: light-dark(#f5f5f4, #292524);
+  --sj-color-border: light-dark(#78716c, #8a817c);
+  --sj-color-link-hover: light-dark(#042f2e, #ccfbf1);
+  --sj-color-inverse-bg: #042f2e;
+
+  --sj-font-heading: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --sj-radius: 12px;
+}

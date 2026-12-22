@@ -2,51 +2,23 @@
 // requires, and APCA lightness contrast (Lc), the WCAG 3 draft method, as a best practice.
 // Each project runs these in its color scheme, so both themes and the active brand are covered.
 import { test, expect } from "@playwright/test";
+import { REGIONS, roleOf, tokenPairs as pairsIn } from "../../scripts/contrast-rules.js";
 import { apcaLc, apcaTextMinimum, contrastRatio, hex, openShowcase, wcagTextMinimum } from "./support.js";
 
-// Every --sj-color-* token is found in the stylesheets and gets a role from its name, so new
-// tokens are checked against every background without editing this file:
-//   bg, surface, *-bg, surface-*  backgrounds that text and UI sit on
-//   border*                       boundaries of UI components
-//   focus*                        focus indicators
-//   anything else                 text (body, muted, links, primary, accents)
-// inverse-* tokens belong to bands ([data-color-scheme="inverse"]), so they are checked only inside one.
-const ROLES = {
-  // WCAG 1.4.3: 4.5:1. APCA: Lc 75, the minimum for body text
-  text: { ratio: 4.5, lc: 75 },
-  // WCAG 1.4.11: 3:1 for UI component boundaries. APCA: Lc 30 for meaningful non-text
-  border: { ratio: 3, lc: 30 },
-  // WCAG 1.4.11 and 2.4.13: 3:1. APCA: Lc 45 for thin details under 4px, like the 3px ring
-  focus: { ratio: 3, lc: 45 },
-};
-
-function roleOf(name) {
-  if (/^(bg|surface)(-|$)|-bg$/.test(name)) return "background";
-  if (name.startsWith("border")) return "border";
-  if (name.startsWith("focus")) return "focus";
-  return "text";
-}
-
-// The page in the current color scheme, and an inverse band inside it
-const REGIONS = [
-  { label: "page", scheme: null },
-  { label: "inverse band", scheme: "inverse" },
-];
-
-// Every foreground token on every background token that can sit under it, in the current color scheme and brand
+// Every foreground token on every background token that can sit under it, in the current color
+// scheme and brand. scripts/contrast-rules.js gives each token its role from its name.
 async function tokenPairs(page) {
   const pairs = [];
   for (const region of REGIONS) {
     const tokens = await page.evaluate((scheme) => window.a11y.colorTokens(scheme), region.scheme);
-    const names = Object.keys(tokens).filter((n) => region.scheme === "inverse" || !n.startsWith("inverse-"));
-    const backgrounds = names.filter((n) => roleOf(n) === "background");
-    expect(backgrounds.length, "no --sj-color-bg or --sj-color-surface tokens found").toBeGreaterThan(0);
-    for (const fg of names.filter((n) => roleOf(n) !== "background")) {
-      const role = roleOf(fg);
-      for (const bg of backgrounds) {
-        const label = `${region.label}: --sj-color-${fg} ${hex(tokens[fg])} (${role}) on --sj-color-${bg} ${hex(tokens[bg])}`;
-        pairs.push({ ...ROLES[role], fg: tokens[fg], bg: tokens[bg], label });
-      }
+    const names = Object.keys(tokens);
+    expect(
+      names.filter((n) => roleOf(n) === "background").length,
+      "no --sj-color-bg or --sj-color-surface tokens found",
+    ).toBeGreaterThan(0);
+    for (const { fg, bg, role, ratio, lc } of pairsIn(names, region)) {
+      const label = `${region.label}: --sj-color-${fg} ${hex(tokens[fg])} (${role}) on --sj-color-${bg} ${hex(tokens[bg])}`;
+      pairs.push({ ratio, lc, fg: tokens[fg], bg: tokens[bg], label });
     }
   }
   return pairs;

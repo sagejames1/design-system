@@ -1,7 +1,6 @@
 import { readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import AxeBuilder from "@axe-core/playwright";
-import { APCAcontrast, sRGBtoY } from "apca-w3";
 
 const src = fileURLToPath(new URL("../../src/", import.meta.url));
 const folders = (dir) =>
@@ -34,23 +33,7 @@ export function formatViolations(violations) {
     .join("\n");
 }
 
-// WCAG 2.x contrast ratio between two opaque [r, g, b] colors
-export function contrastRatio(a, b) {
-  const luminance = (rgb) => {
-    const [r, g, b] = rgb.slice(0, 3).map((c) => {
-      const s = c / 255;
-      return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
-    });
-    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-  };
-  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
-  return (hi + 0.05) / (lo + 0.05);
-}
-
-// APCA lightness contrast, as a positive Lc regardless of polarity
-export function apcaLc(text, background) {
-  return Math.abs(APCAcontrast(sRGBtoY(text.slice(0, 3)), sRGBtoY(background.slice(0, 3))));
-}
+export { apcaLc, contrastRatio, hex } from "../../scripts/contrast-rules.js";
 
 // WCAG 1.4.3: large text is at least 24px, or 18.66px (14pt) bold
 export function wcagTextMinimum(px, weight) {
@@ -67,5 +50,3 @@ export function apcaTextMinimum(px, weight, subFluent = false) {
   else lc = px >= 36 ? 45 : px >= 24 ? 60 : px >= 16 ? 75 : 90;
   return subFluent ? lc - 15 : lc;
 }
-
-export const hex = ([r, g, b]) => "#" + [r, g, b].map((c) => Math.round(c).toString(16).padStart(2, "0")).join("");

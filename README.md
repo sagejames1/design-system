@@ -24,7 +24,8 @@ src/
       sets.css        .content-width and section spacing
       layouts.css     .content-narrow, -base, -full
   brands/
-    default/theme.css brand overrides for the tokens
+    default/theme.css brand overrides for the tokens (empty: the defaults)
+    acme/theme.css    a sample brand
   sets/               page sections, one folder per type
     cards/Cards.jsx   one folder per set (also intro, headings, text, widths, schemes)
     cards/cards.css   scoped to [data-set="cards"]
@@ -37,9 +38,10 @@ src/
   pages/Showcase.jsx  a page: renders a list of sections
   data/showcase.js    the content for that page
   App.jsx
-  main.jsx            imports the CSS and the brand (@brand), mounts React
+  main.jsx            imports the CSS and the brand (BRAND), mounts React
 index.html            empty React shell (pages render in the browser)
 scripts/contrast.mjs   color contrast check (npm run contrast)
+scripts/contrast-rules.js contrast math and pair rules, shared with the tests
 ```
 
 ## Making a new brand
@@ -47,6 +49,8 @@ scripts/contrast.mjs   color contrast check (npm run contrast)
 1. Copy `src/brands/default` to `src/brands/<name>`.
 2. In `theme.css`, set only the variables that differ from `src/css/base/tokens.css`.
 3. Preview and build it with `BRAND=<name>`, such as `BRAND=acme npm run dev` or `BRAND=acme npm run build`. Without `BRAND`, the `default` brand is used.
+
+`src/brands/acme` is a sample brand with real overrides: colors, the heading font and the radius. The tests run against every brand folder, in light and dark.
 
 The brand file loads after the defaults, so its values win. Write each color once, with both themes in it: `--sj-color-primary: light-dark(#0f766e, #99f6e4);`. Then recheck contrast in both themes.
 
@@ -74,7 +78,7 @@ Variables you can set:
 
 The default colors meet WCAG 2 contrast (4.5:1 for text, 3:1 for UI) in both themes, and APCA Lc 75 or higher for text. The stylesheet also keeps link underlines, shows a 3px focus ring on `:focus-visible`, and uses `rem` units so text scales with the browser setting.
 
-Check contrast with `npm run contrast`, which reads `src/css/base/tokens.css`. For a brand, pass its file: `npm run contrast -- src/brands/<name>/theme.css`. It checks text, links, the focus ring and the card border in light, dark and on the inverse band, and exits with an error if a pair fails. Run it whenever colors change.
+Check contrast with `npm run contrast`. It checks every brand in `src/brands` on top of `src/css/base/tokens.css`; to check one, pass its file: `npm run contrast -- src/brands/<name>/theme.css`. It checks every foreground token against every background token in light, dark and on the inverse band, with the same rules and math as the browser tests (`scripts/contrast-rules.js`), and exits with an error if a pair fails. Run it whenever colors change. CI runs it too.
 
 ### Accessibility tests
 
