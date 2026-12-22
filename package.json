@@ -6,7 +6,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "playwright test"
+    "test": "playwright test",
+    "contrast": "node scripts/contrast.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",

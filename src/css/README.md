@@ -66,7 +66,7 @@ Things that catch people out:
 
 ### Accessibility
 
-- Text contrast must be at least 4.5:1 (WCAG 2) and APCA Lc 75, and UI and focus indicators at least 3:1, in both light and dark. Recheck with a contrast checker whenever a color changes.
+- Text contrast must be at least 4.5:1 (WCAG 2) and APCA Lc 75, and UI and focus indicators at least 3:1, in both light and dark. Run `npm run contrast` whenever a color changes, and fix every failing pair. For a brand, pass its file: `npm run contrast -- src/brands/<name>/theme.css`. The script reads `base/tokens.css`, applies the brand on top, and checks light and dark.
 - Never remove a focus outline without a visible replacement. Check that `overflow: hidden` does not clip it.
 - Links keep their underline. Color alone must not be the only cue.
 - For every transition or animation, nest `@media (prefers-reduced-motion: reduce)` in the same rule and turn it off.
@@ -92,3 +92,4 @@ The default is no comment. Add one only when someone could tidy the code and sil
 4. It works at 320px, at tablet width and at desktop width, in light and dark.
 5. Keyboard focus is visible.
 6. Reduced motion and print are handled where they apply.
+7. `npm run contrast` passes if you touched a color.

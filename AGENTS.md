@@ -1,0 +1,57 @@
+# Agent guide
+
+A foundation design system for marketing sites. A new brand is one CSS file. Read `README.md` for the overview.
+
+Stack: React 19, Vite 8, and plain CSS (cascade layers, native nesting, container queries) driven by `--sj-*` variables. No Tailwind, no TypeScript and no router. Accessibility tests run with Playwright and axe.
+
+## Commands
+
+- `npm install`
+- `npm run dev` starts the showcase page. Edits to CSS and `src/data/showcase.js` reload live.
+- `npm run build` must pass before you finish. Its output, `dist/`, is gitignored.
+- `npm test` builds the site and runs the accessibility tests (axe, contrast, keyboard, reflow) in light and dark. Run `npx playwright install chromium` once first. It must pass before you finish, and CI runs it on every push.
+- `npm run contrast` is a quick color check in light and dark, with no browser. Run it after any color change. For a brand: `npm run contrast -- src/brands/<name>/theme.css`.
+
+## Read the README first
+
+Each source directory has a README with the rules for it. Read the one for the directory you are editing before you change it:
+
+- `src/css/README.md`: CSS rules and standards. Required for any CSS change.
+- `src/sets/README.md`: page sections, plus reference notes from the Statamic project.
+- `src/components/README.md`: reusable pieces such as the card.
+- `src/brands/README.md`: brand overrides.
+- `src/data/README.md`: the content shape for each section type.
+- `src/pages/README.md`: pages.
+
+If a README and the code disagree, follow the newest files in `src/sets/` and `src/components/`, and tell the user.
+
+## Boundaries
+
+Always:
+- Check changes on the showcase page at 320px, tablet and desktop width, in light and dark.
+- Run `npm run contrast` after changing any color, in `tokens.css` or a brand, and fix every failing pair.
+- Update the matching README and `src/data/showcase.js` in the same change when you add or change a set, component, token or section type. The tests require every folder in `src/sets` and `src/components` to appear on the showcase page.
+
+Ask first:
+- Adding a token, breakpoint, layer or shared class.
+- Changing any file in `src/css/base/`.
+- Adding an option or variant the design does not require.
+
+Never:
+- Hard-code a color, font or spacing value. Use an `--sj-*` variable.
+- Write CSS outside `@layer components`, except `:root` variables and brand `theme.css` files.
+- Put a brand name or brand condition in a shared file, or edit another brand's folder.
+- Style markup or variants that do not exist yet.
+- Commit `node_modules/`, `dist/` or secrets.
+
+## Gotchas
+
+- A CSS file does nothing unless a `.jsx` file or `src/css/site.css` imports it.
+- A brand's `theme.css` also overrides dark mode. Set a dark value for every color it changes.
+- `.content-width` is the container for `@container` queries, and an element cannot query itself.
+- A section whose `type` is not in `src/sets/index.js` is skipped without an error. Check the spelling if a section does not appear.
+- The showcase page has several `h1` elements on purpose. Real pages have one.
+
+## Git
+
+There are two remotes: `origin` (the Amp project) and `github`. Commit and push only when asked. Write the commit message as a short imperative subject, then a body that says why. When asked to push everywhere, push `main` to both.

@@ -35,6 +35,7 @@ src/
   App.jsx
   main.jsx            imports the CSS and the brand, mounts React
 index.html            empty React shell
+scripts/contrast.mjs   color contrast check (npm run contrast)
 ```
 
 ## Making a new brand
@@ -57,7 +58,7 @@ Variables you can set:
 
 The default colors meet WCAG 2 contrast (4.5:1 for text, 3:1 for UI) in both themes, and APCA Lc 75 or higher for text. The stylesheet also keeps link underlines, shows a 3px focus ring on `:focus-visible`, and uses `rem` units so text scales with the browser setting.
 
-Recheck contrast whenever a brand changes colors.
+Check contrast with `npm run contrast`, which reads `src/css/base/tokens.css`. For a brand, pass its file: `npm run contrast -- src/brands/<name>/theme.css`. It checks text, links, the focus ring and the card border in light and dark, and exits with an error if a pair fails. Run it whenever colors change.
 
 ### Accessibility tests
 
