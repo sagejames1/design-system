@@ -1,11 +1,12 @@
 // Screenshots of each set and brand component at phone, tablet and desktop width, in every brand,
 // compared with the committed ones in sets.spec.js-snapshots. A change that moves pixels fails here;
-// after checking the diff in the report, accept it with `npx playwright test tests/visual --update-snapshots`.
+// after checking the diff in the report, accept it with `npm run test:screenshots -- --update-snapshots`.
 import { test, expect } from "@playwright/test";
 import { brandComponentNames, brandNames, brandOf, openShowcase, setNames } from "../a11y/support.js";
 
-// Fonts render differently on each operating system, so the snapshots are Linux only, like CI
-test.skip(process.platform !== "linux", "screenshots are compared on Linux only");
+// Text renders slightly differently on every machine, so screenshots are taken and compared only in
+// the Playwright Docker image, as CI does. Run them locally with `npm run test:screenshots`.
+test.skip(!process.env.PLAYWRIGHT_CONTAINER, "screenshots run only in the Playwright image: npm run test:screenshots");
 
 // Core sets appear in every brand; a brand component only in its own brand
 const sections = [

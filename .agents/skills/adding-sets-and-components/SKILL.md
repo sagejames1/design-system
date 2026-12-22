@@ -32,5 +32,5 @@ A component only one brand needs goes in that brand's `components/` folder inste
 ## Before you finish
 
 1. `node .agents/skills/reviewing-token-changes/scripts/check-tokens.mjs` passes, so every `var(--sj-…)` you used exists.
-2. `npm run lint`, `npm run typecheck`, `npm run build` and `npm test` pass. The tests cover every brand, both themes, phone size and screenshots; check and accept new screenshots with `npx playwright test tests/visual --update-snapshots`.
+2. `npm run lint`, `npm run typecheck`, `npm run build` and `npm test` pass. The tests cover every brand, both themes, phone size and screenshots; check and accept new screenshots with `npm run test:screenshots -- --update-snapshots`, which needs Docker.
 3. You looked at the showcase (`npm run dev`, then `/showcase/`) at 320px, tablet and desktop width, in light and dark, with keyboard focus visible and nothing scrolling sideways at 320px.

@@ -89,9 +89,16 @@ The tests use Playwright and axe-core on the built site of every brand in `src/b
 
 ### Screenshot tests
 
-`tests/visual` takes a screenshot of every set at 320px, 768px and 1280px, in light and dark, and compares it with the committed one in `tests/visual/sets.spec.js-snapshots`. A change that moves pixels fails, so a token or base change shows which sets it touches. When the change is intended, look at the diff in the report (`npx playwright show-report`), then accept it with `npx playwright test tests/visual --update-snapshots` and commit the new images with the change.
+`tests/visual` takes a screenshot of every set and brand component at 320px, 768px and 1280px, in light and dark, for every brand, and compares it with the committed one in `tests/visual/sets.spec.js-snapshots`. A change that moves one pixel fails, so a token or base change shows which sets it touches.
 
-Fonts render differently on each operating system, so the screenshots are Linux only, like CI. On macOS and Windows these tests are skipped.
+Text renders slightly differently on every machine, so the screenshots are taken and compared only in Playwright's Docker image, which CI runs everything in. Plain `npm test` skips them. With Docker running:
+
+```sh
+npm run test:screenshots                          # compare
+npm run test:screenshots -- --update-snapshots    # accept an intended change
+```
+
+Look at the diff in the report (`npx playwright show-report`) before accepting, and commit the new images with the change. When `@playwright/test` is upgraded, change the image tag in `package.json` and `.github/workflows/test.yml` to match, then update the screenshots.
 
 New work is covered without editing the tests, as long as it follows the conventions:
 

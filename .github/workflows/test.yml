@@ -29,27 +29,19 @@ on:
 jobs:
   accessibility:
     runs-on: ubuntu-latest
+    # The Playwright image has the browsers, Node and the fonts the committed screenshots were
+    # taken with, so screenshots match pixel for pixel. Its version follows @playwright/test.
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble
+      options: --ipc=host
+    env:
+      PLAYWRIGHT_CONTAINER: "1"
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version-file: .nvmrc
-          cache: npm
       - run: npm ci
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run contrast
-      - uses: actions/cache@v4
-        id: browser
-        with:
-          path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
-      # The tests run headless, so Chromium needs only its headless shell. A cache hit skips the
-      # download but still installs the system libraries the browsers need.
-      - run: npx playwright install --with-deps --only-shell chromium && npx playwright install --with-deps webkit
-        if: steps.browser.outputs.cache-hit != 'true'
-      - run: npx playwright install-deps chromium webkit
-        if: steps.browser.outputs.cache-hit == 'true'
       - run: npm test
       - uses: actions/upload-artifact@v4
         if: failure()

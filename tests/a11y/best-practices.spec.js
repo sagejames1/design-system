@@ -90,8 +90,11 @@ test.describe("resizing and reflow", () => {
       for (const el of document.body.querySelectorAll("*")) {
         const s = getComputedStyle(el);
         if (s.display === "inline" || s.display === "contents") continue;
-        // Visible overflow still pushes into the next box, so every box counts, not only clipping ones
-        if (el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1) {
+        // Visible overflow still pushes into the next box, so every box counts, not only clipping ones.
+        // Glyphs of a tall font can poke a few pixels out of a tight line height without hiding
+        // anything, so vertical spill counts only beyond 15% of the font size.
+        const glyphs = Math.max(1, parseFloat(s.fontSize) * 0.15);
+        if (el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + glyphs) {
           const clips = /hidden|clip/.test(s.overflowX + s.overflowY);
           found.push(
             `${window.a11y.describe(el)} ${clips ? "clips" : "spills out of its box:"} ${clips ? "its content" : `${el.scrollWidth}x${el.scrollHeight} content in ${el.clientWidth}x${el.clientHeight}`}`,

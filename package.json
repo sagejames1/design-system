@@ -10,7 +10,8 @@
     "contrast": "node scripts/contrast.mjs",
     "typecheck": "tsc -p jsconfig.json",
     "lint": "eslint . && prettier --check .",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "test:screenshots": "docker run --rm --ipc=host --user \"$(id -u):$(id -g)\" -e HOME=/tmp -e PLAYWRIGHT_CONTAINER=1 -v \"$PWD\":/work -w /work mcr.microsoft.com/playwright:v1.66.1-noble npx playwright test tests/visual"
   },
   "dependencies": {
     "react": "^19.3.1",

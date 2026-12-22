@@ -23,7 +23,7 @@ Run these from the repository root:
 
 - `npm run contrast -- src/brands/<name>/theme.css` checks every foreground token against every background in light, dark and on the inverse band, with the same rules as the tests. It reads hex colors, `var()` aliases and `light-dark()`, so write colors as hex.
 - `node .agents/skills/reviewing-token-changes/scripts/check-tokens.mjs` finds misspelled or removed tokens. A misspelled variable fails silently in the browser; `npm test` also fails on it, and on a raw color outside the color tokens.
-- `npm test` is final. It also checks the rendered text and the screenshots, so it can fail where `npm run contrast` passes. A new brand needs its screenshots once: check them, then run `npx playwright test tests/visual --update-snapshots`.
+- `npm test` is final. It also checks the rendered text and the screenshots, so it can fail where `npm run contrast` passes. A new brand needs its screenshots once: check them, then run `npm run test:screenshots -- --update-snapshots`, which needs Docker.
 
 ## Fixing a failing pair
 
