@@ -1,0 +1,33 @@
+@layer components {
+  :root {
+    --sj-content-narrow: 40rem;
+    --sj-content-base: 48rem;
+    --sj-content-wide: 64rem;
+    --sj-content-full: 160rem;
+    --sj-content-gutter: 2rem;
+  }
+
+  .content-narrow,
+  .content-base,
+  .content-wide,
+  .content-full {
+    margin-inline: auto;
+  }
+
+  /* Fill the screen minus the gutter, up to the maximum for each size */
+  .content-narrow {
+    inline-size: min(100% - var(--sj-content-gutter), var(--sj-content-narrow));
+  }
+
+  .content-base {
+    inline-size: min(100% - var(--sj-content-gutter), var(--sj-content-base));
+  }
+
+  .content-wide {
+    inline-size: min(100% - var(--sj-content-gutter), var(--sj-content-wide));
+  }
+
+  .content-full {
+    inline-size: min(100%, var(--sj-content-full));
+  }
+}

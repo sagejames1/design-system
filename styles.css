@@ -70,109 +70,90 @@
   }
 }
 
-/* ==========================================================================
-   Base elements
-   ========================================================================== */
+@layer components {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
+  body {
+    margin: 0;
+    font-family: var(--sj-font-body);
+    font-size: var(--sj-font-size);
+    font-weight: var(--sj-font-weight-normal);
+    line-height: var(--sj-line-height);
+    color: var(--sj-color-text);
+    background-color: var(--sj-color-bg);
+  }
 
-body {
-  margin: 0;
-  font-family: var(--sj-font-body);
-  font-size: var(--sj-font-size);
-  font-weight: var(--sj-font-weight-normal);
-  line-height: var(--sj-line-height);
-  color: var(--sj-color-text);
-  background-color: var(--sj-color-bg);
-}
+  h1,
+  h2,
+  h3 {
+    margin-block: 0 var(--sj-space-md);
+    font-family: var(--sj-font-heading);
+    font-weight: var(--sj-font-weight-bold);
+    line-height: var(--sj-line-height-heading);
+  }
 
-h1,
-h2,
-h3 {
-  margin: 0 0 var(--sj-space-md);
-  font-family: var(--sj-font-heading);
-  font-weight: var(--sj-font-weight-bold);
-  line-height: var(--sj-line-height-heading);
-}
+  h1 { font-size: var(--sj-font-size-h1); }
+  h2 { font-size: var(--sj-font-size-h2); }
+  h3 { font-size: var(--sj-font-size-h3); }
 
-h1 { font-size: var(--sj-font-size-h1); }
-h2 { font-size: var(--sj-font-size-h2); }
-h3 { font-size: var(--sj-font-size-h3); }
+  p {
+    margin-block: 0 var(--sj-space-md);
+  }
 
-p {
-  margin: 0 0 var(--sj-space-md);
-}
+  /* Links keep the browser underline so color is not the only cue (WCAG 1.4.1) */
+  a {
+    color: var(--sj-color-link);
+    text-underline-offset: 0.15em;
+  }
 
-a {
-  color: var(--sj-color-link);
-}
+  a:hover {
+    color: var(--sj-color-link-hover);
+    text-decoration-thickness: 2px;
+  }
 
-/* Links keep the browser underline so color is not the only cue (WCAG 1.4.1) */
-a {
-  text-underline-offset: 0.15em;
-}
+  /* Visible keyboard focus (WCAG 2.4.7, 2.4.13) */
+  :focus-visible {
+    outline: 3px solid var(--sj-color-focus);
+    outline-offset: 2px;
+  }
 
-a:hover {
-  color: var(--sj-color-link-hover);
-  text-decoration-thickness: 2px;
-}
+  small {
+    font-size: var(--sj-font-size-sm);
+    color: var(--sj-color-text-muted);
+  }
 
-/* Visible keyboard focus (WCAG 2.4.7, 2.4.13) */
-:focus-visible {
-  outline: 3px solid var(--sj-color-focus);
-  outline-offset: 2px;
-}
+  code,
+  pre {
+    font-family: var(--sj-font-mono);
+  }
 
-small {
-  font-size: var(--sj-font-size-sm);
-  color: var(--sj-color-text-muted);
-}
+  img {
+    display: block;
+    max-inline-size: 100%;
+  }
 
-code,
-pre {
-  font-family: var(--sj-font-mono);
-}
+  /* Query container for everything inside a set */
+  .content-width {
+    container-type: inline-size;
+    max-inline-size: var(--sj-max-width);
+    margin-inline: auto;
+    padding-inline: var(--sj-space-md);
+  }
 
-img {
-  max-width: 100%;
-  display: block;
-}
+  [data-set="sample"] {
+    padding-block: var(--sj-space-lg);
 
-/* ==========================================================================
-   Layout helpers
-   ========================================================================== */
+    .content-width > div {
+      display: grid;
+      gap: var(--sj-space-lg);
 
-.sj-container {
-  max-width: var(--sj-max-width);
-  margin: 0 auto;
-  padding: 0 var(--sj-space-md);
-}
-
-/* ==========================================================================
-   Components
-   ========================================================================== */
-
-.sj-button {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem; /* at least 24px (WCAG 2.5.8); 44px is the comfortable target */
-  padding: var(--sj-space-sm) var(--sj-space-md);
-  font: inherit;
-  color: var(--sj-color-bg);
-  background-color: var(--sj-color-primary);
-  text-decoration: none;
-  border: none;
-  border-radius: var(--sj-radius);
-  cursor: pointer;
-}
-
-.sj-card {
-  padding: var(--sj-space-lg);
-  background-color: var(--sj-color-surface);
-  border: 1px solid var(--sj-color-border);
-  border-radius: var(--sj-radius);
+      @container (width >= 768px) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+  }
 }

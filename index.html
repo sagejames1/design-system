@@ -6,30 +6,35 @@
   <meta name="color-scheme" content="light dark">
   <title>Sample page</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="layouts.css">
 </head>
 <body>
-  <main class="sj-container">
-    <h1>Sample page</h1>
-    <p>
-      This page previews the base styles. Change a value in <code>:root</code>
-      in <a href="styles.css">styles.css</a> and reload to see it update.
-      Switch your system to dark mode to see the dark theme.
-    </p>
-    <p><small>Small, muted text uses its own color and size variables.</small></p>
-
-    <h2>Headings</h2>
-    <h3>Third-level heading</h3>
-    <p>Body text sits at the base font size, with comfortable line height.</p>
-
-    <h2>Components</h2>
-    <p>
-      <a class="sj-button" href="#">Button</a>
-    </p>
-
-    <div class="sj-card">
-      <h3>Card</h3>
-      <p>Cards use the surface and border colors. They can hold a <a href="#">link</a>.</p>
+  <section data-set="sample">
+    <div class="content-width">
+      <div>
+        <div>
+          <h1>Sample page</h1>
+          <p>
+            This page previews the base styles. Change a value in <code>:root</code>
+            in <a href="styles.css">styles.css</a> and reload to see it update.
+            Switch your system to dark mode to see the dark theme.
+          </p>
+          <p><small>Small, muted text uses its own color and size variables.</small></p>
+        </div>
+        <div>
+          <h2>Headings</h2>
+          <h3>Third-level heading</h3>
+          <p>Body text sits at the base font size, with comfortable line height.</p>
+        </div>
+      </div>
     </div>
-  </main>
+  </section>
+
+  <section>
+    <div class="content-narrow"><p>Narrow content width.</p></div>
+    <div class="content-base"><p>Base content width.</p></div>
+    <div class="content-wide"><p>Wide content width.</p></div>
+    <div class="content-full"><p>Full content width.</p></div>
+  </section>
 </body>
 </html>
