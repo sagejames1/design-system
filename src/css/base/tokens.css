@@ -1,0 +1,71 @@
+/* ==========================================================================
+   Base variables
+   ========================================================================== */
+
+:root {
+  /* Colors */
+  --sj-color-primary: #1d4ed8;
+  --sj-color-text: #1f2937;
+  --sj-color-text-muted: #4b5563;
+  --sj-color-bg: #ffffff;
+  --sj-color-surface: #f3f4f6;
+  --sj-color-border: #6b7280;
+  --sj-color-link: var(--sj-color-primary);
+  --sj-color-link-hover: #1e3a8a;
+  --sj-color-focus: var(--sj-color-primary);
+
+  /* Fonts */
+  --sj-font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --sj-font-heading: Georgia, "Times New Roman", serif;
+  --sj-font-mono: ui-monospace, Menlo, Consolas, monospace;
+
+  /* Font sizes */
+  --sj-font-size: 1.1rem;
+  --sj-font-size-sm: 0.9rem;
+  --sj-font-size-h1: 2.5rem;
+  --sj-font-size-h2: 2rem;
+  --sj-font-size-h3: 1.5rem;
+  --sj-font-size-h4: 1.25rem;
+  --sj-font-size-h5: 1.1rem;
+  --sj-font-size-h6: 0.9rem;
+
+  /* Font weights and line height */
+  --sj-font-weight-normal: 400;
+  --sj-font-weight-bold: 700;
+  --sj-line-height: 1.6;
+  --sj-line-height-heading: 1.2;
+
+  /* Spacing */
+  --sj-space-md: 1rem;
+  --sj-space-lg: 2rem;
+
+  /* Layout */
+  --sj-max-width: 1200px;
+  --sj-radius: 6px;
+  --sj-content-narrow: 40rem;
+  --sj-content-base: 48rem;
+  --sj-content-wide: 64rem;
+  --sj-content-full: 160rem;
+  --sj-content-gutter: 2rem;
+
+  /* Tells the browser to use light form controls and scrollbars */
+  color-scheme: light;
+}
+
+/* ==========================================================================
+   Dark mode (follows the visitor's system setting)
+   ========================================================================== */
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --sj-color-primary: #bfdbfe;
+    --sj-color-text: #f3f4f6;
+    --sj-color-text-muted: #cbd5e1;
+    --sj-color-bg: #111827;
+    --sj-color-surface: #1f2937;
+    --sj-color-border: #6b7280;
+    --sj-color-link-hover: #eff6ff;
+
+    color-scheme: dark;
+  }
+}

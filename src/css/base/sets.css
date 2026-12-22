@@ -1,0 +1,14 @@
+@layer components {
+  /* Query container for everything inside a set */
+  .content-width {
+    container-type: inline-size;
+    inline-size: 100%;
+    max-inline-size: var(--sj-max-width);
+    margin-inline: auto;
+    padding-inline: var(--sj-space-md);
+  }
+
+  [data-set] {
+    padding-block: var(--sj-space-lg);
+  }
+}

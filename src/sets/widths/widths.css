@@ -1,0 +1,6 @@
+@layer components {
+  [data-set="widths"] {
+    display: grid;
+    gap: var(--sj-space-md);
+  }
+}

@@ -1,13 +1,11 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import "./styles.css";
-import "./layouts.css";
-import Card from "./components/card/Card.jsx";
+import "./css/site.css";
+import "./brands/default/theme.css"; // the brand: change this one line
+import App from "./App.jsx";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <Card title="Card">
-      <p>Cards use the surface and border colors. They can hold a <a href="#">link</a>.</p>
-    </Card>
+    <App />
   </StrictMode>,
 );

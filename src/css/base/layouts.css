@@ -1,12 +1,4 @@
 @layer components {
-  :root {
-    --sj-content-narrow: 40rem;
-    --sj-content-base: 48rem;
-    --sj-content-wide: 64rem;
-    --sj-content-full: 160rem;
-    --sj-content-gutter: 2rem;
-  }
-
   .content-narrow,
   .content-base,
   .content-wide,

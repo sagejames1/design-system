@@ -1,0 +1,72 @@
+@layer components {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--sj-font-body);
+    font-size: var(--sj-font-size);
+    font-weight: var(--sj-font-weight-normal);
+    line-height: var(--sj-line-height);
+    color: var(--sj-color-text);
+    background-color: var(--sj-color-bg);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    margin-block: 0 var(--sj-space-md);
+    font-family: var(--sj-font-heading);
+    font-weight: var(--sj-font-weight-bold);
+    line-height: var(--sj-line-height-heading);
+  }
+
+  h1 { font-size: var(--sj-font-size-h1); }
+  h2 { font-size: var(--sj-font-size-h2); }
+  h3 { font-size: var(--sj-font-size-h3); }
+  h4 { font-size: var(--sj-font-size-h4); }
+  h5 { font-size: var(--sj-font-size-h5); }
+  h6 { font-size: var(--sj-font-size-h6); }
+
+  p {
+    margin-block: 0 var(--sj-space-md);
+  }
+
+  /* Links keep the browser underline so color is not the only cue (WCAG 1.4.1) */
+  a {
+    color: var(--sj-color-link);
+    text-underline-offset: 0.15em;
+  }
+
+  a:hover {
+    color: var(--sj-color-link-hover);
+    text-decoration-thickness: 2px;
+  }
+
+  /* Visible keyboard focus (WCAG 2.4.7, 2.4.13) */
+  :focus-visible {
+    outline: 3px solid var(--sj-color-focus);
+    outline-offset: 2px;
+  }
+
+  small {
+    font-size: var(--sj-font-size-sm);
+    color: var(--sj-color-text-muted);
+  }
+
+  code,
+  pre {
+    font-family: var(--sj-font-mono);
+  }
+
+  img {
+    display: block;
+    max-inline-size: 100%;
+  }
+}

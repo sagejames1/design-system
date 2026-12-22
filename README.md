@@ -1,61 +1,75 @@
 # design-system
 
-A small CSS starter built on `--sj-*` custom properties, with a dark theme and accessible color contrast, plus React components. The stylesheets are plain CSS. Vite builds the components.
+A foundation for marketing sites. Colors, fonts and sizes are `--sj-*` CSS variables, so a new brand is one CSS file. It ships with a dark theme, accessible contrast, and React components built with Vite.
 
-## Files
+## Quick start
 
-| File | What it holds |
-| --- | --- |
-| `src/styles.css` | Variables, dark mode, base element styles and the set layout |
-| `src/layouts.css` | Content width classes |
-| `index.html` | Sample page that mounts the React components |
-| `src/components/<name>/` | One folder per component, with its `.jsx` and its own `.css` |
-
-Run `npm install`, then `npm run dev` to preview and `npm run build` to build. The global stylesheets are imported once, in `src/main.jsx`, and each component imports its own CSS:
-
-```js
-import "./styles.css";
-import "./layouts.css";
+```sh
+npm install
+npm run dev     # preview the showcase page
+npm run build   # production build in dist/
 ```
 
-## Variables
+## Structure
 
-All variables are defined in `:root` in `src/styles.css`. Change a value there and everything that uses it updates.
+```text
+src/
+  css/
+    site.css          imports the base files below, in order
+    base/
+      tokens.css      the --sj-* variables and the dark theme
+      elements.css    reset, body, headings, links, focus ring
+      sets.css        .content-width and section spacing
+      layouts.css     .content-narrow, -base, -wide, -full
+  brands/
+    default/theme.css brand overrides for the tokens
+  sets/               page sections, one folder per type
+    cards/Cards.jsx   one folder per set (also intro, headings, text, widths)
+    cards/cards.css   scoped to [data-set="cards"]
+    index.js          maps a section's type to its set
+  components/         small reusable pieces
+    card/Card.jsx
+    card/card.css
+  pages/Showcase.jsx  a page: renders a list of sections
+  data/showcase.js    the content for that page
+  App.jsx
+  main.jsx            imports the CSS and the brand, mounts React
+index.html            empty React shell
+```
 
-- **Colors:** `--sj-color-primary`, `-secondary`, `-accent`, `-text`, `-text-muted`, `-bg`, `-surface`, `-border`, `-link`, `-link-hover` and `-focus`
+## Making a new brand
+
+1. Copy `src/brands/default` to `src/brands/<name>`.
+2. In `theme.css`, set only the variables that differ from `src/css/base/tokens.css`.
+3. Point the import in `src/main.jsx` at your folder.
+
+The brand file loads after the defaults, so its values win in both themes. A color you set replaces the default dark value too, so a brand that sets only `--sj-color-primary` gets its light primary on the dark background. For every color you set, also set its dark value in a `@media (prefers-color-scheme: dark)` block, then recheck contrast in both themes.
+
+Variables you can set:
+
+- **Colors:** `--sj-color-primary`, `-text`, `-text-muted`, `-bg`, `-surface`, `-border`, `-link`, `-link-hover` and `-focus`
 - **Fonts:** `--sj-font-body`, `--sj-font-heading`, `--sj-font-mono`
-- **Type:** `--sj-font-size` (1.1rem) plus small, large and h1 to h3 sizes, two weights and two line heights
-- **Spacing:** `--sj-space-xs` to `--sj-space-xl`
+- **Type:** `--sj-font-size` (1.1rem) plus small, large and h1 to h6 sizes, two weights and two line heights
+- **Spacing:** `--sj-space-md` and `--sj-space-lg`
 - **Layout:** `--sj-max-width`, `--sj-radius`
-
-## Dark mode
-
-A `prefers-color-scheme: dark` block overrides the color variables when the visitor's system is set to dark. There is no manual toggle.
 
 ## Accessibility
 
-Colors meet WCAG 2 contrast (4.5:1 for text, 3:1 for UI) and APCA Lc 75 or higher for text, in both themes. The stylesheet also keeps link underlines, shows a 3px focus ring on `:focus-visible`, and uses `rem` units so text scales with the browser setting.
+The default colors meet WCAG 2 contrast (4.5:1 for text, 3:1 for UI) and APCA Lc 75 or higher for text, in both themes. The stylesheet also keeps link underlines, shows a 3px focus ring on `:focus-visible`, and uses `rem` units so text scales with the browser setting.
 
-Recheck contrast after changing any color.
+Recheck contrast whenever a brand changes colors.
 
-## Layout
+## Pages, sets and components
 
-All rules sit in `@layer components`, and the `:root` variables sit outside it.
+**Sets** are page sections, like the sets in a CMS. Each one is a `<section id="…" data-set="name">` with a `.content-width` inside it (the widths set uses the width classes instead), and its CSS is scoped to `[data-set="name"]`. `.content-width` is the query container, so `@container` rules work on elements inside it, not on `.content-width` itself.
 
-**Sets.** A set is a `<section data-set="name">` with a `.content-width` inside it. `.content-width` is the query container, so `@container` rules work on elements inside it, not on `.content-width` itself. The sample set turns its inner `div` into two columns at 768px of container width:
+**Components** are smaller pieces used inside sets. Each lives in its own folder with its own CSS, which it imports. The only one so far is `card`: `<Card title="...">children</Card>` renders `<article data-card>`.
 
-```html
-<section data-set="sample">
-  <div class="content-width">
-    <div>
-      <div>One column</div>
-      <div>Two columns from 768px</div>
-    </div>
-  </div>
-</section>
-```
+**Pages** render a list of sections from data. Each section has an `id` (also the section's anchor, like `#cards`), a `type` and its content. `src/sets/index.js` maps the `type` to a set, so adding a section type means adding a set and one line there. The data can come from a CMS later.
 
-**Content widths.** `src/layouts.css` provides four classes that center a block and cap its width, minus a 2rem gutter on small screens:
+`src/data/showcase.js` drives the showcase page: every heading level, text style, content width and component. The page has several `h1` elements on purpose, so don't copy it as a real page.
+
+**Content widths.** `layouts.css` provides four classes that center a block and cap its width, minus a 2rem gutter on small screens:
 
 | Class | Max width |
 | --- | --- |
@@ -66,12 +80,9 @@ All rules sit in `@layer components`, and the `:root` variables sit outside it.
 
 Change the sizes with `--sj-content-narrow`, `--sj-content-base`, `--sj-content-wide`, `--sj-content-full` and `--sj-content-gutter`.
 
-## Components
+## CSS conventions
 
-Each component lives in its own folder under `src/components/` and imports its own CSS. The only component so far is `card`: `<Card title="...">children</Card>` renders `<article data-card>` and is styled in `src/components/card/card.css`.
-
-## Conventions
-
+- Everything except `:root` variables sits in `@layer components`.
 - Selectors are scoped with `[data-set="name"]` and use element selectors, not invented class names.
 - Options and state use `data-*` attributes.
 - Layout uses logical properties, such as `margin-inline` and `inline-size`.
