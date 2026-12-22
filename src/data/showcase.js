@@ -28,7 +28,7 @@ export const sections = [
     paragraphs: [
       [
         "Body text sits at the base font size with a comfortable line height. It can hold a ",
-        { link: { href: "#", label: "link" } },
+        { link: { href: "#cards", label: "link to the cards" } },
         " and some ",
         { code: "inline code" },
         ".",
@@ -51,7 +51,7 @@ export const sections = [
     type: "cards",
     title: "Cards",
     items: [
-      { title: "Card with a link", text: "Cards use the surface and border colors.", link: { href: "#", label: "Read more" } },
+      { title: "Card with a link", text: "Cards use the surface and border colors.", link: { href: "#widths", label: "See the content widths" } },
       { title: "Card", text: "They sit in a grid that goes to two columns on wider screens." },
       { title: "Another card", text: "Add more items to the data to test the layout." },
     ],
