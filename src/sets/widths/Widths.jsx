@@ -11,7 +11,7 @@ export default function Widths({ id, title, description, action, items }) {
         <SectionHeader id={id} title={title} description={description} action={action} />
       </div>
       {/* The width classes replace .content-width, so the items sit outside it */}
-      {items.map(({ size, title, text, link }) => {
+      {items.map(({ size, title, text, link }, i) => {
         const content = (
           <>
             <p>{text}</p>
@@ -25,7 +25,7 @@ export default function Widths({ id, title, description, action, items }) {
         if (size === "full") {
           // Full is a background band: an inverse color scheme, with its content at base width
           return (
-            <div key={size} className="content-full" data-color-scheme="inverse">
+            <div key={`${size}-${i}`} className="content-full" data-color-scheme="inverse">
               <div className="content-base">
                 <h3>{title}</h3>
                 {content}
@@ -34,7 +34,7 @@ export default function Widths({ id, title, description, action, items }) {
           );
         }
         return (
-          <div key={size} className={`content-${size}`}>
+          <div key={`${size}-${i}`} className={`content-${size}`}>
             <Card title={title}>{content}</Card>
           </div>
         );

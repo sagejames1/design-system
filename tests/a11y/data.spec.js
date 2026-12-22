@@ -13,3 +13,11 @@ test("every section in src/data/showcase.js renders, without console errors", as
   }
   expect(errors).toEqual([]);
 });
+
+test("a malformed #hash in the address does not break the page", async ({ page }) => {
+  const errors = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.goto("/#%E0");
+  await page.locator("main [data-set]").first().waitFor();
+  expect(errors).toEqual([]);
+});

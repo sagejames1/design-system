@@ -8,8 +8,8 @@ export default function Schemes({ id, title, items }) {
       <div className="content-width">
         <h2>{title}</h2>
         <div>
-          {items.map(({ scheme, title, text, link }) => (
-            <div key={scheme} data-color-scheme={scheme}>
+          {items.map(({ scheme, title, text, link }, i) => (
+            <div key={`${scheme}-${i}`} data-color-scheme={scheme}>
               <h3>{title}</h3>
               <p>{text}</p>
               {link && (
