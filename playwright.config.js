@@ -21,6 +21,8 @@ const servers = brands.map((brand, i) => ({ brand, url: `http://localhost:${4173
 export default defineConfig({
   testDir: "tests/a11y",
   forbidOnly: !!process.env.CI,
+  // Use every core on CI; locally keep Playwright's default of half
+  workers: process.env.CI ? "100%" : undefined,
   reporter: process.env.CI ? [["list"], ["html", { open: "never" }]] : "list",
   projects: servers.flatMap(({ brand, url }) =>
     sizes.map((size) => ({ name: `${brand} ${size.name}`, use: { ...size.use, baseURL: url } })),

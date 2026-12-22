@@ -28,7 +28,17 @@ jobs:
           node-version: lts/*
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
+      - uses: actions/cache@v4
+        id: browser
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      # The tests run headless, so only the headless shell is needed. A cache hit skips the
+      # download but still installs the system libraries the browser needs.
+      - run: npx playwright install --with-deps --only-shell chromium
+        if: steps.browser.outputs.cache-hit != 'true'
+      - run: npx playwright install-deps chromium
+        if: steps.browser.outputs.cache-hit == 'true'
       - run: npm test
       - uses: actions/upload-artifact@v4
         if: failure()
