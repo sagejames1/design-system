@@ -1,0 +1,178 @@
+/* ==========================================================================
+   Base variables
+   ========================================================================== */
+
+:root {
+  /* Colors */
+  --sj-color-primary: #1d4ed8;
+  --sj-color-secondary: #475569;
+  --sj-color-accent: #b45309; /* decorative only, not used for text */
+  --sj-color-text: #1f2937;
+  --sj-color-text-muted: #4b5563;
+  --sj-color-bg: #ffffff;
+  --sj-color-surface: #f3f4f6;
+  --sj-color-border: #6b7280;
+  --sj-color-link: var(--sj-color-primary);
+  --sj-color-link-hover: #1e3a8a;
+  --sj-color-focus: var(--sj-color-primary);
+
+  /* Fonts */
+  --sj-font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --sj-font-heading: Georgia, "Times New Roman", serif;
+  --sj-font-mono: ui-monospace, Menlo, Consolas, monospace;
+
+  /* Font sizes */
+  --sj-font-size: 1.1rem;
+  --sj-font-size-sm: 0.9rem;
+  --sj-font-size-lg: 1.25rem;
+  --sj-font-size-h1: 2.5rem;
+  --sj-font-size-h2: 2rem;
+  --sj-font-size-h3: 1.5rem;
+
+  /* Font weights and line height */
+  --sj-font-weight-normal: 400;
+  --sj-font-weight-bold: 700;
+  --sj-line-height: 1.6;
+  --sj-line-height-heading: 1.2;
+
+  /* Spacing */
+  --sj-space-xs: 0.25rem;
+  --sj-space-sm: 0.5rem;
+  --sj-space-md: 1rem;
+  --sj-space-lg: 2rem;
+  --sj-space-xl: 4rem;
+
+  /* Layout */
+  --sj-max-width: 1200px;
+  --sj-radius: 6px;
+
+  /* Tells the browser to use light form controls and scrollbars */
+  color-scheme: light;
+}
+
+/* ==========================================================================
+   Dark mode (follows the visitor's system setting)
+   ========================================================================== */
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --sj-color-primary: #bfdbfe;
+    --sj-color-secondary: #cbd5e1;
+    --sj-color-accent: #fbbf24;
+    --sj-color-text: #f3f4f6;
+    --sj-color-text-muted: #cbd5e1;
+    --sj-color-bg: #111827;
+    --sj-color-surface: #1f2937;
+    --sj-color-border: #6b7280;
+    --sj-color-link-hover: #eff6ff;
+
+    color-scheme: dark;
+  }
+}
+
+/* ==========================================================================
+   Base elements
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--sj-font-body);
+  font-size: var(--sj-font-size);
+  font-weight: var(--sj-font-weight-normal);
+  line-height: var(--sj-line-height);
+  color: var(--sj-color-text);
+  background-color: var(--sj-color-bg);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 var(--sj-space-md);
+  font-family: var(--sj-font-heading);
+  font-weight: var(--sj-font-weight-bold);
+  line-height: var(--sj-line-height-heading);
+}
+
+h1 { font-size: var(--sj-font-size-h1); }
+h2 { font-size: var(--sj-font-size-h2); }
+h3 { font-size: var(--sj-font-size-h3); }
+
+p {
+  margin: 0 0 var(--sj-space-md);
+}
+
+a {
+  color: var(--sj-color-link);
+}
+
+/* Links keep the browser underline so color is not the only cue (WCAG 1.4.1) */
+a {
+  text-underline-offset: 0.15em;
+}
+
+a:hover {
+  color: var(--sj-color-link-hover);
+  text-decoration-thickness: 2px;
+}
+
+/* Visible keyboard focus (WCAG 2.4.7, 2.4.13) */
+:focus-visible {
+  outline: 3px solid var(--sj-color-focus);
+  outline-offset: 2px;
+}
+
+small {
+  font-size: var(--sj-font-size-sm);
+  color: var(--sj-color-text-muted);
+}
+
+code,
+pre {
+  font-family: var(--sj-font-mono);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ==========================================================================
+   Layout helpers
+   ========================================================================== */
+
+.sj-container {
+  max-width: var(--sj-max-width);
+  margin: 0 auto;
+  padding: 0 var(--sj-space-md);
+}
+
+/* ==========================================================================
+   Components
+   ========================================================================== */
+
+.sj-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem; /* at least 24px (WCAG 2.5.8); 44px is the comfortable target */
+  padding: var(--sj-space-sm) var(--sj-space-md);
+  font: inherit;
+  color: var(--sj-color-bg);
+  background-color: var(--sj-color-primary);
+  text-decoration: none;
+  border: none;
+  border-radius: var(--sj-radius);
+  cursor: pointer;
+}
+
+.sj-card {
+  padding: var(--sj-space-lg);
+  background-color: var(--sj-color-surface);
+  border: 1px solid var(--sj-color-border);
+  border-radius: var(--sj-radius);
+}
