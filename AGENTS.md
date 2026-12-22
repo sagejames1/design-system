@@ -11,6 +11,7 @@ Stack: React 19, Vite 8, and plain CSS (cascade layers, native nesting, containe
 - `npm run build` must pass before you finish. Its output, `dist/`, is gitignored.
 - `npm test` builds the site and runs the accessibility tests (axe, contrast, keyboard, reflow) for every brand in `src/brands`, in light and dark. Run `npx playwright install chromium` once first. It must pass before you finish when you change anything the site or tests use. CI runs it on pushes that change `src/` (except READMEs), `tests/`, or the build and test config, and skips docs-only changes.
 - `npm run typecheck` checks the JSDoc types in files that start with `// @ts-check`. It must pass before you finish. Start new `.js` and `.jsx` files with `// @ts-check`.
+- A visual change fails the screenshot tests in `tests/visual`. Check the diff, then run `npx playwright test tests/visual --update-snapshots` and commit the images with the change. Never update them to silence a change you did not intend.
 - `npm run contrast` is a quick color check in light and dark, with no browser. Run it after any color change. For a brand: `npm run contrast -- src/brands/<name>/theme.css`.
 
 ## Read the README first

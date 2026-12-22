@@ -87,7 +87,15 @@ The tests use Playwright and axe-core on the built showcase page, for every bran
 - any axe violation of WCAG 2.0, 2.1 or 2.2 A/AA, or an axe best practice, on the whole page, which includes every set and component
 - a color token pair or rendered text below WCAG 2 contrast (4.5:1 text, 3:1 large text, borders and focus rings) or below its APCA Lc target (Lc 75 body text, 60/45 for larger text, 30 borders, 45 focus ring)
 - controls that Tab cannot reach in order, that lack a visible focus ring with contrast, or that are hidden behind other content when focused; target size comes from axe
-- vague link text, links in text without underlines, motion under `prefers-reduced-motion: reduce`, sideways scrolling at 320px wide, and content clipped at 200% text or with wider text spacing
+- vague link text, links in text without underlines, and motion under `prefers-reduced-motion: reduce`
+- sideways scrolling, content spilling out of its box, or boxes overlapping, at 320px wide, at 200% text or with wider text spacing. A canary test checks that this check still finds a card too short for its text
+- a section from `src/data/showcase.js` that does not render, or any console error
+
+### Screenshot tests
+
+`tests/visual` takes a screenshot of every set at 320px, 768px and 1280px, in light and dark, and compares it with the committed one in `tests/visual/sets.spec.js-snapshots`. A change that moves pixels fails, so a token or base change shows which sets it touches. When the change is intended, look at the diff in the report (`npx playwright show-report`), then accept it with `npx playwright test tests/visual --update-snapshots` and commit the new images with the change.
+
+Fonts render differently on each operating system, so the screenshots are Linux only, like CI. On macOS and Windows these tests are skipped.
 
 New work is covered without editing the tests, as long as it follows the conventions:
 

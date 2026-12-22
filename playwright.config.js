@@ -1,7 +1,7 @@
 import { existsSync, readdirSync } from "node:fs";
 import { defineConfig, devices } from "@playwright/test";
 
-// Accessibility tests run against the production build of the showcase page, for every brand,
+// Accessibility and screenshot tests run against the production build of the showcase page, for every brand,
 // in both color schemes and at desktop and phone sizes. Each brand in src/brands is built on its
 // own and served on its own port, so a new brand is tested without editing this file.
 const brands = readdirSync("src/brands", { withFileTypes: true })
@@ -19,7 +19,7 @@ const sizes = [
 const servers = brands.map((brand, i) => ({ brand, url: `http://localhost:${4173 + i}`, port: 4173 + i }));
 
 export default defineConfig({
-  testDir: "tests/a11y",
+  testDir: "tests",
   forbidOnly: !!process.env.CI,
   // Use every core on CI; locally keep Playwright's default of half
   workers: process.env.CI ? "100%" : undefined,

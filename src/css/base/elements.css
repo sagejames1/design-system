@@ -11,6 +11,8 @@
     font-size: var(--sj-font-size);
     font-weight: var(--sj-font-weight-normal);
     line-height: var(--sj-line-height);
+    /* A word too long for its column, such as a heading at 200% text, wraps instead of spilling out */
+    overflow-wrap: break-word;
     color: var(--sj-color-text);
     background-color: var(--sj-color-bg);
   }

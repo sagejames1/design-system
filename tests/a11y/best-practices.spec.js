@@ -66,34 +66,59 @@ test.describe("reduced motion (WCAG 2.3.3, best practice)", () => {
 });
 
 test.describe("resizing and reflow", () => {
-  // Content that a clipping container cuts off, and, for reflow, a page that scrolls sideways
-  const overflow = (page, { sideways = false } = {}) =>
-    page.evaluate((sideways) => {
+  // Content that spills out of its box, boxes in a set that overlap, and a page that scrolls sideways.
+  // These are the usual ways text resizing (1.4.4), text spacing (1.4.12) and reflow (1.4.10) fail.
+  const overflow = (page) =>
+    page.evaluate(() => {
       const found = [];
-      if (sideways && document.documentElement.scrollWidth > innerWidth + 1) found.push(`page scrolls sideways: ${document.documentElement.scrollWidth}px wide in a ${innerWidth}px window`);
+      const { scrollWidth } = document.documentElement;
+      if (scrollWidth > innerWidth + 1) found.push(`page scrolls sideways: ${scrollWidth}px wide in a ${innerWidth}px window`);
       for (const el of document.body.querySelectorAll("*")) {
         const s = getComputedStyle(el);
-        const clips = /hidden|clip/.test(s.overflowX + s.overflowY);
-        if (clips && (el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1)) found.push(`${window.a11y.describe(el)} clips its content`);
+        if (s.display === "inline" || s.display === "contents") continue;
+        // Visible overflow still pushes into the next box, so every box counts, not only clipping ones
+        if (el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1) {
+          const clips = /hidden|clip/.test(s.overflowX + s.overflowY);
+          found.push(`${window.a11y.describe(el)} ${clips ? "clips" : "spills out of its box:"} ${clips ? "its content" : `${el.scrollWidth}x${el.scrollHeight} content in ${el.clientWidth}x${el.clientHeight}`}`);
+        }
+      }
+      const boxes = (parent) =>
+        [...parent.children].filter((el) => !["inline", "contents", "none"].includes(getComputedStyle(el).display));
+      for (const set of document.querySelectorAll("[data-set]")) {
+        for (const parent of [set, ...set.querySelectorAll("*")]) {
+          const rects = boxes(parent).map((el) => [el, el.getBoundingClientRect()]);
+          rects.forEach(([a, ra], i) => {
+            for (const [b, rb] of rects.slice(i + 1)) {
+              const overlap = Math.min(ra.right, rb.right) - Math.max(ra.left, rb.left) > 1 && Math.min(ra.bottom, rb.bottom) - Math.max(ra.top, rb.top) > 1;
+              if (overlap) found.push(`${window.a11y.describe(a)} overlaps ${window.a11y.describe(b)}`);
+            }
+          });
+        }
       }
       return found;
-    }, sideways);
+    });
+
+  const largeText = "html { font-size: 200% !important; }";
+  const wideSpacing = `* { line-height: 1.5 !important; letter-spacing: 0.12em !important; word-spacing: 0.16em !important; }
+    p { margin-block-end: 2em !important; }`;
 
   test("content reflows at 320px wide without sideways scrolling (WCAG 1.4.10)", async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 640 });
-    expect(await overflow(page, { sideways: true })).toEqual([]);
+    expect(await overflow(page)).toEqual([]);
   });
 
   test("text resized to 200% loses no content (WCAG 1.4.4)", async ({ page }) => {
-    await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
+    await page.addStyleTag({ content: largeText });
     expect(await overflow(page)).toEqual([]);
   });
 
   test("increased text spacing loses no content (WCAG 1.4.12)", async ({ page }) => {
-    await page.addStyleTag({
-      content: `* { line-height: 1.5 !important; letter-spacing: 0.12em !important; word-spacing: 0.16em !important; }
-        p { margin-block-end: 2em !important; }`,
-    });
+    await page.addStyleTag({ content: wideSpacing });
     expect(await overflow(page)).toEqual([]);
+  });
+
+  test("the resize check catches a box too small for its text", async ({ page }) => {
+    await page.addStyleTag({ content: `${largeText} [data-card] { block-size: 6rem; }` });
+    expect(await overflow(page), "the check found nothing, so the tests above cannot fail").not.toEqual([]);
   });
 });
