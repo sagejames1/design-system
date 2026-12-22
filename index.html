@@ -5,8 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>Sample page</title>
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="layouts.css">
 </head>
 <body>
   <section data-set="sample">
@@ -16,7 +14,7 @@
           <h1>Sample page</h1>
           <p>
             This page previews the base styles. Change a value in <code>:root</code>
-            in <a href="styles.css">styles.css</a> and reload to see it update.
+            in <code>src/styles.css</code> and reload to see it update.
             Switch your system to dark mode to see the dark theme.
           </p>
           <p><small>Small, muted text uses its own color and size variables.</small></p>
@@ -36,5 +34,11 @@
     <div class="content-wide"><p>Wide content width.</p></div>
     <div class="content-full"><p>Full content width.</p></div>
   </section>
+
+  <section>
+    <div class="content-base" id="root"></div>
+  </section>
+
+  <script type="module" src="/src/main.jsx"></script>
 </body>
 </html>

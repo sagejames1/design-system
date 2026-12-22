@@ -1,25 +1,26 @@
 # design-system
 
-A small CSS starter built on `--sj-*` custom properties, with a dark theme and accessible color contrast. It is plain CSS with no build step.
+A small CSS starter built on `--sj-*` custom properties, with a dark theme and accessible color contrast, plus React components. The stylesheets are plain CSS. Vite builds the components.
 
 ## Files
 
 | File | What it holds |
 | --- | --- |
-| `styles.css` | Variables, dark mode, base element styles and the set layout |
-| `layouts.css` | Content width classes |
-| `index.html` | Sample page that uses both files |
+| `src/styles.css` | Variables, dark mode, base element styles and the set layout |
+| `src/layouts.css` | Content width classes |
+| `index.html` | Sample page that mounts the React components |
+| `src/components/<name>/` | One folder per component, with its `.jsx` and its own `.css` |
 
-Open `index.html` in a browser to preview. Link both stylesheets in your own pages:
+Run `npm install`, then `npm run dev` to preview and `npm run build` to build. The global stylesheets are imported once, in `src/main.jsx`, and each component imports its own CSS:
 
-```html
-<link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="layouts.css">
+```js
+import "./styles.css";
+import "./layouts.css";
 ```
 
 ## Variables
 
-All variables are defined in `:root` in `styles.css`. Change a value there and everything that uses it updates.
+All variables are defined in `:root` in `src/styles.css`. Change a value there and everything that uses it updates.
 
 - **Colors:** `--sj-color-primary`, `-secondary`, `-accent`, `-text`, `-text-muted`, `-bg`, `-surface`, `-border`, `-link`, `-link-hover` and `-focus`
 - **Fonts:** `--sj-font-body`, `--sj-font-heading`, `--sj-font-mono`
@@ -54,7 +55,7 @@ All rules sit in `@layer components`, and the `:root` variables sit outside it.
 </section>
 ```
 
-**Content widths.** `layouts.css` provides four classes that center a block and cap its width, minus a 2rem gutter on small screens:
+**Content widths.** `src/layouts.css` provides four classes that center a block and cap its width, minus a 2rem gutter on small screens:
 
 | Class | Max width |
 | --- | --- |
@@ -64,6 +65,10 @@ All rules sit in `@layer components`, and the `:root` variables sit outside it.
 | `.content-full` | 160rem, with no gutter |
 
 Change the sizes with `--sj-content-narrow`, `--sj-content-base`, `--sj-content-wide`, `--sj-content-full` and `--sj-content-gutter`.
+
+## Components
+
+Each component lives in its own folder under `src/components/` and imports its own CSS. The only component so far is `card`: `<Card title="...">children</Card>` renders `<article data-card>` and is styled in `src/components/card/card.css`.
 
 ## Conventions
 

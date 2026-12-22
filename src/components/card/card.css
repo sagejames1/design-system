@@ -1,0 +1,12 @@
+@layer components {
+  [data-card] {
+    padding: var(--sj-space-lg);
+    background-color: var(--sj-color-surface);
+    border: 1px solid var(--sj-color-border);
+    border-radius: var(--sj-radius);
+
+    > :last-child {
+      margin-block-end: 0;
+    }
+  }
+}
