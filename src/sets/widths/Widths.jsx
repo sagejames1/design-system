@@ -6,7 +6,7 @@ import SectionHeader from "../../components/section-header/SectionHeader.jsx";
 /** @param {Omit<import("../../data/types.js").WidthsSection, "type">} props */
 export default function Widths({ id, title, description, action, items }) {
   return (
-    <section data-set="widths">
+    <section aria-labelledby={id} data-set="widths">
       <div className="content-width">
         <SectionHeader id={id} title={title} description={description} action={action} />
       </div>

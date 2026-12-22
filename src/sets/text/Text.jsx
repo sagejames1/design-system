@@ -24,7 +24,7 @@ function Runs({ runs }) {
 /** @param {Omit<import("../../data/types.js").TextSection, "type">} props */
 export default function Text({ id, title, description, action, paragraphs }) {
   return (
-    <section data-set="text">
+    <section aria-labelledby={id} data-set="text">
       <div className="content-width">
         <SectionHeader id={id} title={title} description={description} action={action} />
         {paragraphs.map((runs, i) => (

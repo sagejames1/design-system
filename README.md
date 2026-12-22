@@ -114,7 +114,7 @@ Automated tests can't judge everything, so still check new work with a screen re
 
 ## Pages, sets and components
 
-**Sets** are page sections, like the sets in a CMS. Each one is a `<section id="…" data-set="name">` with a `.content-width` inside it (the widths set uses the width classes instead), and its CSS is scoped to `[data-set="name"]`. `.content-width` is the query container, so `@container` rules work on elements inside it, not on `.content-width` itself.
+**Sets** are page sections, like the sets in a CMS. Each one is a `<section aria-labelledby="…" data-set="name">`, named by its heading, which carries the `id`, with a `.content-width` inside it (the widths set uses the width classes instead), and its CSS is scoped to `[data-set="name"]`. `.content-width` is the query container, so `@container` rules work on elements inside it, not on `.content-width` itself.
 
 **Components** are smaller pieces used inside sets. Each lives in its own folder with its own CSS, which it imports. Three so far:
 

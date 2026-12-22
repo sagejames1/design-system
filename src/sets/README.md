@@ -22,22 +22,23 @@ import SectionHeader from "../../components/section-header/SectionHeader.jsx";
 
 export default function Cards({ id, title, description, action, items }) {
   return (
-    <section data-set="cards">
+    <section aria-labelledby={id} data-set="cards">
       <div className="content-width">
         <SectionHeader id={id} title={title} description={description} action={action} />
-        ...
+        <ul role="list">...</ul>
       </div>
     </section>
   );
 }
 ```
 
-- The root is a `<section data-set="<type>">`. The `id` goes to `SectionHeader`, which puts it on the `<h2>` as the anchor for links such as `/#cards`.
+- The root is a `<section aria-labelledby={id} data-set="<type>">`. The `id` goes to `SectionHeader`, which puts it on the `<h2>` as the anchor for links such as `/#cards`, and `aria-labelledby` names the section by that heading, which makes it a region landmark.
 - Content goes in a `.content-width`, which sets the width and is the container for `@container` queries. The `widths` set is the one exception, because it demonstrates the width classes themselves.
 - Start with `SectionHeader` for the title, description and action. It renders the `<h2>`. Only the intro uses `<h1>`.
 - Use the existing components, such as `Card`, instead of rebuilding them.
 - Props are plain data from the page. A set never fetches data, and it never imports from `data/`.
 - Use semantic elements, and keep heading levels in order.
+- A list of items, such as cards, is a `<ul role="list">` with an `<li>` per item, so screen readers announce how many there are. `role="list"` keeps that when the CSS removes the bullets.
 
 ## Adding a set
 

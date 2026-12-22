@@ -6,21 +6,23 @@ import SectionHeader from "../../components/section-header/SectionHeader.jsx";
 /** @param {Omit<import("../../data/types.js").CardsSection, "type">} props */
 export default function Cards({ id, title, description, action, items }) {
   return (
-    <section data-set="cards">
+    <section aria-labelledby={id} data-set="cards">
       <div className="content-width">
         <SectionHeader id={id} title={title} description={description} action={action} />
-        <div>
+        <ul role="list">
           {items.map(({ title, text, link }, i) => (
-            <Card key={i} title={title}>
-              <p>{text}</p>
-              {link && (
-                <p>
-                  <a href={link.href}>{link.label}</a>
-                </p>
-              )}
-            </Card>
+            <li key={i}>
+              <Card title={title}>
+                <p>{text}</p>
+                {link && (
+                  <p>
+                    <a href={link.href}>{link.label}</a>
+                  </p>
+                )}
+              </Card>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

@@ -7,11 +7,13 @@ test.beforeEach(async ({ page }) => {
 });
 
 test.describe("names and roles", () => {
-  test("every set is a section with a heading", async ({ page }) => {
+  test("every set is a named section with a heading", async ({ page }) => {
     for (const name of setNames) {
       for (const set of await page.locator(`[data-set="${name}"]`).all()) {
         await expect.soft(set, `set "${name}" should render a <section>`).toHaveJSProperty("localName", "section");
         await expect.soft(set.getByRole("heading").first(), `set "${name}" needs a heading`).toBeVisible();
+        // A section is a region landmark only with a name: aria-labelledby on the section, id on its heading
+        await expect.soft(set, `set "${name}" should be named by its heading`).toHaveRole("region");
       }
     }
   });

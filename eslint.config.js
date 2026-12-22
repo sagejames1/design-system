@@ -37,5 +37,10 @@ export default [
   {
     files: ["src/**/*.jsx"],
     ...jsxA11y.flatConfigs.recommended,
+    rules: {
+      ...jsxA11y.flatConfigs.recommended.rules,
+      // Safari drops list semantics when the bullets are removed, so lists keep role="list"
+      "jsx-a11y/no-redundant-roles": ["error", { ul: ["list"], ol: ["list"] }],
+    },
   },
 ];
