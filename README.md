@@ -17,14 +17,14 @@ src/
   css/
     site.css          imports the base files below, in order
     base/
-      tokens.css      the --sj-* variables and the dark theme
-      elements.css    reset, body, headings, links, focus ring
+      tokens.css      the --sj-* variables, colors as light-dark()
+      elements.css    reset, color schemes, body, headings, links, focus ring
       sets.css        .content-width and section spacing
       layouts.css     .content-narrow, -base, -full
   brands/
     default/theme.css brand overrides for the tokens
   sets/               page sections, one folder per type
-    cards/Cards.jsx   one folder per set (also intro, headings, text, widths)
+    cards/Cards.jsx   one folder per set (also intro, headings, text, widths, schemes)
     cards/cards.css   scoped to [data-set="cards"]
     index.js          maps a section's type to its set
   components/         small reusable pieces
@@ -46,7 +46,19 @@ scripts/contrast.mjs   color contrast check (npm run contrast)
 2. In `theme.css`, set only the variables that differ from `src/css/base/tokens.css`.
 3. Preview and build it with `BRAND=<name>`, such as `BRAND=acme npm run dev` or `BRAND=acme npm run build`. Without `BRAND`, the `default` brand is used.
 
-The brand file loads after the defaults, so its values win in both themes. A color you set replaces the default dark value too, so a brand that sets only `--sj-color-primary` gets its light primary on the dark background. For every color you set, also set its dark value in a `@media (prefers-color-scheme: dark)` block, then recheck contrast in both themes.
+The brand file loads after the defaults, so its values win. Write each color once, with both themes in it: `--sj-color-primary: light-dark(#0f766e, #99f6e4);`. Then recheck contrast in both themes.
+
+## Light, dark and inverse
+
+Every color is a `light-dark(light, dark)` value, and the `color-scheme` of the element that uses it picks one. The page follows the visitor's system setting. Set `data-color-scheme` on any element to override it for everything inside:
+
+| Value | Inside the element |
+| --- | --- |
+| `light` | the light theme, even on a dark page |
+| `dark` | the dark theme, even on a light page |
+| `inverse` | a band: the dark theme on `--sj-color-inverse-bg`, in both themes |
+
+A theme toggle sets `data-color-scheme` on `<html>`. The element repaints its own text and background, so it works on a `<section>`, a band or a single panel. The `schemes` set on the showcase page shows all three.
 
 Variables you can set:
 
@@ -60,7 +72,7 @@ Variables you can set:
 
 The default colors meet WCAG 2 contrast (4.5:1 for text, 3:1 for UI) in both themes, and APCA Lc 75 or higher for text. The stylesheet also keeps link underlines, shows a 3px focus ring on `:focus-visible`, and uses `rem` units so text scales with the browser setting.
 
-Check contrast with `npm run contrast`, which reads `src/css/base/tokens.css`. For a brand, pass its file: `npm run contrast -- src/brands/<name>/theme.css`. It checks text, links, the focus ring and the card border in light and dark, and exits with an error if a pair fails. Run it whenever colors change.
+Check contrast with `npm run contrast`, which reads `src/css/base/tokens.css`. For a brand, pass its file: `npm run contrast -- src/brands/<name>/theme.css`. It checks text, links, the focus ring and the card border in light, dark and on the inverse band, and exits with an error if a pair fails. Run it whenever colors change.
 
 ### Accessibility tests
 

@@ -2,9 +2,9 @@
   Brand overrides. Copy this folder to start a new brand, then set only the
   variables that differ from src/css/base/tokens.css.
 
-  Dark mode needs its own block, because this file loads after the defaults:
+  Write each color once, with its light and dark values:
 
-  @media (prefers-color-scheme: dark) {
-    :root { --sj-color-bg: ...; }
+  :root {
+    --sj-color-primary: light-dark(#0f766e, #99f6e4);
   }
 */

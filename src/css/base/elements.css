@@ -15,10 +15,28 @@
     background-color: var(--sj-color-bg);
   }
 
-  /* A band repaints its own text and background, so the colors it inherits do not leak in */
+  /* Follows the visitor's system setting. data-color-scheme overrides it for any element, including <html> */
+  :root {
+    color-scheme: light dark;
+  }
+
+  /* Inherited colors were resolved in the parent's scheme, so a region repaints its own */
+  [data-color-scheme] {
+    color: var(--sj-color-text);
+    background-color: var(--sj-color-bg);
+  }
+
+  [data-color-scheme="light"] {
+    color-scheme: light;
+  }
+
+  [data-color-scheme="dark"] {
+    color-scheme: dark;
+  }
+
+  /* A band: dark-theme colors on the brand's inverse background, in both themes */
   [data-color-scheme="inverse"] {
     color-scheme: dark;
-    color: var(--sj-color-text);
     background-color: var(--sj-color-inverse-bg);
   }
 

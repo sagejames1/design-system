@@ -14,7 +14,7 @@ A brand is one folder with a `theme.css` that changes the look of the whole syst
 
 - Change variables, not rules. Colors, fonts, sizes, spacing, radius and content widths are all variables. Only add a rule to `theme.css` when a variable cannot do the job.
 - `theme.css` loads after the defaults and is unlayered on purpose, so its values win. Any rule you add also beats every layered rule. Keep rules short, and scope them like the rest of the project.
-- **Dark mode needs its own values.** A color you set replaces the default in both themes. For every color you set, also set its dark value in a `@media (prefers-color-scheme: dark)` block. Inverse bands use the dark values, so also set them in a `[data-color-scheme="inverse"]` block, and set `--sj-color-inverse-bg` to a dark brand color.
+- **Write each color once, with both themes:** `--sj-color-primary: light-dark(#0f766e, #99f6e4);`. A plain value is used in both themes. `--sj-color-inverse-bg` takes one value, a dark brand color, because bands always use the dark theme.
 - Run `npm run contrast -- src/brands/<name>/theme.css` after changing any color. It checks light and dark against 4.5:1 and APCA Lc 75 for text, and 3:1 for UI and the focus ring, and it exits with an error if a pair fails. Fix every failing pair before the brand is done.
 - A brand folder only contains its own overrides. Never put a brand name or a brand condition in shared files.
 - Do not delete or edit another brand's folder.

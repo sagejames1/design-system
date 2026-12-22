@@ -47,7 +47,7 @@ Never:
 ## Gotchas
 
 - A CSS file does nothing unless a `.jsx` file or `src/css/site.css` imports it.
-- A brand's `theme.css` also overrides dark mode. Set a dark value for every color it changes.
+- Colors are `light-dark(light, dark)` values. A plain color in a brand's `theme.css` applies in both themes.
 - `.content-width` is the container for `@container` queries, and an element cannot query itself.
 - A section whose `type` is not in `src/sets/index.js` is skipped without an error. Check the spelling if a section does not appear.
 - The showcase page has several `h1` elements on purpose. Real pages have one.

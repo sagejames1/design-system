@@ -1,0 +1,22 @@
+@layer components {
+  [data-set="schemes"] {
+    .content-width > div {
+      display: grid;
+      gap: var(--sj-space-lg);
+
+      @container (width >= 768px) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    [data-color-scheme] {
+      padding: var(--sj-space-lg);
+      border: 1px solid var(--sj-color-border);
+      border-radius: var(--sj-radius);
+
+      > :last-child {
+        margin-block-end: 0;
+      }
+    }
+  }
+}

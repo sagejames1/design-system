@@ -1,0 +1,24 @@
+import "./schemes.css";
+
+export default function Schemes({ id, title, items }) {
+  return (
+    <section id={id} data-set="schemes">
+      <div className="content-width">
+        <h2>{title}</h2>
+        <div>
+          {items.map(({ scheme, title, text, link }) => (
+            <div key={scheme} data-color-scheme={scheme}>
+              <h3>{title}</h3>
+              <p>{text}</p>
+              {link && (
+                <p>
+                  <a href={link.href}>{link.label}</a>
+                </p>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

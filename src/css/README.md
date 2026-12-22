@@ -40,7 +40,8 @@ Do not put set or component CSS in `base/`. A CSS file that no `.jsx` imports do
 
 ### Values
 
-- Take every color, font, size and spacing value from an `--sj-*` variable in `base/tokens.css`. Do not hard-code colors, and do not use a fixed gray for text. Use `--sj-color-text` and `--sj-color-text-muted`, which a brand and dark mode can change.
+- Take every color, font, size and spacing value from an `--sj-*` variable in `base/tokens.css`. Do not hard-code colors, and do not use a fixed gray for text. Use `--sj-color-text` and `--sj-color-text-muted`, which a brand and the color scheme can change.
+- Color tokens are `light-dark(light, dark)` values. Write new ones that way, and never add a `prefers-color-scheme` block for colors. To change the theme of a region, set `data-color-scheme` on it in the markup.
 - Check a variable exists before you use it. A misspelled `var()` fails silently: `grep -rn -e '--sj-font-size-h4:' src/css`.
 - Do not create a `:root` block or new custom properties in a set or component file.
 - When you set a heading's size, use the matching `--sj-font-size-h1` to `-h6` variable. The scale has six levels.
@@ -66,7 +67,7 @@ Things that catch people out:
 
 ### Accessibility
 
-- Text contrast must be at least 4.5:1 (WCAG 2) and APCA Lc 75, and UI and focus indicators at least 3:1, in both light and dark. Run `npm run contrast` whenever a color changes, and fix every failing pair. For a brand, pass its file: `npm run contrast -- src/brands/<name>/theme.css`. The script reads `base/tokens.css`, applies the brand on top, and checks light and dark.
+- Text contrast must be at least 4.5:1 (WCAG 2) and APCA Lc 75, and UI and focus indicators at least 3:1, in both light and dark. Run `npm run contrast` whenever a color changes, and fix every failing pair. For a brand, pass its file: `npm run contrast -- src/brands/<name>/theme.css`. The script reads `base/tokens.css`, applies the brand on top, and checks light, dark and the inverse band.
 - Never remove a focus outline without a visible replacement. Check that `overflow: hidden` does not clip it.
 - Links keep their underline. Color alone must not be the only cue.
 - For every transition or animation, nest `@media (prefers-reduced-motion: reduce)` in the same rule and turn it off.

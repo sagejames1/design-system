@@ -11,4 +11,9 @@ if (!existsSync(`${brandDir}/theme.css`)) throw new Error(`BRAND=${brand}: src/b
 export default defineConfig({
   plugins: [react()],
   resolve: { alias: { "@brand": brandDir } },
+  build: {
+    // Browsers with native light-dark(). For older targets the build rewrites light-dark() into a
+    // fallback that resolves on :root, so data-color-scheme regions would keep the page's colors.
+    target: ["chrome123", "edge123", "firefox120", "safari17.5"],
+  },
 });

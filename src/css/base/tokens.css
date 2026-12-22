@@ -3,16 +3,17 @@
    ========================================================================== */
 
 :root {
-  /* Colors */
-  --sj-color-primary: #1d4ed8;
-  --sj-color-text: #1f2937;
-  --sj-color-text-muted: #4b5563;
-  --sj-color-bg: #ffffff;
-  --sj-color-surface: #f3f4f6;
-  --sj-color-border: #6b7280;
+  /* Colors: light-dark(light theme, dark theme). Each element's color-scheme picks the value */
+  --sj-color-primary: light-dark(#1d4ed8, #bfdbfe);
+  --sj-color-text: light-dark(#1f2937, #f3f4f6);
+  --sj-color-text-muted: light-dark(#4b5563, #cbd5e1);
+  --sj-color-bg: light-dark(#ffffff, #111827);
+  --sj-color-surface: light-dark(#f3f4f6, #1f2937);
+  --sj-color-border: light-dark(#6b7280, #7c8594);
   --sj-color-link: var(--sj-color-primary);
-  --sj-color-link-hover: #1e3a8a;
+  --sj-color-link-hover: light-dark(#1e3a8a, #eff6ff);
   --sj-color-focus: var(--sj-color-primary);
+  /* Inverse bands always use the dark theme, so this needs only one value */
   --sj-color-inverse-bg: #172554;
 
   /* Fonts */
@@ -47,40 +48,4 @@
   --sj-content-full: 160rem;
   --sj-content-gutter: 2rem;
 
-  /* Tells the browser to use light form controls and scrollbars */
-  color-scheme: light;
-}
-
-/* ==========================================================================
-   Dark mode (follows the visitor's system setting)
-   ========================================================================== */
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --sj-color-primary: #bfdbfe;
-    --sj-color-text: #f3f4f6;
-    --sj-color-text-muted: #cbd5e1;
-    --sj-color-bg: #111827;
-    --sj-color-surface: #1f2937;
-    --sj-color-border: #7c8594;
-    --sj-color-link-hover: #eff6ff;
-
-    color-scheme: dark;
-  }
-}
-
-/* ==========================================================================
-   Inverse bands: dark-theme colors on --sj-color-inverse-bg, in both themes
-   ========================================================================== */
-
-[data-color-scheme="inverse"] {
-  --sj-color-primary: #bfdbfe;
-  --sj-color-text: #f3f4f6;
-  --sj-color-text-muted: #cbd5e1;
-  --sj-color-bg: #111827;
-  --sj-color-surface: #1f2937;
-  --sj-color-border: #7c8594;
-  --sj-color-link: var(--sj-color-primary);
-  --sj-color-link-hover: #eff6ff;
-  --sj-color-focus: var(--sj-color-primary);
 }

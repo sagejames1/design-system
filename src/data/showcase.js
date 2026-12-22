@@ -64,4 +64,29 @@ export const sections = [
       { title: "Another card", text: "Add more items to the data to test the layout." },
     ],
   },
+  {
+    id: "schemes",
+    type: "schemes",
+    title: "Color schemes",
+    items: [
+      {
+        scheme: "light",
+        title: "Light",
+        text: "Always light, even on a dark page.",
+        link: { href: "#intro", label: "Back to the top of the showcase" },
+      },
+      {
+        scheme: "dark",
+        title: "Dark",
+        text: "Always dark, even on a light page.",
+        link: { href: "#headings", label: "See the headings" },
+      },
+      {
+        scheme: "inverse",
+        title: "Inverse",
+        text: "The band colors, the same in both themes.",
+        link: { href: "#text", label: "See the text styles" },
+      },
+    ],
+  },
 ];
