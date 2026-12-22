@@ -20,7 +20,7 @@ src/
       tokens.css      the --sj-* variables and the dark theme
       elements.css    reset, body, headings, links, focus ring
       sets.css        .content-width and section spacing
-      layouts.css     .content-narrow, -base, -wide, -full
+      layouts.css     .content-narrow, -base, -full
   brands/
     default/theme.css brand overrides for the tokens
   sets/               page sections, one folder per type
@@ -51,7 +51,7 @@ Variables you can set:
 - **Fonts:** `--sj-font-body`, `--sj-font-heading`, `--sj-font-mono`
 - **Type:** `--sj-font-size` (1.1rem) plus small, large and h1 to h6 sizes, two weights and two line heights
 - **Spacing:** `--sj-space-md` and `--sj-space-lg`
-- **Layout:** `--sj-max-width`, `--sj-radius`
+- **Layout:** `--sj-radius`, plus the content widths below
 
 ## Accessibility
 
@@ -69,18 +69,25 @@ Recheck contrast whenever a brand changes colors.
 
 `src/data/showcase.js` drives the showcase page: every heading level, text style, content width and component. The page has several `h1` elements on purpose, so don't copy it as a real page.
 
-**Content widths.** `layouts.css` provides four classes that center a block and cap its width, minus a 2rem gutter on small screens:
+**Content widths.** `layouts.css` provides three classes that center a block and cap its width, minus a 2rem gutter on small screens:
 
 | Class | Max width |
 | --- | --- |
 | `.content-narrow` | 40rem |
-| `.content-base` | 48rem |
-| `.content-wide` | 64rem |
+| `.content-base` | 72rem, the default. `.content-width`, which every set uses, is the same width |
 | `.content-full` | 160rem, with no gutter |
 
-Change the sizes with `--sj-content-narrow`, `--sj-content-base`, `--sj-content-wide`, `--sj-content-full` and `--sj-content-gutter`.
+`.content-full` is for background colors. Put the content inside it in a `.content-base`.
+
+Change the sizes with `--sj-content-narrow`, `--sj-content-base`, `--sj-content-full` and `--sj-content-gutter`.
+
+## Working in this repo
+
+Each source directory has a README with the rules for that directory. Read it before you change anything there: [css](src/css/README.md), [sets](src/sets/README.md), [components](src/components/README.md), [brands](src/brands/README.md), [data](src/data/README.md) and [pages](src/pages/README.md).
 
 ## CSS conventions
+
+The short version. The full rules are in [src/css/README.md](src/css/README.md).
 
 - Everything except `:root` variables sits in `@layer components`.
 - Selectors are scoped with `[data-set="name"]` and use element selectors, not invented class names.

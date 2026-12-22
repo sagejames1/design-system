@@ -8,13 +8,19 @@ export default function Widths({ id, title, items }) {
         <h2>{title}</h2>
       </div>
       {/* The width classes replace .content-width, so the cards sit outside it */}
-      {items.map(({ size, title, text }) => (
-        <div key={size} className={`content-${size}`}>
+      {items.map(({ size, title, text }) => {
+        const card = (
           <Card title={title}>
             <p>{text}</p>
           </Card>
-        </div>
-      ))}
+        );
+        return (
+          <div key={size} className={`content-${size}`}>
+            {/* Full is only a background band, so its content uses base */}
+            {size === "full" ? <div className="content-base">{card}</div> : card}
+          </div>
+        );
+      })}
     </section>
   );
 }

@@ -40,11 +40,9 @@
   --sj-space-lg: 2rem;
 
   /* Layout */
-  --sj-max-width: 1200px;
   --sj-radius: 6px;
   --sj-content-narrow: 40rem;
-  --sj-content-base: 48rem;
-  --sj-content-wide: 64rem;
+  --sj-content-base: 72rem;
   --sj-content-full: 160rem;
   --sj-content-gutter: 2rem;
 

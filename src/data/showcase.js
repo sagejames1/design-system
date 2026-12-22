@@ -42,9 +42,8 @@ export const sections = [
     title: "Content widths",
     items: [
       { size: "narrow", title: "Narrow", text: "Best for long reading." },
-      { size: "base", title: "Base", text: "The default width for most content." },
-      { size: "wide", title: "Wide", text: "For layouts with more going on." },
-      { size: "full", title: "Full", text: "Edge to edge, up to a maximum." },
+      { size: "base", title: "Base", text: "The default width. Every set uses it." },
+      { size: "full", title: "Full", text: "Edge to edge, for background colors. The content inside still uses base." },
     ],
   },
   {

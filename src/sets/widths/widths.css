@@ -2,5 +2,10 @@
   [data-set="widths"] {
     display: grid;
     gap: var(--sj-space-md);
+
+    .content-full {
+      padding-block: var(--sj-space-lg);
+      background-color: var(--sj-color-primary);
+    }
   }
 }

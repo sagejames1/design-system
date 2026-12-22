@@ -1,7 +1,6 @@
 @layer components {
   .content-narrow,
   .content-base,
-  .content-wide,
   .content-full {
     margin-inline: auto;
   }
@@ -13,10 +12,6 @@
 
   .content-base {
     inline-size: min(100% - var(--sj-content-gutter), var(--sj-content-base));
-  }
-
-  .content-wide {
-    inline-size: min(100% - var(--sj-content-gutter), var(--sj-content-wide));
   }
 
   .content-full {

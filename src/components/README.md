@@ -1,0 +1,31 @@
+# Components
+
+A component is a small reusable piece that sets or pages place inside their content, such as a card. A section of a page is a set, not a component; see [../sets/README.md](../sets/README.md).
+
+Read [../css/README.md](../css/README.md) before writing a component's CSS.
+
+## Layout of a component
+
+```text
+src/components/<name>/
+  <Name>.jsx     the component
+  <name>.css     its styles, imported by the .jsx
+```
+
+Each component gets its own folder and its own CSS file. Look at `card/`.
+
+## Rules
+
+- Scope the CSS to one `data-*` attribute on the component's root element, such as `[data-card]`. Do not invent class names.
+- The component imports its own CSS: `import "./card.css";`.
+- Props are plain data and children. A component never fetches data.
+- No inline styles, no color or size values in the `.jsx`. Style through CSS and the `--sj-*` variables.
+- Use the right semantic element, such as `<article>` for a card, and keep it keyboard accessible.
+- Options and state are `data-*` attributes, such as `data-variant="..."`, not extra classes. Add one only when the design needs it.
+- Do not style anything for a variant or component that does not exist yet.
+
+## Adding a component
+
+1. Create the folder with the `.jsx` and `.css`.
+2. Add it to the showcase: use it in a set, or add a section in `src/data/showcase.js`, so it can be seen and tested in light and dark.
+3. Mention it in the root `README.md` components section.
