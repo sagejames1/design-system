@@ -17,10 +17,11 @@ npm run lint    # ESLint, and Prettier formatting (npm run format fixes it)
 ```text
 src/
   css/
-    site.css          imports the base files below, in order
+    site.css          declares the layer order, imports the base files and the brand
     base/
+      reset.css       box sizing, body margin, images
       tokens.css      the --sj-* variables, colors as light-dark()
-      elements.css    reset, color schemes, body, headings, links, focus ring
+      elements.css    color schemes, body, headings, links, focus ring
       sets.css        .content-width and section spacing
       layouts.css     .content-narrow, -base, -full
   brands/
@@ -38,7 +39,7 @@ src/
   pages/Showcase.jsx  a page: renders a list of sections
   data/showcase.js    the content for that page
   App.jsx
-  main.jsx            imports the CSS and the brand (BRAND), mounts React
+  main.jsx            imports the CSS, mounts React
 index.html            empty React shell (pages render in the browser)
 scripts/contrast.mjs   color contrast check (npm run contrast)
 scripts/contrast-rules.js contrast math and pair rules, shared with the tests
@@ -149,7 +150,7 @@ Agents also get step-by-step skills in `.agents/skills/` for adding a brand, add
 
 The short version. The full rules are in [src/css/README.md](src/css/README.md).
 
-- Everything except `:root` variables sits in `@layer components`.
+- `site.css` declares the layers `reset, base, layouts, components, brand`. Sets and components sit in `@layer components`, and the brand comes last so it wins.
 - Selectors are scoped with `[data-set="name"]` and use element selectors, not invented class names.
 - Options and state use `data-*` attributes.
 - Layout uses logical properties, such as `margin-inline` and `inline-size`.

@@ -46,7 +46,7 @@ Ask first:
 Never:
 
 - Hard-code a color, font or spacing value. Use an `--sj-*` variable.
-- Write CSS outside `@layer components`, except `:root` variables and brand `theme.css` files.
+- Write CSS outside a layer. Sets and components use `@layer components`; `src/css/README.md` lists the others. Brand `theme.css` files are the exception: `site.css` layers them.
 - Put a brand name or brand condition in a shared file, or edit another brand's folder.
 - Style markup or variants that do not exist yet.
 - Commit `node_modules/`, `dist/` or secrets.

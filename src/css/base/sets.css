@@ -1,4 +1,4 @@
-@layer components {
+@layer layouts {
   /* Query container for everything inside a set */
   .content-width {
     container-type: inline-size;

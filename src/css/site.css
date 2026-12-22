@@ -1,4 +1,10 @@
+/* Later layers win, whatever the specificity. Unlayered CSS would beat them all, so there is none. */
+@layer reset, base, layouts, components, brand;
+
+@import "./base/reset.css";
 @import "./base/tokens.css";
 @import "./base/elements.css";
 @import "./base/sets.css";
 @import "./base/layouts.css";
+/* The brand chosen with BRAND (see vite.config.js) */
+@import "@brand/theme.css" layer(brand);

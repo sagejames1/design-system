@@ -2,49 +2,51 @@
    Base variables
    ========================================================================== */
 
-:root {
-  /* Colors: light-dark(light theme, dark theme). Each element's color-scheme picks the value */
-  --sj-color-primary: light-dark(#1d4ed8, #bfdbfe);
-  --sj-color-text: light-dark(#1f2937, #f3f4f6);
-  --sj-color-text-muted: light-dark(#4b5563, #cbd5e1);
-  --sj-color-bg: light-dark(#ffffff, #111827);
-  --sj-color-surface: light-dark(#f3f4f6, #1f2937);
-  --sj-color-border: light-dark(#6b7280, #7c8594);
-  --sj-color-link: var(--sj-color-primary);
-  --sj-color-link-hover: light-dark(#1e3a8a, #eff6ff);
-  --sj-color-focus: var(--sj-color-primary);
-  /* Inverse bands always use the dark theme, so this needs only one value */
-  --sj-color-inverse-bg: #172554;
+@layer base {
+  :root {
+    /* Colors: light-dark(light theme, dark theme). Each element's color-scheme picks the value */
+    --sj-color-primary: light-dark(#1d4ed8, #bfdbfe);
+    --sj-color-text: light-dark(#1f2937, #f3f4f6);
+    --sj-color-text-muted: light-dark(#4b5563, #cbd5e1);
+    --sj-color-bg: light-dark(#ffffff, #111827);
+    --sj-color-surface: light-dark(#f3f4f6, #1f2937);
+    --sj-color-border: light-dark(#6b7280, #7c8594);
+    --sj-color-link: var(--sj-color-primary);
+    --sj-color-link-hover: light-dark(#1e3a8a, #eff6ff);
+    --sj-color-focus: var(--sj-color-primary);
+    /* Inverse bands always use the dark theme, so this needs only one value */
+    --sj-color-inverse-bg: #172554;
 
-  /* Fonts */
-  --sj-font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --sj-font-heading: Georgia, "Times New Roman", serif;
-  --sj-font-mono: ui-monospace, Menlo, Consolas, monospace;
+    /* Fonts */
+    --sj-font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --sj-font-heading: Georgia, "Times New Roman", serif;
+    --sj-font-mono: ui-monospace, Menlo, Consolas, monospace;
 
-  /* Font sizes */
-  --sj-font-size: 1.1rem;
-  --sj-font-size-sm: 0.9rem;
-  --sj-font-size-h1: 2.5rem;
-  --sj-font-size-h2: 2rem;
-  --sj-font-size-h3: 1.5rem;
-  --sj-font-size-h4: 1.25rem;
-  --sj-font-size-h5: 1.1rem;
-  --sj-font-size-h6: 0.9rem;
+    /* Font sizes */
+    --sj-font-size: 1.1rem;
+    --sj-font-size-sm: 0.9rem;
+    --sj-font-size-h1: 2.5rem;
+    --sj-font-size-h2: 2rem;
+    --sj-font-size-h3: 1.5rem;
+    --sj-font-size-h4: 1.25rem;
+    --sj-font-size-h5: 1.1rem;
+    --sj-font-size-h6: 0.9rem;
 
-  /* Font weights and line height */
-  --sj-font-weight-normal: 400;
-  --sj-font-weight-bold: 700;
-  --sj-line-height: 1.6;
-  --sj-line-height-heading: 1.2;
+    /* Font weights and line height */
+    --sj-font-weight-normal: 400;
+    --sj-font-weight-bold: 700;
+    --sj-line-height: 1.6;
+    --sj-line-height-heading: 1.2;
 
-  /* Spacing */
-  --sj-space-md: 1rem;
-  --sj-space-lg: 2rem;
+    /* Spacing */
+    --sj-space-md: 1rem;
+    --sj-space-lg: 2rem;
 
-  /* Layout */
-  --sj-radius: 6px;
-  --sj-content-narrow: 40rem;
-  --sj-content-base: 72rem;
-  --sj-content-full: 160rem;
-  --sj-content-gutter: 2rem;
+    /* Layout */
+    --sj-radius: 6px;
+    --sj-content-narrow: 40rem;
+    --sj-content-base: 72rem;
+    --sj-content-full: 160rem;
+    --sj-content-gutter: 2rem;
+  }
 }

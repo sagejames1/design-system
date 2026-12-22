@@ -1,12 +1,5 @@
-@layer components {
-  *,
-  *::before,
-  *::after {
-    box-sizing: border-box;
-  }
-
+@layer base {
   body {
-    margin: 0;
     font-family: var(--sj-font-body);
     font-size: var(--sj-font-size);
     font-weight: var(--sj-font-weight-normal);
@@ -102,10 +95,5 @@
   code,
   pre {
     font-family: var(--sj-font-mono);
-  }
-
-  img {
-    display: block;
-    max-inline-size: 100%;
   }
 }

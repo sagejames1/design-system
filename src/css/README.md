@@ -11,7 +11,7 @@ Rules for anyone, human or agent, writing CSS in this project. Follow them. If t
 | A brand                                 | `src/brands/<brand>/theme.css`                                         | `:root` overrides                      |
 | Variables, bare elements, shared layout | `src/css/base/*.css`                                                   | none                                   |
 
-`site.css` imports the base files in order: `tokens`, `elements`, `sets`, `layouts`. A new base file must be imported there.
+`site.css` declares the layer order, then imports the base files and the brand. A new base file must be imported there, inside one of the layers.
 
 Do not put set or component CSS in `base/`. A CSS file that no `.jsx` imports does nothing.
 
@@ -19,8 +19,19 @@ Do not put set or component CSS in `base/`. A CSS file that no `.jsx` imports do
 
 ### Layers
 
-- Put every rule inside `@layer components`. The only exceptions are the `:root` variables in `tokens.css` and brand `theme.css` files.
-- Layer order beats specificity, and unlayered CSS beats every layer. A normal rule written outside `@layer` would override all set and component CSS. Brand `theme.css` files are unlayered on purpose, so their overrides win.
+`site.css` declares the layers in order: `@layer reset, base, layouts, components, brand;`. A later layer beats an earlier one whatever the specificity, so the import order of the `.jsx` files no longer decides which rule wins.
+
+| Layer        | What goes in it                                                                           |
+| ------------ | ----------------------------------------------------------------------------------------- |
+| `reset`      | `base/reset.css`: box sizing, body margin, images                                         |
+| `base`       | `base/tokens.css` and `base/elements.css`: the variables, color schemes and bare elements |
+| `layouts`    | `base/sets.css` and `base/layouts.css`: the shared layout classes and set spacing         |
+| `components` | every set and component file                                                              |
+| `brand`      | the brand's `theme.css`, which `site.css` imports into it                                 |
+
+- Wrap a set or component file in `@layer components`, and a base file in its layer from the table.
+- Write nothing outside a layer. Unlayered CSS beats every layer, the brand's too.
+- Brand files are plain CSS; `site.css` puts them in the `brand` layer, so their values win.
 
 ### Selectors
 
@@ -82,7 +93,7 @@ The default is no comment. Add one only when someone could tidy the code and sil
 
 Prettier formats CSS, but it only formats. No linter reads the CSS, so these rules are enforced by review, and by you reading this file:
 
-- every rule sits in the layer for its file, and nothing else is unlayered
+- every rule sits in the layer for its file, and nothing is unlayered
 - no hard-coded colors, fonts, sizes or spacing, and `px` only for borders, outlines, radii and queries
 - every `var(--sj-*)` you use exists
 - logical properties only, and queries in range syntax, nested in the rule they change, small screens first
