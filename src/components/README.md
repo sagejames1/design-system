@@ -12,7 +12,7 @@ src/components/<name>/
   <name>.css     its styles, imported by the .jsx
 ```
 
-Each component gets its own folder and its own CSS file. Look at `card/`.
+Each component gets its own folder and its own CSS file. Look at `card/` for a plain component and `section-header/` for one that renders nothing when it has no content.
 
 ## Rules
 

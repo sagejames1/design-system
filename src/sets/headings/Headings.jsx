@@ -1,8 +1,10 @@
-export default function Headings({ id, title, items }) {
+import SectionHeader from "../../components/section-header/SectionHeader.jsx";
+
+export default function Headings({ id, title, description, action, items }) {
   return (
-    <section id={id} data-set="headings">
+    <section data-set="headings">
       <div className="content-width">
-        <h2>{title}</h2>
+        <SectionHeader id={id} title={title} description={description} action={action} />
         {items.map(({ level, text }) => {
           const Tag = `h${level}`;
           return <Tag key={level}>{text}</Tag>;

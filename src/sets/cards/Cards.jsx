@@ -1,11 +1,12 @@
 import "./cards.css";
 import Card from "../../components/card/Card.jsx";
+import SectionHeader from "../../components/section-header/SectionHeader.jsx";
 
-export default function Cards({ id, title, items }) {
+export default function Cards({ id, title, description, action, items }) {
   return (
-    <section id={id} data-set="cards">
+    <section data-set="cards">
       <div className="content-width">
-        <h2>{title}</h2>
+        <SectionHeader id={id} title={title} description={description} action={action} />
         <div>
           {items.map(({ title, text, link }, i) => (
             <Card key={i} title={title}>

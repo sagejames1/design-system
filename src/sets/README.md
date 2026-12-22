@@ -18,12 +18,13 @@ Folder names are lowercase and match the section `type` in the data. Component n
 
 ```jsx
 import "./cards.css";
+import SectionHeader from "../../components/section-header/SectionHeader.jsx";
 
-export default function Cards({ id, title, items }) {
+export default function Cards({ id, title, description, action, items }) {
   return (
-    <section id={id} data-set="cards">
+    <section data-set="cards">
       <div className="content-width">
-        <h2>{title}</h2>
+        <SectionHeader id={id} title={title} description={description} action={action} />
         ...
       </div>
     </section>
@@ -31,9 +32,9 @@ export default function Cards({ id, title, items }) {
 }
 ```
 
-- The root is a `<section id={id} data-set="<type>">`. The `id` is the anchor for links such as `/#cards`.
+- The root is a `<section data-set="<type>">`. The `id` goes to `SectionHeader`, which puts it on the `<h2>` as the anchor for links such as `/#cards`.
 - Content goes in a `.content-width`, which sets the width and is the container for `@container` queries. The `widths` set is the one exception, because it demonstrates the width classes themselves.
-- Start with an `<h2>` for the section title. Only the intro uses `<h1>`.
+- Start with `SectionHeader` for the title, description and action. It renders the `<h2>`. Only the intro uses `<h1>`.
 - Use the existing components, such as `Card`, instead of rebuilding them.
 - Props are plain data from the page. A set never fetches data, and it never imports from `data/`.
 - Use semantic elements, and keep heading levels in order.
@@ -68,7 +69,7 @@ Sets in the Statamic project this system is modeled on follow these conventions.
 
 ### Set intro
 
-Most sets start with the set intro. It outputs nothing unless there is a heading, a description, or an action with both a link and a label.
+This project builds it as the `section-header` component (`src/components/section-header/`), so it does not use the name "set intro". The notes below describe the original. Most sets start with it. It outputs nothing unless there is a heading, a description, or an action with both a link and a label.
 
 ```html
 <header class="set-intro">
@@ -83,7 +84,7 @@ Most sets start with the set intro. It outputs nothing unless there is a heading
 - The root is a `<header class="set-intro">`. `set-intro` is one of the shared classes.
 - The heading and description sit together in an inner `<div>`. The action button is a sibling of that `<div>`, so the layout can put text and button on opposite sides.
 - Each part is optional, so no empty tags are output.
-- The `<h2>` gets an `id` only when there is a heading id. The anchor for the "On this page" navigation is on the heading itself, not on the `<section>`. This React project currently puts it on the `<section>`.
+- The `<h2>` gets an `id` only when there is a heading id. The anchor for the "On this page" navigation is on the heading itself, not on the `<section>`. This project does the same: `SectionHeader` puts the `id` on the `<h2>`.
 - The description is a plain `<p>` of plain text.
 - The action is a link and a label, rendered by a shared arrow-button piece from a `primitives/` folder.
 

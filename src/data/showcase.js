@@ -12,6 +12,7 @@ export const sections = [
     id: "headings",
     type: "headings",
     title: "Headings",
+    description: "All six heading levels, sized from the type scale.",
     items: [
       { level: 1, text: "Heading level 1" },
       { level: 2, text: "Heading level 2" },
@@ -50,6 +51,8 @@ export const sections = [
     id: "cards",
     type: "cards",
     title: "Cards",
+    description: "A section opens with a heading, a description and an optional action.",
+    action: { href: "#headings", label: "Back to the headings" },
     items: [
       { title: "Card with a link", text: "Cards use the surface and border colors.", link: { href: "#widths", label: "See the content widths" } },
       { title: "Card", text: "They sit in a grid that goes to two columns on wider screens." },

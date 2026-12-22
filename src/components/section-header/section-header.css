@@ -1,0 +1,14 @@
+@layer components {
+  [data-section-header] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--sj-space-md);
+    margin-block-end: var(--sj-space-md);
+
+    > div > :last-child {
+      margin-block-end: 0;
+    }
+  }
+}

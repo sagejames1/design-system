@@ -1,3 +1,5 @@
+import SectionHeader from "../../components/section-header/SectionHeader.jsx";
+
 function Runs({ runs }) {
   return runs.map((run, i) => {
     if (typeof run === "string") return run;
@@ -8,11 +10,11 @@ function Runs({ runs }) {
   });
 }
 
-export default function Text({ id, title, paragraphs }) {
+export default function Text({ id, title, description, action, paragraphs }) {
   return (
-    <section id={id} data-set="text">
+    <section data-set="text">
       <div className="content-width">
-        <h2>{title}</h2>
+        <SectionHeader id={id} title={title} description={description} action={action} />
         {paragraphs.map((runs, i) => (
           <p key={i}>
             <Runs runs={runs} />

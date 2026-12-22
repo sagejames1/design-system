@@ -1,11 +1,12 @@
 import "./widths.css";
 import Card from "../../components/card/Card.jsx";
+import SectionHeader from "../../components/section-header/SectionHeader.jsx";
 
-export default function Widths({ id, title, items }) {
+export default function Widths({ id, title, description, action, items }) {
   return (
-    <section id={id} data-set="widths">
+    <section data-set="widths">
       <div className="content-width">
-        <h2>{title}</h2>
+        <SectionHeader id={id} title={title} description={description} action={action} />
       </div>
       {/* The width classes replace .content-width, so the cards sit outside it */}
       {items.map(({ size, title, text }) => {
