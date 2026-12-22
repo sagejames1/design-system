@@ -67,6 +67,7 @@
   }
 
   p {
+    max-inline-size: var(--sj-measure);
     margin-block: 0 var(--sj-space-md);
   }
 

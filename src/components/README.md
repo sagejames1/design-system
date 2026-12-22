@@ -19,6 +19,8 @@ Each component gets its own folder and its own CSS file. Look at `card/` for a p
 - Scope the CSS to one `data-*` attribute on the component's root element, such as `[data-card]`. Do not invent class names.
 - The component imports its own CSS: `import "./card.css";`.
 - Props are plain data and children. A component never fetches data.
+- Pass any other props through to the root element, so callers can add `id` and `aria-*`. Card shows how.
+- A component with a heading takes a `headingLevel`, so it fits under any section heading, and gives the heading a stable `useId()` id that callers can point `aria-describedby` at.
 - No inline styles, no color or size values in the `.jsx`. Style through CSS and the `--sj-*` variables.
 - Use the right semantic element, such as `<article>` for a card, and keep it keyboard accessible.
 - Options and state are `data-*` attributes, such as `data-variant="..."`, not extra classes. Add one only when the design needs it.

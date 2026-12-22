@@ -45,6 +45,8 @@
     /* Layout */
     --sj-radius: 6px;
     --sj-content-narrow: 40rem;
+    /* The longest line of prose, about 65 characters */
+    --sj-measure: 65ch;
     --sj-content-base: 72rem;
     --sj-content-full: 160rem;
     --sj-content-gutter: 2rem;

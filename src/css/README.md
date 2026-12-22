@@ -56,6 +56,7 @@ Do not put set or component CSS in `base/`. A CSS file that no `.jsx` imports do
 - Check a variable exists before you use it. A misspelled `var()` fails silently: `grep -rn -e '--sj-font-size-h4:' src/css`.
 - Do not create a `:root` block or new custom properties in a set or component file.
 - When you set a heading's size, use the matching `--sj-font-size-h1` to `-h6` variable. The scale has six levels.
+- Paragraphs stop at `--sj-measure`, about 65 characters, because longer lines are hard to read. Do not widen them.
 - Spacing and sizes are `rem`. Reuse `--sj-space-md` and `--sj-space-lg` before adding a step. Use `px` only for borders, outlines, radii and queries.
 
 ### Responsive layout

@@ -73,7 +73,7 @@ Variables you can set:
 - **Fonts:** `--sj-font-body`, `--sj-font-heading`, `--sj-font-mono`
 - **Type:** `--sj-font-size` (1.1rem) plus small, large and h1 to h6 sizes, two weights and two line heights
 - **Spacing:** `--sj-space-md` and `--sj-space-lg`
-- **Layout:** `--sj-radius`, plus the content widths below
+- **Layout:** `--sj-radius`, `--sj-measure` (the longest line of prose, 65ch), plus the content widths below
 
 ## Accessibility
 
@@ -116,7 +116,7 @@ Automated tests can't judge everything, so still check new work with a screen re
 
 **Components** are smaller pieces used inside sets. Each lives in its own folder with its own CSS, which it imports. Three so far:
 
-- `card`: `<Card title="...">children</Card>` renders `<article data-card>`.
+- `card`: `<Card title="...">children</Card>` renders `<article data-card>` with an `<h3>` title. `headingLevel` (2 to 6, default 3) keeps it one below the heading the card sits under. `headingId` sets the title's `id`, so a link inside can say `aria-describedby={headingId}`; without it the title gets a stable id from `useId()`. Any other prop, such as `id` or `aria-*`, goes on the `<article>`.
 - `button`: `<Button href variant>label</Button>` renders `<a data-button data-variant>`, a link styled as a button. Only `variant="secondary"` (outlined, in the link color) exists so far.
 - `section-header`: `<SectionHeader id title description action />` renders the `<h2>` (with the anchor `id`), an optional description and an optional action, shown as a secondary `Button`, inside `<header data-section-header>`. It renders nothing when it has nothing to show. Every set opens with it.
 
