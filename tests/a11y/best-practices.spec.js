@@ -22,7 +22,10 @@ test.describe("names and roles", () => {
     for (const link of await page.getByRole("link").all()) {
       const name = (await link.evaluate((el) => el.ariaLabel ?? el.textContent)).trim();
       const description = await link.getAttribute("aria-describedby");
-      if (generic.test(name) && !description) vague.push(`"${name}" in ${await link.evaluate((el) => window.a11y.describe(el.closest("[data-card], [data-set]")))}`);
+      if (generic.test(name) && !description)
+        vague.push(
+          `"${name}" in ${await link.evaluate((el) => window.a11y.describe(el.closest("[data-card], [data-set]")))}`,
+        );
     }
     expect(vague, "say where the link goes, or point aria-describedby at the card's heading").toEqual([]);
   });
@@ -43,19 +46,23 @@ test.describe("reduced motion (WCAG 2.3.3, best practice)", () => {
       await control.focus();
     }
     const moving = await page.evaluate(() => {
-      const motion = /^(all|transform|translate|scale|rotate|top|right|bottom|left|inset.*|margin.*|block-size|inline-size|width|height)$/;
+      const motion =
+        /^(all|transform|translate|scale|rotate|top|right|bottom|left|inset.*|margin.*|block-size|inline-size|width|height)$/;
       const found = [];
-      if (getComputedStyle(document.documentElement).scrollBehavior === "smooth") found.push("html: scroll-behavior: smooth");
+      if (getComputedStyle(document.documentElement).scrollBehavior === "smooth")
+        found.push("html: scroll-behavior: smooth");
       for (const el of document.querySelectorAll("*")) {
         for (const pseudo of [null, "::before", "::after"]) {
           const s = getComputedStyle(el, pseudo);
           const seconds = (list) => list.split(",").map((t) => parseFloat(t) * (t.trim().endsWith("ms") ? 0.001 : 1));
           const durations = seconds(s.animationDuration);
-          if (s.animationName !== "none" && durations.some((d) => d > 0.01)) found.push(`${window.a11y.describe(el)}${pseudo ?? ""}: animation ${s.animationName}`);
+          if (s.animationName !== "none" && durations.some((d) => d > 0.01))
+            found.push(`${window.a11y.describe(el)}${pseudo ?? ""}: animation ${s.animationName}`);
           const props = s.transitionProperty.split(",").map((p) => p.trim());
           const tDur = seconds(s.transitionDuration);
           props.forEach((p, i) => {
-            if (motion.test(p) && tDur[i % tDur.length] > 0.01) found.push(`${window.a11y.describe(el)}${pseudo ?? ""}: transition ${p}`);
+            if (motion.test(p) && tDur[i % tDur.length] > 0.01)
+              found.push(`${window.a11y.describe(el)}${pseudo ?? ""}: transition ${p}`);
           });
         }
       }
@@ -72,14 +79,17 @@ test.describe("resizing and reflow", () => {
     page.evaluate(() => {
       const found = [];
       const { scrollWidth } = document.documentElement;
-      if (scrollWidth > innerWidth + 1) found.push(`page scrolls sideways: ${scrollWidth}px wide in a ${innerWidth}px window`);
+      if (scrollWidth > innerWidth + 1)
+        found.push(`page scrolls sideways: ${scrollWidth}px wide in a ${innerWidth}px window`);
       for (const el of document.body.querySelectorAll("*")) {
         const s = getComputedStyle(el);
         if (s.display === "inline" || s.display === "contents") continue;
         // Visible overflow still pushes into the next box, so every box counts, not only clipping ones
         if (el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1) {
           const clips = /hidden|clip/.test(s.overflowX + s.overflowY);
-          found.push(`${window.a11y.describe(el)} ${clips ? "clips" : "spills out of its box:"} ${clips ? "its content" : `${el.scrollWidth}x${el.scrollHeight} content in ${el.clientWidth}x${el.clientHeight}`}`);
+          found.push(
+            `${window.a11y.describe(el)} ${clips ? "clips" : "spills out of its box:"} ${clips ? "its content" : `${el.scrollWidth}x${el.scrollHeight} content in ${el.clientWidth}x${el.clientHeight}`}`,
+          );
         }
       }
       const boxes = (parent) =>
@@ -89,7 +99,9 @@ test.describe("resizing and reflow", () => {
           const rects = boxes(parent).map((el) => [el, el.getBoundingClientRect()]);
           rects.forEach(([a, ra], i) => {
             for (const [b, rb] of rects.slice(i + 1)) {
-              const overlap = Math.min(ra.right, rb.right) - Math.max(ra.left, rb.left) > 1 && Math.min(ra.bottom, rb.bottom) - Math.max(ra.top, rb.top) > 1;
+              const overlap =
+                Math.min(ra.right, rb.right) - Math.max(ra.left, rb.left) > 1 &&
+                Math.min(ra.bottom, rb.bottom) - Math.max(ra.top, rb.top) > 1;
               if (overlap) found.push(`${window.a11y.describe(a)} overlaps ${window.a11y.describe(b)}`);
             }
           });

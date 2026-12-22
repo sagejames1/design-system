@@ -9,6 +9,7 @@ npm install
 npm run dev     # preview the showcase page
 npm run build   # production build in dist/
 npm run typecheck  # checks the JSDoc types, such as the data shapes
+npm run lint    # ESLint, and Prettier formatting (npm run format fixes it)
 ```
 
 ## Structure
@@ -53,10 +54,10 @@ The brand file loads after the defaults, so its values win. Write each color onc
 
 Every color is a `light-dark(light, dark)` value, and the `color-scheme` of the element that uses it picks one. The page follows the visitor's system setting. Set `data-color-scheme` on any element to override it for everything inside:
 
-| Value | Inside the element |
-| --- | --- |
-| `light` | the light theme, even on a dark page |
-| `dark` | the dark theme, even on a light page |
+| Value     | Inside the element                                                |
+| --------- | ----------------------------------------------------------------- |
+| `light`   | the light theme, even on a dark page                              |
+| `dark`    | the dark theme, even on a light page                              |
 | `inverse` | a band: the dark theme on `--sj-color-inverse-bg`, in both themes |
 
 A theme toggle sets `data-color-scheme` on `<html>`. The element repaints its own text and background, so it works on a `<section>`, a band or a single panel. The `schemes` set on the showcase page shows all three.
@@ -122,11 +123,11 @@ Automated tests can't judge everything, so still check new work with a screen re
 
 **Content widths.** `layouts.css` provides three classes that center a block and cap its width, minus a 2rem gutter on small screens:
 
-| Class | Max width |
-| --- | --- |
-| `.content-narrow` | 40rem |
-| `.content-base` | 72rem, the default. `.content-width`, which every set uses, is the same width |
-| `.content-full` | 160rem, with no gutter |
+| Class             | Max width                                                                     |
+| ----------------- | ----------------------------------------------------------------------------- |
+| `.content-narrow` | 40rem                                                                         |
+| `.content-base`   | 72rem, the default. `.content-width`, which every set uses, is the same width |
+| `.content-full`   | 160rem, with no gutter                                                        |
 
 `.content-full` is for background bands. Put the content inside it in a `.content-base`.
 

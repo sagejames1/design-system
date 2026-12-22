@@ -5,7 +5,9 @@ import { APCAcontrast, sRGBtoY } from "apca-w3";
 
 const src = fileURLToPath(new URL("../../src/", import.meta.url));
 const folders = (dir) =>
-  readdirSync(src + dir, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);
+  readdirSync(src + dir, { withFileTypes: true })
+    .filter((d) => d.isDirectory())
+    .map((d) => d.name);
 
 // Every set and component in the repo, so a new one is tested without editing the tests
 export const setNames = folders("sets");

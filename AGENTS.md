@@ -10,6 +10,7 @@ Stack: React 19, Vite 8, and plain CSS (cascade layers, native nesting, containe
 - `npm run dev` starts the showcase page. `BRAND=<name> npm run dev` shows another brand; `npm run build` takes `BRAND` too. Edits to CSS and `src/data/showcase.js` reload live.
 - `npm run build` must pass before you finish. Its output, `dist/`, is gitignored.
 - `npm test` builds the site and runs the accessibility tests (axe, contrast, keyboard, reflow) for every brand in `src/brands`, in light and dark. Run `npx playwright install chromium` once first. It must pass before you finish when you change anything the site or tests use. CI runs it on pushes that change `src/` (except READMEs), `tests/`, or the build and test config, and skips docs-only changes.
+- `npm run lint` runs ESLint and checks Prettier formatting. It must pass before you finish. `npm run format` fixes the formatting.
 - `npm run typecheck` checks the JSDoc types in files that start with `// @ts-check`. It must pass before you finish. Start new `.js` and `.jsx` files with `// @ts-check`.
 - A visual change fails the screenshot tests in `tests/visual`. Check the diff, then run `npx playwright test tests/visual --update-snapshots` and commit the images with the change. Never update them to silence a change you did not intend.
 - `npm run contrast` is a quick color check in light and dark, with no browser. Run it after any color change. For a brand: `npm run contrast -- src/brands/<name>/theme.css`.
@@ -30,16 +31,19 @@ If a README and the code disagree, follow the newest files in `src/sets/` and `s
 ## Boundaries
 
 Always:
+
 - Check changes on the showcase page at 320px, tablet and desktop width, in light and dark.
 - Run `npm run contrast` after changing any color, in `tokens.css` or a brand, and fix every failing pair.
 - Update the matching README and `src/data/showcase.js` in the same change when you add or change a set, component, token or section type. The tests require every folder in `src/sets` and `src/components` to appear on the showcase page.
 
 Ask first:
+
 - Adding a token, breakpoint, layer or shared class.
 - Changing any file in `src/css/base/`.
 - Adding an option or variant the design does not require.
 
 Never:
+
 - Hard-code a color, font or spacing value. Use an `--sj-*` variable.
 - Write CSS outside `@layer components`, except `:root` variables and brand `theme.css` files.
 - Put a brand name or brand condition in a shared file, or edit another brand's folder.

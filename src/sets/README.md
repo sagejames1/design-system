@@ -73,11 +73,11 @@ This project builds it as the `section-header` component (`src/components/sectio
 
 ```html
 <header class="set-intro">
-    <div>
-        <h2 id="heading-id">Heading</h2>
-        <p>Description</p>
-    </div>
-    <!-- action button, when the action has a link and a label -->
+  <div>
+    <h2 id="heading-id">Heading</h2>
+    <p>Description</p>
+  </div>
+  <!-- action button, when the action has a link and a label -->
 </header>
 ```
 

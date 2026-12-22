@@ -5,8 +5,9 @@ window.a11y = (() => {
 
   // Any CSS color the browser supports (hex, rgb, oklch, named, system colors) as [r, g, b, a]
   function toRGBA(color) {
-    ctx ??= Object.assign(document.createElement("canvas"), { width: 1, height: 1 })
-      .getContext("2d", { willReadFrequently: true });
+    ctx ??= Object.assign(document.createElement("canvas"), { width: 1, height: 1 }).getContext("2d", {
+      willReadFrequently: true,
+    });
     ctx.clearRect(0, 0, 1, 1);
     ctx.fillStyle = "transparent";
     ctx.fillStyle = color;
@@ -85,7 +86,8 @@ window.a11y = (() => {
     return runs;
   }
 
-  const FOCUSABLE = 'a[href], area[href], button, input, select, textarea, summary, iframe, [contenteditable=""], [contenteditable="true"], [tabindex]';
+  const FOCUSABLE =
+    'a[href], area[href], button, input, select, textarea, summary, iframe, [contenteditable=""], [contenteditable="true"], [tabindex]';
 
   // Elements a keyboard user should reach with Tab, in DOM order, each tagged with an index
   function tabStops() {

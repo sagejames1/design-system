@@ -61,7 +61,11 @@ export const sections = [
     description: "A section opens with a heading, a description and an optional action.",
     action: { href: "#headings", label: "Back to the headings" },
     items: [
-      { title: "Card with a link", text: "Cards use the surface and border colors.", link: { href: "#widths", label: "See the content widths" } },
+      {
+        title: "Card with a link",
+        text: "Cards use the surface and border colors.",
+        link: { href: "#widths", label: "See the content widths" },
+      },
       { title: "Card", text: "They sit in a grid that goes to two columns on wider screens." },
       { title: "Another card", text: "Add more items to the data to test the layout." },
     ],

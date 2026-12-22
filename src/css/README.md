@@ -4,12 +4,12 @@ Rules for anyone, human or agent, writing CSS in this project. Follow them. If t
 
 ## Where CSS goes
 
-| What you are styling | File | Scope selector |
-| --- | --- | --- |
-| A page section (set) | `src/sets/<type>/<type>.css`, imported by the set's `.jsx` | `[data-set="<type>"]` |
-| A component | `src/components/<name>/<name>.css`, imported by the component's `.jsx` | `[data-<name>]`, such as `[data-card]` |
-| A brand | `src/brands/<brand>/theme.css` | `:root` overrides |
-| Variables, bare elements, shared layout | `src/css/base/*.css` | none |
+| What you are styling                    | File                                                                   | Scope selector                         |
+| --------------------------------------- | ---------------------------------------------------------------------- | -------------------------------------- |
+| A page section (set)                    | `src/sets/<type>/<type>.css`, imported by the set's `.jsx`             | `[data-set="<type>"]`                  |
+| A component                             | `src/components/<name>/<name>.css`, imported by the component's `.jsx` | `[data-<name>]`, such as `[data-card]` |
+| A brand                                 | `src/brands/<brand>/theme.css`                                         | `:root` overrides                      |
+| Variables, bare elements, shared layout | `src/css/base/*.css`                                                   | none                                   |
 
 `site.css` imports the base files in order: `tokens`, `elements`, `sets`, `layouts`. A new base file must be imported there.
 
@@ -49,10 +49,10 @@ Do not put set or component CSS in `base/`. A CSS file that no `.jsx` imports do
 
 ### Responsive layout
 
-| Situation | Use |
-| --- | --- |
-| Layout change inside a set | `@container` |
-| Page-level layout, header or footer | `@media` |
+| Situation                           | Use          |
+| ----------------------------------- | ------------ |
+| Layout change inside a set          | `@container` |
+| Page-level layout, header or footer | `@media`     |
 
 Sets use container queries because the same set can sit in a full-width page or a narrow column. Breakpoints are written as pixels: 640, 768, 1024, 1280 and 1536.
 
@@ -77,6 +77,21 @@ Things that catch people out:
 ### Comments
 
 The default is no comment. Add one only when someone could tidy the code and silently break something, and keep it to a line that says why.
+
+## What the tools check
+
+Prettier formats CSS, but it only formats. No linter reads the CSS, so these rules are enforced by review, and by you reading this file:
+
+- every rule sits in the layer for its file, and nothing else is unlayered
+- no hard-coded colors, fonts, sizes or spacing, and `px` only for borders, outlines, radii and queries
+- every `var(--sj-*)` you use exists
+- logical properties only, and queries in range syntax, nested in the rule they change, small screens first
+- selectors scoped to `[data-set]` or `[data-<component>]`, no invented classes and no BEM
+- no `!important`, and no selectors for markup that no component outputs
+- no `:root` blocks in set or component files
+- reduced motion, forced colors and print handled where they apply
+
+The tests catch some of the results: too little contrast, sideways scrolling and overflow, and, through the screenshot tests, a misspelled variable or a hard-coded value that changes how a set looks. ESLint checks the `.jsx` files for hooks, keys and accessibility rules such as `alt` text.
 
 ## Ask before you
 

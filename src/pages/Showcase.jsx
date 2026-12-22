@@ -9,7 +9,9 @@ export default function Showcase() {
         const Section = sets[type];
         if (!Section) {
           // Data from a CMS is not type-checked, so a misspelled type would otherwise vanish from the page
-          console.error(`Section "${id}" has type "${type}", which no set renders. Fix the type or add the set to src/sets/index.js.`);
+          console.error(
+            `Section "${id}" has type "${type}", which no set renders. Fix the type or add the set to src/sets/index.js.`,
+          );
           return null;
         }
         return <Section key={id} id={id} {...props} />;

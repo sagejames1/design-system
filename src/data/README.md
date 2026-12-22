@@ -12,14 +12,14 @@ A page is an array of sections. Every section has:
 - `description` and `action: { href, label }`: optional. They render in the section header next to the title. The action shows as a secondary button, and only when it has both an `href` and a `label`.
 - the content for its type, below.
 
-| `type` | Content fields |
-| --- | --- |
-| `intro` | `text`: a paragraph |
-| `headings` | `items`: `[{ level: 1 to 6, text }]` |
-| `text` | `paragraphs`: a list of paragraphs, each a list of runs. A run is a string, `{ link: { href, label } }`, `{ code }` or `{ small }` |
-| `widths` | `items`: `[{ size: "narrow" \| "base" \| "full", title, text, link?: { href, label } }]` |
-| `cards` | `items`: `[{ title, text, link?: { href, label } }]` |
-| `schemes` | `items`: `[{ scheme: "light" \| "dark" \| "inverse", title, text, link?: { href, label } }]` |
+| `type`     | Content fields                                                                                                                     |
+| ---------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `intro`    | `text`: a paragraph                                                                                                                |
+| `headings` | `items`: `[{ level: 1 to 6, text }]`                                                                                               |
+| `text`     | `paragraphs`: a list of paragraphs, each a list of runs. A run is a string, `{ link: { href, label } }`, `{ code }` or `{ small }` |
+| `widths`   | `items`: `[{ size: "narrow" \| "base" \| "full", title, text, link?: { href, label } }]`                                           |
+| `cards`    | `items`: `[{ title, text, link?: { href, label } }]`                                                                               |
+| `schemes`  | `items`: `[{ scheme: "light" \| "dark" \| "inverse", title, text, link?: { href, label } }]`                                       |
 
 `types.js` holds the same shapes as JSDoc types. Files that start with `// @ts-check` are checked against them, and `npm run typecheck` fails on a misspelled `type`, a missing field or an unknown one. Data from a CMS is not checked, so at runtime a section with an unknown `type`, or an unknown text run, logs an error in the browser console instead of vanishing silently, and the tests fail on any console error.
 

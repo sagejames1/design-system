@@ -20,13 +20,21 @@ async function tabThrough(page, key, count) {
 test("Tab and Shift+Tab reach every control once, in reading order", async ({ page }) => {
   const stops = await page.evaluate(() => window.a11y.tabStops());
   expect(stops.length, "the showcase should have at least one control").toBeGreaterThan(0);
-  expect(stops.filter((s) => Number(s.tabIndex) > 0), "positive tabindex breaks the reading order").toEqual([]);
+  expect(
+    stops.filter((s) => Number(s.tabIndex) > 0),
+    "positive tabindex breaks the reading order",
+  ).toEqual([]);
 
   const forward = await tabThrough(page, "Tab", stops.length);
   expect(forward.map((f) => f?.element)).toEqual(stops.map((s) => s.element));
 
   const backward = await tabThrough(page, "Shift+Tab", stops.length - 1);
-  expect(backward.map((f) => f?.element)).toEqual(stops.slice(0, -1).reverse().map((s) => s.element));
+  expect(backward.map((f) => f?.element)).toEqual(
+    stops
+      .slice(0, -1)
+      .reverse()
+      .map((s) => s.element),
+  );
 });
 
 test("every control shows a visible focus indicator with enough contrast", async ({ page }) => {
