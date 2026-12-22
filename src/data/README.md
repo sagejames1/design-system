@@ -21,9 +21,11 @@ A page is an array of sections. Every section has:
 | `cards` | `items`: `[{ title, text, link?: { href, label } }]` |
 | `schemes` | `items`: `[{ scheme: "light" \| "dark" \| "inverse", title, text, link?: { href, label } }]` |
 
+`types.js` holds the same shapes as JSDoc types. Files that start with `// @ts-check` are checked against them, and `npm run typecheck` fails on a misspelled `type`, a missing field or an unknown one. Data from a CMS is not checked, so at runtime a section with an unknown `type`, or an unknown text run, logs an error in the browser console instead of vanishing silently, and the tests fail on any console error.
+
 ## Rules
 
 - Content is plain data: strings, numbers, arrays and objects. No JSX and no HTML strings.
-- Keep a type's fields in line with this table. When you add or change a set, update the table.
+- Keep a type's fields in line with this table and `types.js`. When you add or change a set, update both.
 - Do not add styling or layout fields, such as colors or widths in pixels. Those belong in CSS and brands.
 - The showcase page has several `h1` elements on purpose, so it tests every heading level. A real page has exactly one `h1`.

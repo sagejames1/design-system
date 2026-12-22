@@ -1,5 +1,7 @@
+// @ts-check
 import "./schemes.css";
 
+/** @param {Omit<import("../../data/types.js").SchemesSection, "type">} props */
 export default function Schemes({ id, title, items }) {
   return (
     <section id={id} data-set="schemes">

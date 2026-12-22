@@ -1,15 +1,20 @@
+// @ts-check
+
 import SectionHeader from "../../components/section-header/SectionHeader.jsx";
 
+/** @param {{ runs: import("../../data/types.js").Run[] }} props */
 function Runs({ runs }) {
   return runs.map((run, i) => {
     if (typeof run === "string") return run;
-    if (run.link) return <a key={i} href={run.link.href}>{run.link.label}</a>;
-    if (run.code) return <code key={i}>{run.code}</code>;
-    if (run.small) return <small key={i}>{run.small}</small>;
+    if ("link" in run) return <a key={i} href={run.link.href}>{run.link.label}</a>;
+    if ("code" in run) return <code key={i}>{run.code}</code>;
+    if ("small" in run) return <small key={i}>{run.small}</small>;
+    console.error(`Unknown text run ${JSON.stringify(run)}. A run is a string, { link }, { code } or { small }; see src/data/README.md.`);
     return null;
   });
 }
 
+/** @param {Omit<import("../../data/types.js").TextSection, "type">} props */
 export default function Text({ id, title, description, action, paragraphs }) {
   return (
     <section data-set="text">

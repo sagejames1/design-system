@@ -1,0 +1,19 @@
+// @ts-check
+// The content shape of each section type, as JSDoc types. src/data/README.md describes the same shapes.
+
+/**
+ * @typedef {{ href: string, label: string }} Link
+ * @typedef {{ id: string, title: string, description?: string, action?: Link }} SectionBase
+ *
+ * @typedef {SectionBase & { type: "intro", text: string }} IntroSection
+ * @typedef {SectionBase & { type: "headings", items: { level: 1 | 2 | 3 | 4 | 5 | 6, text: string }[] }} HeadingsSection
+ * @typedef {string | { link: Link } | { code: string } | { small: string }} Run
+ * @typedef {SectionBase & { type: "text", paragraphs: Run[][] }} TextSection
+ * @typedef {SectionBase & { type: "widths", items: { size: "narrow" | "base" | "full", title: string, text: string, link?: Link }[] }} WidthsSection
+ * @typedef {SectionBase & { type: "cards", items: { title: string, text: string, link?: Link }[] }} CardsSection
+ * @typedef {SectionBase & { type: "schemes", items: { scheme: "light" | "dark" | "inverse", title: string, text: string, link?: Link }[] }} SchemesSection
+ *
+ * @typedef {IntroSection | HeadingsSection | TextSection | WidthsSection | CardsSection | SchemesSection} Section
+ */
+
+export {};

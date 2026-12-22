@@ -43,10 +43,10 @@ export default function Cards({ id, title, description, action, items }) {
 
 1. Create `src/sets/<type>/<Type>.jsx`, and `<type>.css` if it needs one. Scope the CSS to `[data-set="<type>"]`.
 2. Add it to the registry in `src/sets/index.js`.
-3. Document its data shape in [../data/README.md](../data/README.md) and add an example section to `src/data/showcase.js`, so it shows up on the showcase page.
+3. Add its data shape to `src/data/types.js` and [../data/README.md](../data/README.md), start the `.jsx` with `// @ts-check` and type its props with that shape, and add an example section to `src/data/showcase.js`, so it shows up on the showcase page.
 4. Check the showcase at 320px, tablet and desktop width, in light and dark.
 
-A section whose `type` is not in the registry is skipped.
+A section whose `type` is not in the registry is skipped and logs an error in the browser console. `npm run typecheck` catches it in `showcase.js` before that.
 
 ## Reference: conventions from the Statamic project
 

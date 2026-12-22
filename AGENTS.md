@@ -10,6 +10,7 @@ Stack: React 19, Vite 8, and plain CSS (cascade layers, native nesting, containe
 - `npm run dev` starts the showcase page. `BRAND=<name> npm run dev` shows another brand; `npm run build` takes `BRAND` too. Edits to CSS and `src/data/showcase.js` reload live.
 - `npm run build` must pass before you finish. Its output, `dist/`, is gitignored.
 - `npm test` builds the site and runs the accessibility tests (axe, contrast, keyboard, reflow) for every brand in `src/brands`, in light and dark. Run `npx playwright install chromium` once first. It must pass before you finish when you change anything the site or tests use. CI runs it on pushes that change `src/` (except READMEs), `tests/`, or the build and test config, and skips docs-only changes.
+- `npm run typecheck` checks the JSDoc types in files that start with `// @ts-check`. It must pass before you finish. Start new `.js` and `.jsx` files with `// @ts-check`.
 - `npm run contrast` is a quick color check in light and dark, with no browser. Run it after any color change. For a brand: `npm run contrast -- src/brands/<name>/theme.css`.
 
 ## Read the README first
@@ -49,7 +50,7 @@ Never:
 - A CSS file does nothing unless a `.jsx` file or `src/css/site.css` imports it.
 - Colors are `light-dark(light, dark)` values. A plain color in a brand's `theme.css` applies in both themes.
 - `.content-width` is the container for `@container` queries, and an element cannot query itself.
-- A section whose `type` is not in `src/sets/index.js` is skipped without an error. Check the spelling if a section does not appear.
+- A section whose `type` is not in `src/sets/index.js` is skipped and logs a console error. `npm run typecheck` catches it in `showcase.js`.
 - The showcase page has several `h1` elements on purpose. Real pages have one.
 
 ## Git

@@ -8,6 +8,7 @@ A foundation for marketing sites. Colors, fonts and sizes are `--sj-*` CSS varia
 npm install
 npm run dev     # preview the showcase page
 npm run build   # production build in dist/
+npm run typecheck  # checks the JSDoc types, such as the data shapes
 ```
 
 ## Structure

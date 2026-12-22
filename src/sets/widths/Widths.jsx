@@ -1,7 +1,9 @@
+// @ts-check
 import "./widths.css";
 import Card from "../../components/card/Card.jsx";
 import SectionHeader from "../../components/section-header/SectionHeader.jsx";
 
+/** @param {Omit<import("../../data/types.js").WidthsSection, "type">} props */
 export default function Widths({ id, title, description, action, items }) {
   return (
     <section data-set="widths">

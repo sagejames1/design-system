@@ -1,7 +1,9 @@
+// @ts-check
 import "./cards.css";
 import Card from "../../components/card/Card.jsx";
 import SectionHeader from "../../components/section-header/SectionHeader.jsx";
 
+/** @param {Omit<import("../../data/types.js").CardsSection, "type">} props */
 export default function Cards({ id, title, description, action, items }) {
   return (
     <section data-set="cards">

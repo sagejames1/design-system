@@ -1,6 +1,8 @@
+// @ts-check
 // Content for the showcase page. Each section has a `type` that picks how it renders.
 // Change the data to test the design; later this can come from a CMS.
 
+/** @type {import("./types.js").Section[]} */
 export const sections = [
   {
     id: "intro",
