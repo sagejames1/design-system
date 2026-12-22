@@ -1,16 +1,40 @@
 # Brands
 
-A brand is one folder with a `theme.css` that changes the look of the whole system. `src/css/base/tokens.css` holds the default variables, and a brand overrides only the ones that differ.
+A brand is one folder. It changes values, not shared code, and it can add code of its own:
+
+```text
+src/brands/<name>/
+  theme.css            values for the --sj-* tokens that differ from src/css/base/tokens.css
+  content/             the brand's pages, one file each
+    index.js           the home page, /. about.js would be /about/
+  components/          optional: components only this brand uses
+    <name>/
+      <Name>.jsx       renders a section; its folder name is the section type
+      <name>.css       optional, scoped to [data-set="<name>"]
+      example.js       sections that show it on the showcase page
+```
+
+The build, the showcase page and the tests find all of this by folder name, so nothing needs registering. Every brand's site has its content pages and `/showcase/`, which shows every core set plus the brand's components.
 
 ## Making a brand
 
 1. Copy `src/brands/default` to `src/brands/<name>`.
 2. In `theme.css`, set the `--sj-*` variables that differ.
-3. Preview and build it with `BRAND=<name>`, such as `BRAND=acme npm run dev`. Without `BRAND`, the `default` brand is used.
+3. Write its pages in `content/`, in the shape in [../data/README.md](../data/README.md).
+4. Run it with `BRAND=<name> npm run dev`. The tests pick up every brand folder by themselves.
 
 `npm test` and CI build and test every brand folder, in light and dark, so a brand must pass the accessibility tests before it is done.
 
-`acme/` is a sample brand to copy from.
+`acme/` is a sample brand to copy from, with a local `stats` component.
+
+## Brand components
+
+A brand component is a section only this brand needs, such as Acme's `stats`. It follows the rules for sets in [../sets/README.md](../sets/README.md): a `<section aria-labelledby={id} data-set="<name>">` with a `.content-width` inside, CSS in `@layer components`, and its props typed with JSDoc. Its folder name must not be a core set's name; the build stops if it is.
+
+- Use only the public `--sj-*` tokens and core pieces from `src/components/`. Never import other core files or another brand's files.
+- Put the pieces it needs in its own folder.
+- `example.js` exports an array of sections, so the showcase, the accessibility tests and the screenshot tests cover it.
+- When a second brand needs it, move it to shared code rather than copying it.
 
 ## Rules
 

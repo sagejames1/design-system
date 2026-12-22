@@ -6,6 +6,6 @@ import App from "./App.jsx";
 
 createRoot(/** @type {HTMLElement} */ (document.getElementById("root"))).render(
   <StrictMode>
-    <App />
+    <App path={window.location.pathname} />
   </StrictMode>,
 );

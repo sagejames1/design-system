@@ -1,6 +1,6 @@
 # Pages
 
-A page renders a list of sections as sets. `Showcase.jsx` takes sections from `src/data/showcase.js`, looks up each section's `type` in `src/sets/index.js`, and renders it with its `id` and content as props.
+A page renders a list of sections. `Page.jsx` looks up each section's `type` in the core sets and the brand's components, and renders it with its `id` and content as props. `src/site.js` lists the pages of the active brand: one per file in its `content/` folder, plus `/showcase/`, built from `src/data/showcase.js` and the examples of the brand's components.
 
 ## Rules
 
@@ -31,6 +31,4 @@ Either way, write components so they can prerender:
 
 ## Adding a page
 
-1. Add its content to `src/data/`, following [../data/README.md](../data/README.md).
-2. Create `src/pages/<Name>.jsx`, copying `Showcase.jsx`.
-3. Render it from `src/App.jsx`. There is no router yet, so adding more than one page means adding one.
+Add a file to the brand's `content/` folder, such as `src/brands/acme/content/about.js` for `/about/`, in the shape in [../data/README.md](../data/README.md). Nothing else changes.

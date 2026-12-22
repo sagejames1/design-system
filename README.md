@@ -24,9 +24,9 @@ src/
       elements.css    color schemes, body, headings, links, focus ring
       sets.css        section spacing
       layouts.css     .content-width, -narrow, -base, -full
-  brands/
-    default/theme.css brand overrides for the tokens (empty: the defaults)
-    acme/theme.css    a sample brand
+  brands/             one folder per brand: theme.css, content/ and components/
+    default/          the defaults, with a sample home page
+    acme/             a sample brand with a local component
   sets/               page sections, one folder per type
     cards/Cards.jsx   one folder per set (also intro, headings, text, widths, schemes)
     cards/cards.css   scoped to [data-set="cards"]
@@ -36,8 +36,9 @@ src/
     card/card.css
     button/           a link styled as a button (secondary variant)
     section-header/   the heading, description and action that open a section
-  pages/Showcase.jsx  a page: renders a list of sections
-  data/showcase.js    the content for that page
+  pages/Page.jsx      renders a page's list of sections
+  data/showcase.js    the content of the showcase page
+  site.js             the active brand's pages and section types
   App.jsx
   main.jsx            imports the CSS, mounts React
 index.html            empty React shell (pages render in the browser)
@@ -49,7 +50,8 @@ scripts/contrast-rules.js contrast math and pair rules, shared with the tests
 
 1. Copy `src/brands/default` to `src/brands/<name>`.
 2. In `theme.css`, set only the variables that differ from `src/css/base/tokens.css`.
-3. Preview and build it with `BRAND=<name>`, such as `BRAND=acme npm run dev` or `BRAND=acme npm run build`. Without `BRAND`, the `default` brand is used.
+3. Write its pages in `content/`. [src/brands/README.md](src/brands/README.md) has the folder layout, including brand-local components.
+4. Run it with `BRAND=<name> npm run dev`. `BRAND=<name> npm run build` builds it to `dist-<name>/`. Without `BRAND`, the `default` brand is used.
 
 `src/brands/acme` is a sample brand with real overrides: colors, the heading font and the radius. The tests run against every brand folder, in light and dark.
 
@@ -126,7 +128,7 @@ Automated tests can't judge everything, so still check new work with a screen re
 
 **Pages** render a list of sections from data. Each section has an `id` (also the section's anchor, like `#cards`), a `type` and its content. `src/sets/index.js` maps the `type` to a set, so adding a section type means adding a set and one line there. The data can come from a CMS later.
 
-`src/data/showcase.js` drives the showcase page: every heading level, text style, content width and component. The page has several `h1` elements on purpose, so don't copy it as a real page.
+`src/data/showcase.js` drives the showcase page, `/showcase/` in every brand's site: every heading level, text style, content width and component, plus the brand's own components. The page has several `h1` elements on purpose, so don't copy it as a real page.
 
 **Content widths.** `layouts.css` provides the width classes. Narrow and base center a block and cap its width, minus a 2rem gutter on small screens; full spans the screen:
 

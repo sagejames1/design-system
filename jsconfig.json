@@ -9,7 +9,7 @@
     "noEmit": true,
     "skipLibCheck": true,
     "noUncheckedSideEffectImports": false,
-    "types": []
+    "types": ["vite/client"]
   },
   "include": ["src"]
 }

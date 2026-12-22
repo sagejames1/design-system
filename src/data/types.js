@@ -14,6 +14,12 @@
  * @typedef {SectionBase & { type: "schemes", items: { scheme: "light" | "dark" | "inverse", title: string, text: string, link?: Link }[] }} SchemesSection
  *
  * @typedef {IntroSection | HeadingsSection | TextSection | WidthsSection | CardsSection | SchemesSection} Section
+ *
+ * A section rendered by a brand component (src/brands/<brand>/components/<type>/), which defines its own fields
+ * @typedef {SectionBase & { type: string } & Record<string, unknown>} BrandSection
+ *
+ * A page of a brand's content (src/brands/<brand>/content/<name>.js). index.js is the home page.
+ * @typedef {{ title: string, description: string, sections: (Section | BrandSection)[] }} Page
  */
 
 export {};

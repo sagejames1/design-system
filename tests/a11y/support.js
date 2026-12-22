@@ -1,6 +1,8 @@
-import { readdirSync } from "node:fs";
+import { existsSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import AxeBuilder from "@axe-core/playwright";
+import { test } from "@playwright/test";
+import { sections as coreShowcase } from "../../src/data/showcase.js";
 
 const src = fileURLToPath(new URL("../../src/", import.meta.url));
 const folders = (dir) =>
@@ -8,13 +10,40 @@ const folders = (dir) =>
     .filter((d) => d.isDirectory())
     .map((d) => d.name);
 
-// Every set and component in the repo, so a new one is tested without editing the tests
+// Every set, component and brand in the repo, so new ones are tested without editing the tests
 export const setNames = folders("sets");
 export const componentNames = folders("components");
+export const brandNames = folders("brands");
 
-export async function openShowcase(page) {
+// The brand the current project tests, from its metadata in playwright.config.js
+export const brandOf = () => test.info().project.metadata.brand;
+
+// A brand's local components, which render sections like sets
+export const brandComponentNames = (brand) =>
+  existsSync(`${src}brands/${brand}/components`) ? folders(`brands/${brand}/components`) : [];
+
+// Every section type the brand's showcase must show
+export const sectionNames = (brand) => [...setNames, ...brandComponentNames(brand)];
+
+// The showcase's sections: the core ones, then each brand component's examples
+export async function showcaseSections(brand) {
+  const examples = await Promise.all(
+    brandComponentNames(brand).map(
+      async (name) => (await import(`${src}brands/${brand}/components/${name}/example.js`)).default,
+    ),
+  );
+  return [...coreShowcase, ...examples.flat()];
+}
+
+// The paths of a brand's content pages: content/index.js is "/", content/about.js is "/about/"
+export const contentPaths = (brand) =>
+  readdirSync(`${src}brands/${brand}/content`)
+    .filter((file) => file.endsWith(".js"))
+    .map((file) => (file === "index.js" ? "/" : `/${file.slice(0, -3)}/`));
+
+export async function openShowcase(page, path = "/showcase/") {
   await page.addInitScript({ path: fileURLToPath(new URL("./browser.js", import.meta.url)) });
-  await page.goto("/");
+  await page.goto(path);
   await page.locator("main [data-set]").first().waitFor();
 }
 

@@ -1,18 +1,26 @@
-// Screenshots of each set at phone, tablet and desktop width, compared with the committed ones in
-// sets.spec.js-snapshots. A change that moves pixels fails here; after checking the diff in the
-// report, accept it with `npx playwright test tests/visual --update-snapshots`.
+// Screenshots of each set and brand component at phone, tablet and desktop width, in every brand,
+// compared with the committed ones in sets.spec.js-snapshots. A change that moves pixels fails here;
+// after checking the diff in the report, accept it with `npx playwright test tests/visual --update-snapshots`.
 import { test, expect } from "@playwright/test";
-import { openShowcase, setNames } from "../a11y/support.js";
+import { brandComponentNames, brandNames, brandOf, openShowcase, setNames } from "../a11y/support.js";
 
 // Fonts render differently on each operating system, so the snapshots are Linux only, like CI
 test.skip(process.platform !== "linux", "screenshots are compared on Linux only");
+
+// Core sets appear in every brand; a brand component only in its own brand
+const sections = [
+  ...setNames.map((name) => ({ name, brand: null })),
+  ...brandNames.flatMap((brand) => brandComponentNames(brand).map((name) => ({ name, brand }))),
+];
 
 for (const width of [320, 768, 1280]) {
   test.describe(`${width}px`, () => {
     test.use({ viewport: { width, height: 900 } });
 
-    for (const name of setNames) {
-      test(`set "${name}" looks the same`, { tag: ["@scheme", "@visual"] }, async ({ page }) => {
+    for (const { name, brand } of sections) {
+      const label = brand ? `${brand} component "${name}"` : `set "${name}"`;
+      test(`${label} looks the same`, { tag: ["@scheme", "@visual"] }, async ({ page }) => {
+        test.skip(brand !== null && brand !== brandOf(), `"${name}" belongs to the ${brand} brand`);
         await openShowcase(page);
         // Alone at the top, so a set that grows above it does not shift it by a fraction of a pixel
         await page.addStyleTag({ content: `main > [data-set]:not([data-set="${name}"]) { display: none; }` });

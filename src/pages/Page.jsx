@@ -1,16 +1,16 @@
 // @ts-check
-import sets from "../sets/index.js";
-import { sections } from "../data/showcase.js";
+import { sectionTypes } from "../site.js";
 
-export default function Showcase() {
+/** @param {{ sections: import("../data/types.js").Page["sections"] }} props */
+export default function Page({ sections }) {
   return (
     <main>
       {sections.map(({ id, type, ...props }) => {
-        const Section = sets[type];
+        const Section = sectionTypes[type];
         if (!Section) {
           // Data from a CMS is not type-checked, so a misspelled type would otherwise vanish from the page
           console.error(
-            `Section "${id}" has type "${type}", which no set renders. Fix the type or add the set to src/sets/index.js.`,
+            `Section "${id}" has type "${type}", which no set or brand component renders. Fix the type, or add the set to src/sets/index.js.`,
           );
           return null;
         }

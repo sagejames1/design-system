@@ -1,0 +1,30 @@
+@layer components {
+  [data-set="stats"] {
+    dl {
+      display: grid;
+      gap: var(--sj-space-lg);
+      margin: 0;
+
+      @container (width >= 768px) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      > div {
+        padding-block-start: var(--sj-space-md);
+        border-block-start: 1px solid var(--sj-color-border);
+      }
+    }
+
+    dt {
+      color: var(--sj-color-text-muted);
+    }
+
+    dd {
+      margin: 0;
+      font-family: var(--sj-font-heading);
+      font-size: var(--sj-font-size-h2);
+      font-weight: var(--sj-font-weight-bold);
+      line-height: var(--sj-line-height-heading);
+    }
+  }
+}

@@ -7,8 +7,9 @@ import { defineConfig, devices } from "@playwright/test";
 //   dark           tests tagged @scheme, which depend on the colors
 //   mobile         tests tagged @viewport, which depend on the screen size and touch
 //   webkit-light   every test but the screenshots, in Safari's engine
-//   <brand>-light  every test but the screenshots, for each other brand in src/brands
+//   <brand>-light  every test, for each other brand in src/brands
 //   <brand>-dark   the @scheme tests for that brand
+// metadata.brand tells the tests which brand's components and pages to expect.
 const brands = readdirSync("src/brands", { withFileTypes: true })
   .filter((entry) => entry.isDirectory() && entry.name !== "default")
   .map((entry) => entry.name);
@@ -24,20 +25,35 @@ export default defineConfig({
     baseURL: url(0),
   },
   projects: [
-    { name: "light", use: { ...devices["Desktop Chrome"], colorScheme: "light" } },
-    { name: "dark", grep: /@scheme/, use: { ...devices["Desktop Chrome"], colorScheme: "dark" } },
-    { name: "mobile", grep: /@viewport/, use: { ...devices["Pixel 7"], colorScheme: "light" } },
-    { name: "webkit-light", grepInvert: /@visual/, use: { ...devices["Desktop Safari"], colorScheme: "light" } },
+    { name: "light", metadata: { brand: "default" }, use: { ...devices["Desktop Chrome"], colorScheme: "light" } },
+    {
+      name: "dark",
+      metadata: { brand: "default" },
+      grep: /@scheme/,
+      use: { ...devices["Desktop Chrome"], colorScheme: "dark" },
+    },
+    {
+      name: "mobile",
+      metadata: { brand: "default" },
+      grep: /@viewport/,
+      use: { ...devices["Pixel 7"], colorScheme: "light" },
+    },
+    {
+      name: "webkit-light",
+      metadata: { brand: "default" },
+      grepInvert: /@visual/,
+      use: { ...devices["Desktop Safari"], colorScheme: "light" },
+    },
     ...brands.flatMap((brand, i) => [
       {
         name: `${brand}-light`,
-        grepInvert: /@visual/,
+        metadata: { brand },
         use: { ...devices["Desktop Chrome"], colorScheme: "light", baseURL: url(i + 1) },
       },
       {
         name: `${brand}-dark`,
+        metadata: { brand },
         grep: /@scheme/,
-        grepInvert: /@visual/,
         use: { ...devices["Desktop Chrome"], colorScheme: "dark", baseURL: url(i + 1) },
       },
     ]),

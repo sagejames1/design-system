@@ -57,7 +57,8 @@ Never:
 - Colors are `light-dark(light, dark)` values. A plain color in a brand's `theme.css` applies in both themes.
 - `.content-width` is the container for `@container` queries, and an element cannot query itself.
 - A section whose `type` is not in `src/sets/index.js` is skipped and logs a console error. `npm run typecheck` catches it in `showcase.js`.
-- The showcase page has several `h1` elements on purpose. Real pages have one.
+- The showcase page, `/showcase/`, has several `h1` elements on purpose. Real pages, in `src/brands/<brand>/content/`, have one, and a test checks it.
+- A brand is a folder: `theme.css`, `content/` and optional `components/`. Everything is found by folder name, so never register a brand or a brand component in shared code.
 
 ## Git
 

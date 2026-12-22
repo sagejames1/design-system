@@ -1,8 +1,10 @@
 // @ts-check
 import { useEffect } from "react";
-import Showcase from "./pages/Showcase.jsx";
+import Page from "./pages/Page.jsx";
+import { pages } from "./site.js";
 
-export default function App() {
+/** @param {{ path: string }} props */
+export default function App({ path }) {
   // The page renders after the browser has tried to jump to a #hash, so jump again
   useEffect(() => {
     let id;
@@ -14,5 +16,17 @@ export default function App() {
     if (id) document.getElementById(id)?.scrollIntoView();
   }, []);
 
-  return <Showcase />;
+  const page = pages[path] ?? pages[`${path}/`];
+  if (!page) {
+    return (
+      <main>
+        <section aria-labelledby="not-found" data-set="intro">
+          <div className="content-width">
+            <h1 id="not-found">No page at this address</h1>
+          </div>
+        </section>
+      </main>
+    );
+  }
+  return <Page sections={page.sections} />;
 }

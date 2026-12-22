@@ -1,6 +1,6 @@
 // Checks axe does not make: names and roles, links, reduced motion, reflow and text resizing.
 import { test, expect } from "@playwright/test";
-import { openShowcase, setNames } from "./support.js";
+import { brandOf, openShowcase, sectionNames } from "./support.js";
 
 test.beforeEach(async ({ page }) => {
   await openShowcase(page);
@@ -8,7 +8,7 @@ test.beforeEach(async ({ page }) => {
 
 test.describe("names and roles", () => {
   test("every set is a named section with a heading", async ({ page }) => {
-    for (const name of setNames) {
+    for (const name of sectionNames(brandOf())) {
       for (const set of await page.locator(`[data-set="${name}"]`).all()) {
         await expect.soft(set, `set "${name}" should render a <section>`).toHaveJSProperty("localName", "section");
         await expect.soft(set.getByRole("heading").first(), `set "${name}" needs a heading`).toBeVisible();
