@@ -3,31 +3,33 @@
 
 /**
  * @typedef {{ href: string, label: string }} Link
+ * An optional button or link that editors may leave empty: it shows only with both fields
+ * @typedef {{ href?: string, label?: string } | null} Button
  * An image: its address, its text alternative ("" when it only decorates), its size in pixels, and
  * optionally other sizes of the same file as a srcset, such as "/a-800.webp 800w, /a-1600.webp 1600w"
  * @typedef {{ src: string, alt: string, width: number, height: number, srcset?: string }} Image
- * @typedef {{ id: string, title: string, description?: string, action?: Link }} SectionBase
+ * @typedef {{ id?: string, title: string, description?: string, action?: Button }} SectionBase
  *
  * @typedef {SectionBase & { type: "intro", text: string }} IntroSection
  * @typedef {SectionBase & { type: "headings", items: { level: 1 | 2 | 3 | 4 | 5 | 6, text: string }[] }} HeadingsSection
  * A paragraph is one line of Markdown that may hold links, [label](href), and inline code, `code`
  * @typedef {SectionBase & { type: "text", paragraphs: string[] }} TextSection
- * @typedef {SectionBase & { type: "widths", items: { size: "narrow" | "base" | "full", title: string, text: string, link?: Link }[] }} WidthsSection
- * @typedef {SectionBase & { type: "cards", items: { title: string, text: string, image?: Image, link?: Link }[] }} CardsSection
- * @typedef {SectionBase & { type: "schemes", items: { scheme: "light" | "dark" | "inverse", title: string, text: string, link?: Link }[] }} SchemesSection
+ * @typedef {SectionBase & { type: "widths", items: { size: "narrow" | "base" | "full", title: string, text: string, link?: Button }[] }} WidthsSection
+ * @typedef {SectionBase & { type: "cards", items: { title: string, text: string, image?: Image, link?: Button }[] }} CardsSection
+ * @typedef {SectionBase & { type: "schemes", items: { scheme: "light" | "dark" | "inverse", title: string, text: string, link?: Button }[] }} SchemesSection
  *
  * @typedef {SectionBase & { type: "hero", text: string, actions?: Link[], image?: Image }} HeroSection
  * @typedef {SectionBase & { type: "media-text", text: string, actions?: Link[], image: Image }} MediaTextSection
- * @typedef {SectionBase & { type: "cta", text?: string, actions: Link[] }} CtaSection
+ * @typedef {SectionBase & { type: "cta", text?: string, actions?: Link[] }} CtaSection
  * @typedef {SectionBase & { type: "contact", items: { label: string, value: string, href?: string }[] }} ContactSection
- * @typedef {{ name: string, price: string, period?: string, description?: string, features: string[], action: Link, highlight?: string }} Plan
+ * @typedef {{ name: string, price: string, period?: string, description?: string, features: string[], action?: Button, highlight?: string }} Plan
  * @typedef {SectionBase & { type: "pricing", plans: Plan[] }} PricingSection
  * An answer is Markdown, as in rich-text
  * @typedef {SectionBase & { type: "faq", items: { question: string, answer: string }[] }} FaqSection
  * @typedef {SectionBase & { type: "testimonials", items: { quote: string, name: string, role?: string }[] }} TestimonialsSection
  * Each logo's alt is the organization's name
  * @typedef {SectionBase & { type: "logos", items: Image[] }} LogosSection
- * @typedef {SectionBase & { type: "team", items: { name: string, role: string, image?: Image, link?: Link }[] }} TeamSection
+ * @typedef {SectionBase & { type: "team", items: { name: string, role: string, image?: Image, link?: Button }[] }} TeamSection
  * @typedef {SectionBase & { type: "gallery", items: { image: Image, caption?: string }[] }} GallerySection
  * @typedef {SectionBase & { type: "stats", items: { label: string, value: string }[] }} StatsSection
  * The body is Markdown: paragraphs, "- " and "1. " lists, "> " quotes, "## " to "#### " subheadings, links, `code`, **bold** and *italic*

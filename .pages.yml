@@ -17,17 +17,17 @@ media:
     categories: [image]
 
 components:
+  # An optional button or link: leave both fields empty for none
   link:
     type: object
+    description: "Optional. Leave both fields empty for no button."
     fields:
       - name: href
         label: Address
         type: string
-        required: true
         description: "A page such as `/showcase/`, a section such as `/#products`, or a full address such as `https://…` or `mailto:…`"
       - name: label
         type: string
-        required: true
   links:
     type: object
     list: true
@@ -40,11 +40,11 @@ components:
       - name: label
         type: string
         required: true
+  # The section's anchor comes from its heading ("Our work" becomes /#our-work). The hidden field
+  # only keeps an anchor a page already has, so links to it keep working.
   section-id:
     type: string
-    label: Anchor
-    required: true
-    description: "Unique on the page: lowercase letters, numbers and dashes, such as `products`. Links to `/#products` jump here."
+    hidden: true
   heading:
     type: string
     label: Heading
@@ -230,7 +230,6 @@ components:
           - name: action
             label: Button
             component: link
-            required: true
           - name: highlight
             type: string
             description: "Such as `Most popular`. Marks the plan and makes its button the main one."
@@ -339,7 +338,7 @@ components:
         type: text
       - name: actions
         component: buttons
-        list: { min: 1, max: 2 }
+        list: { max: 2 }
 
   page-title:
     type: string

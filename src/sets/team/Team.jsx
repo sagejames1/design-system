@@ -18,7 +18,7 @@ export default function Team({ id, title, description, action, items }) {
               {image && <Media {...image} sizes="(width >= 800px) 16rem, 50vw" />}
               <h3>{name}</h3>
               <p>{role}</p>
-              {link && (
+              {link?.href && link.label && (
                 <p>
                   <a href={link.href}>{link.label}</a>
                 </p>

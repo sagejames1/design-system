@@ -1,5 +1,6 @@
 // @ts-check
 import SkipLink from "../components/skip-link/SkipLink.jsx";
+import { anchorIds } from "./anchors.js";
 import { Footer, Header, sectionTypes, site } from "../site.js";
 
 /**
@@ -8,6 +9,7 @@ import { Footer, Header, sectionTypes, site } from "../site.js";
  * @param {{ path: string, sections: import("../data/types.js").Page["sections"] }} props
  */
 export default function Page({ path, sections }) {
+  const ids = anchorIds(sections);
   return (
     <>
       <SkipLink href="#main">Skip to main content</SkipLink>
@@ -15,7 +17,8 @@ export default function Page({ path, sections }) {
         <Header site={site} path={path} />
       </header>
       <main id="main">
-        {sections.map(({ id, type, ...props }) => {
+        {sections.map(({ type, ...props }, i) => {
+          const id = ids[i];
           const Section = sectionTypes[type];
           if (!Section) {
             // Data from a CMS is not type-checked, so a misspelled type would otherwise vanish from the page
@@ -24,7 +27,7 @@ export default function Page({ path, sections }) {
             );
             return null;
           }
-          return <Section key={id} id={id} {...props} />;
+          return <Section key={id} {...props} id={id} />;
         })}
       </main>
       <footer>

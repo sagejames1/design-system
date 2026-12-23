@@ -17,7 +17,7 @@ export default function Cards({ id, title, description, action, items }) {
                 {/* The grid has two columns from a 768px container, an 800px screen with the gutter */}
                 {image && <Media {...image} sizes="(width >= 800px) 36rem, 100vw" />}
                 <p>{text}</p>
-                {link && (
+                {link?.href && link.label && (
                   <p>
                     <a href={link.href}>{link.label}</a>
                   </p>

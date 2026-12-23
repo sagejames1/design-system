@@ -13,7 +13,7 @@ export default function Schemes({ id, title, description, action, items }) {
             <div key={`${scheme}-${i}`} data-color-scheme={scheme}>
               <h3>{title}</h3>
               <p>{text}</p>
-              {link && (
+              {link?.href && link.label && (
                 <p>
                   <a href={link.href}>{link.label}</a>
                 </p>

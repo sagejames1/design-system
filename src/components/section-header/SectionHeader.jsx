@@ -4,10 +4,11 @@ import Button from "../button/Button.jsx";
 
 // The heading, description and optional action (a secondary button) that open a section.
 // Renders nothing when there is nothing to show. The anchor id sits on the heading.
-/** @param {{ id: string, title?: string, description?: string, action?: import("../../data/types.js").Link }} props */
+/** @param {{ id?: string, title?: string, description?: string, action?: import("../../data/types.js").Button }} props */
 export default function SectionHeader({ id, title, description, action }) {
-  const hasAction = action?.href && action?.label;
-  if (!title && !description && !hasAction) return null;
+  const href = action?.href;
+  const label = action?.label;
+  if (!title && !description && !(href && label)) return null;
 
   return (
     <header data-section-header>
@@ -15,7 +16,7 @@ export default function SectionHeader({ id, title, description, action }) {
         {title && <h2 id={id}>{title}</h2>}
         {description && <p>{description}</p>}
       </div>
-      {action && hasAction && <Button href={action.href}>{action.label}</Button>}
+      {href && label && <Button href={href}>{label}</Button>}
     </header>
   );
 }

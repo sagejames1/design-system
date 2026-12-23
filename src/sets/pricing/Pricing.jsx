@@ -29,9 +29,11 @@ export default function Pricing({ id, title, description, action, plans }) {
                     <li key={j}>{feature}</li>
                   ))}
                 </ul>
-                <Button href={action.href} variant={highlight ? "primary" : "secondary"}>
-                  {action.label}
-                </Button>
+                {action?.href && action.label && (
+                  <Button href={action.href} variant={highlight ? "primary" : "secondary"}>
+                    {action.label}
+                  </Button>
+                )}
               </Card>
             </li>
           ))}

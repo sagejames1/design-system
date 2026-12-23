@@ -21,6 +21,19 @@
       "required": ["href", "label"],
       "additionalProperties": false
     },
+    "button": {
+      "description": "An optional button or link. Editors may leave both fields empty; it then shows nothing. npm run validate rejects one field without the other.",
+      "type": ["object", "null"],
+      "properties": {
+        "href": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
     "links": {
       "type": "array",
       "items": {
@@ -28,9 +41,9 @@
       }
     },
     "id": {
-      "description": "Unique on the page; the anchor on the section's heading",
+      "description": "Optional: the anchor on the section's heading. Without it the build makes one from the heading (src/pages/anchors.js).",
       "type": "string",
-      "pattern": "^[a-z][a-z0-9-]*$"
+      "pattern": "^([a-z][a-z0-9-]*)?$"
     },
     "page": {
       "type": "object",
@@ -96,7 +109,7 @@
           "$ref": "#/$defs/text"
         }
       },
-      "required": ["type", "id", "title", "text"],
+      "required": ["type", "title", "text"],
       "additionalProperties": false
     },
     "section-headings": {
@@ -115,7 +128,7 @@
           "type": "string"
         },
         "action": {
-          "$ref": "#/$defs/link"
+          "$ref": "#/$defs/button"
         },
         "items": {
           "type": "array",
@@ -134,7 +147,7 @@
           }
         }
       },
-      "required": ["type", "id", "title", "items"],
+      "required": ["type", "title", "items"],
       "additionalProperties": false
     },
     "section-text": {
@@ -153,7 +166,7 @@
           "type": "string"
         },
         "action": {
-          "$ref": "#/$defs/link"
+          "$ref": "#/$defs/button"
         },
         "paragraphs": {
           "description": "One line of Markdown each: [label](href) for a link, `code` for inline code",
@@ -164,7 +177,7 @@
           }
         }
       },
-      "required": ["type", "id", "title", "paragraphs"],
+      "required": ["type", "title", "paragraphs"],
       "additionalProperties": false
     },
     "section-widths": {
@@ -183,7 +196,7 @@
           "type": "string"
         },
         "action": {
-          "$ref": "#/$defs/link"
+          "$ref": "#/$defs/button"
         },
         "items": {
           "type": "array",
@@ -200,7 +213,7 @@
                 "$ref": "#/$defs/text"
               },
               "link": {
-                "$ref": "#/$defs/link"
+                "$ref": "#/$defs/button"
               }
             },
             "required": ["size", "title", "text"],
@@ -208,7 +221,7 @@
           }
         }
       },
-      "required": ["type", "id", "title", "items"],
+      "required": ["type", "title", "items"],
       "additionalProperties": false
     },
     "section-cards": {
@@ -227,7 +240,7 @@
           "type": "string"
         },
         "action": {
-          "$ref": "#/$defs/link"
+          "$ref": "#/$defs/button"
         },
         "items": {
           "type": "array",
@@ -241,7 +254,7 @@
                 "$ref": "#/$defs/text"
               },
               "link": {
-                "$ref": "#/$defs/link"
+                "$ref": "#/$defs/button"
               },
               "image": {
                 "$ref": "#/$defs/image"
@@ -252,7 +265,7 @@
           }
         }
       },
-      "required": ["type", "id", "title", "items"],
+      "required": ["type", "title", "items"],
       "additionalProperties": false
     },
     "section-schemes": {
@@ -271,7 +284,7 @@
           "type": "string"
         },
         "action": {
-          "$ref": "#/$defs/link"
+          "$ref": "#/$defs/button"
         },
         "items": {
           "type": "array",
@@ -288,7 +301,7 @@
                 "$ref": "#/$defs/text"
               },
               "link": {
-                "$ref": "#/$defs/link"
+                "$ref": "#/$defs/button"
               }
             },
             "required": ["scheme", "title", "text"],
@@ -296,7 +309,7 @@
           }
         }
       },
-      "required": ["type", "id", "title", "items"],
+      "required": ["type", "title", "items"],
       "additionalProperties": false
     },
     "image": {
@@ -350,7 +363,7 @@
           "$ref": "#/$defs/image"
         }
       },
-      "required": ["type", "id", "title", "text"],
+      "required": ["type", "title", "text"],
       "additionalProperties": false
     },
     "section-media-text": {
@@ -379,7 +392,7 @@
           "$ref": "#/$defs/image"
         }
       },
-      "required": ["type", "id", "title", "text", "image"],
+      "required": ["type", "title", "text", "image"],
       "additionalProperties": false
     },
     "section-cta": {
@@ -402,11 +415,10 @@
           "maxItems": 2,
           "items": {
             "$ref": "#/$defs/link"
-          },
-          "minItems": 1
+          }
         }
       },
-      "required": ["type", "id", "title", "actions"],
+      "required": ["type", "title"],
       "additionalProperties": false
     },
     "section-contact": {
@@ -425,7 +437,7 @@
           "type": "string"
         },
         "action": {
-          "$ref": "#/$defs/link"
+          "$ref": "#/$defs/button"
         },
         "items": {
           "type": "array",
@@ -448,7 +460,7 @@
           }
         }
       },
-      "required": ["type", "id", "title", "items"],
+      "required": ["type", "title", "items"],
       "additionalProperties": false
     },
     "section-pricing": {
@@ -467,7 +479,7 @@
           "type": "string"
         },
         "action": {
-          "$ref": "#/$defs/link"
+          "$ref": "#/$defs/button"
         },
         "plans": {
           "type": "array",
@@ -495,18 +507,18 @@
                 }
               },
               "action": {
-                "$ref": "#/$defs/link"
+                "$ref": "#/$defs/button"
               },
               "highlight": {
                 "type": "string"
               }
             },
-            "required": ["name", "price", "features", "action"],
+            "required": ["name", "price", "features"],
             "additionalProperties": false
           }
         }
       },
-      "required": ["type", "id", "title", "plans"],
+      "required": ["type", "title", "plans"],
       "additionalProperties": false
     },
     "section-faq": {
@@ -525,7 +537,7 @@
           "type": "string"
         },
         "action": {
-          "$ref": "#/$defs/link"
+          "$ref": "#/$defs/button"
         },
         "items": {
           "type": "array",
@@ -545,7 +557,7 @@
           }
         }
       },
-      "required": ["type", "id", "title", "items"],
+      "required": ["type", "title", "items"],
       "additionalProperties": false
     },
     "section-testimonials": {
@@ -564,7 +576,7 @@
           "type": "string"
         },
         "action": {
-          "$ref": "#/$defs/link"
+          "$ref": "#/$defs/button"
         },
         "items": {
           "type": "array",
@@ -587,7 +599,7 @@
           }
         }
       },
-      "required": ["type", "id", "title", "items"],
+      "required": ["type", "title", "items"],
       "additionalProperties": false
     },
     "section-logos": {
@@ -606,7 +618,7 @@
           "type": "string"
         },
         "action": {
-          "$ref": "#/$defs/link"
+          "$ref": "#/$defs/button"
         },
         "items": {
           "type": "array",
@@ -628,7 +640,7 @@
           }
         }
       },
-      "required": ["type", "id", "title", "items"],
+      "required": ["type", "title", "items"],
       "additionalProperties": false
     },
     "section-team": {
@@ -647,7 +659,7 @@
           "type": "string"
         },
         "action": {
-          "$ref": "#/$defs/link"
+          "$ref": "#/$defs/button"
         },
         "items": {
           "type": "array",
@@ -665,7 +677,7 @@
                 "$ref": "#/$defs/image"
               },
               "link": {
-                "$ref": "#/$defs/link"
+                "$ref": "#/$defs/button"
               }
             },
             "required": ["name", "role"],
@@ -673,7 +685,7 @@
           }
         }
       },
-      "required": ["type", "id", "title", "items"],
+      "required": ["type", "title", "items"],
       "additionalProperties": false
     },
     "section-gallery": {
@@ -692,7 +704,7 @@
           "type": "string"
         },
         "action": {
-          "$ref": "#/$defs/link"
+          "$ref": "#/$defs/button"
         },
         "items": {
           "type": "array",
@@ -712,7 +724,7 @@
           }
         }
       },
-      "required": ["type", "id", "title", "items"],
+      "required": ["type", "title", "items"],
       "additionalProperties": false
     },
     "section-stats": {
@@ -731,7 +743,7 @@
           "type": "string"
         },
         "action": {
-          "$ref": "#/$defs/link"
+          "$ref": "#/$defs/button"
         },
         "items": {
           "type": "array",
@@ -751,7 +763,7 @@
           }
         }
       },
-      "required": ["type", "id", "title", "items"],
+      "required": ["type", "title", "items"],
       "additionalProperties": false
     },
     "section-rich-text": {
@@ -770,7 +782,7 @@
           "type": "string"
         },
         "action": {
-          "$ref": "#/$defs/link"
+          "$ref": "#/$defs/button"
         },
         "body": {
           "description": "Markdown: paragraphs, lists, quotes, ## subheadings, links, code, bold and italic",
@@ -778,7 +790,7 @@
           "minLength": 1
         }
       },
-      "required": ["type", "id", "title", "body"],
+      "required": ["type", "title", "body"],
       "additionalProperties": false
     },
     "section-comparison": {
@@ -797,7 +809,7 @@
           "type": "string"
         },
         "action": {
-          "$ref": "#/$defs/link"
+          "$ref": "#/$defs/button"
         },
         "feature": {
           "type": "string"
@@ -831,7 +843,7 @@
           }
         }
       },
-      "required": ["type", "id", "title", "columns", "rows"],
+      "required": ["type", "title", "columns", "rows"],
       "additionalProperties": false
     },
     "section-timeline": {
@@ -850,7 +862,7 @@
           "type": "string"
         },
         "action": {
-          "$ref": "#/$defs/link"
+          "$ref": "#/$defs/button"
         },
         "items": {
           "type": "array",
@@ -873,7 +885,7 @@
           }
         }
       },
-      "required": ["type", "id", "title", "items"],
+      "required": ["type", "title", "items"],
       "additionalProperties": false
     }
   }

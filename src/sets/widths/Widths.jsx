@@ -15,7 +15,7 @@ export default function Widths({ id, title, description, action, items }) {
         const content = (
           <>
             <p>{text}</p>
-            {link && (
+            {link?.href && link.label && (
               <p>
                 <a href={link.href}>{link.label}</a>
               </p>
