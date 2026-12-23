@@ -131,5 +131,14 @@ window.a11y = (() => {
     };
   }
 
-  return { toRGBA, background, describe, colorTokens, textRuns, tabStops, focusState };
+  // Whether a control opens a menu that is now closed: a button with aria-expanded="false", a
+  // button that opens a native popover (popovertarget), or the summary of a closed <details>
+  function collapsed(el) {
+    if (!el) return false;
+    if (el.getAttribute("aria-expanded") === "false") return true;
+    if (el.popoverTargetElement) return !el.popoverTargetElement.matches(":popover-open");
+    return el.localName === "summary" && !el.parentElement.open;
+  }
+
+  return { toRGBA, background, describe, colorTokens, textRuns, tabStops, focusState, collapsed };
 })();

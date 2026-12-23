@@ -46,7 +46,7 @@ Some parts of a page must look completely different on each site, such as the he
 
 **The brand fills the slots** with `header/Header.jsx` and `footer/Footer.jsx` in its folder, and their links come from its `content/site.json`, which editors change in Pages CMS. Each brand writes its own markup and CSS. A brand that lacks one of the three files does not build. The default brand has a plain header and footer to copy.
 
-**Tests check what visitors can do, not the design.** `tests/a11y/shell.spec.js` runs on every brand: the skip link is the first stop and jumps to main, each landmark appears once and every `<nav>` has a distinct name, Tab reaches every nav link at 320px, tablet and desktop width, opening collapsed menus on the way, the footer shows its links, and only links to the current page carry `aria-current="page"`. The contrast, focus, reflow and axe tests cover the header and footer like the rest of the page.
+**Tests check what visitors can do, not the design.** `tests/a11y/shell.spec.js` runs on every brand: the skip link is the first stop and jumps to main, each landmark appears once and every `<nav>` has a distinct name, Tab reaches every nav link at 320px, tablet and desktop width, opening collapsed menus on the way, Escape closes an open header menu and returns focus to its button, the footer shows its links, and only links to the current page carry `aria-current="page"`. The contrast, focus, reflow and axe tests cover the header and footer like the rest of the page.
 
 Core may add building blocks that brands can use in their slots, such as a disclosure menu for small screens. They go in `src/components/`, which brand code may import.
 

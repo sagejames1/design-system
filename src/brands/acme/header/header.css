@@ -14,7 +14,7 @@
     }
 
     > div > a {
-      font-family: var(--sj-font-heading);
+      font-family: var(--sj-font-display);
       font-size: var(--sj-font-size-h4);
       font-weight: var(--sj-font-weight-bold);
     }

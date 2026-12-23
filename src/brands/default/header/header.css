@@ -9,7 +9,7 @@
     border-block-end: 1px solid var(--sj-color-border);
 
     > a {
-      font-family: var(--sj-font-heading);
+      font-family: var(--sj-font-display);
       font-weight: var(--sj-font-weight-bold);
     }
 

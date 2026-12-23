@@ -49,7 +49,7 @@ Every page has the same shell, from `src/pages/Page.jsx`: a skip link, then `<he
 - `Header` and `Footer` get `{ site, path }`: the brand's `content/site.json` and the path of the page, such as `/` or `/about/`. Render the links in `site.nav` in the header and `site.footer` in the footer, and set `aria-current="page"` on any link whose `href` is the page's path.
 - Render only what goes inside the landmark: no `<header>`, `<footer>`, `<main>` or skip link of your own. Put each `<nav>` under a distinct `aria-label`, such as "Main" and "Footer".
 - Follow the rules for brand components: CSS in `@layer components`, scoped to a `data-*` attribute on your root element, such as `[data-site-header]`, using only public tokens. Use `@media` for the header and footer layout, not `@container`.
-- Every nav link must be reachable by Tab at 320px. A menu that collapses on small screens needs a button with `aria-expanded` that opens it with Enter.
+- Every nav link must be reachable by Tab at 320px. A menu that collapses on small screens needs a button that opens it with Enter and closes it with Escape: a native popover (`popovertarget`) does both without JavaScript.
 - `tests/a11y/shell.spec.js` checks all of this on every brand, without checking the design.
 
 ## Brand components
@@ -65,7 +65,7 @@ A brand component is a section only this brand needs, such as a booking widget. 
 ## Variables a brand can set
 
 - **Colors:** `--sj-color-primary`, `-text`, `-text-muted`, `-bg`, `-surface`, `-border`, `-link`, `-link-hover` and `-focus`, plus `-inverse-bg` for bands
-- **Fonts:** `--sj-font-body`, `--sj-font-heading`, `--sj-font-mono`
+- **Fonts:** `--sj-font-body`, `--sj-font-heading`, `--sj-font-mono`, and `--sj-font-display` for the wordmark and other display text in the header and footer (it defaults to the heading font)
 - **Type:** `--sj-font-size-base` (1.1rem), `-sm` and `-h1` to `-h6` (h1 to h3 shrink on small screens with `clamp()`), two weights, and `--sj-line-height-body` and `-heading`
 - **Spacing:** `--sj-space-sm`, `-md`, `-lg` and `-xl` (0.5, 1, 2 and 4rem)
 - **Focus ring:** `--sj-focus-width` and `--sj-focus-offset`

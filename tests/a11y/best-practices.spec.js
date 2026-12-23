@@ -70,8 +70,9 @@ test.describe("reduced motion (WCAG 2.3.3, best practice)", () => {
     await page.evaluate(() => document.querySelectorAll("main details").forEach((d) => (d.open = true)));
     for (const control of await page.locator("a[href], button, [tabindex]").all()) {
       // Focus first: some controls, such as the skip link, are only on screen while focused
+      // A control hidden at this width, such as a menu button shown only on phones, cannot be hovered
       await control.focus();
-      await control.hover();
+      if (await control.isVisible()) await control.hover();
     }
     const moving = await page.evaluate(() => {
       const motion =

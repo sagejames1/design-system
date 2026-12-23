@@ -1,6 +1,7 @@
 // The page shell and each brand's header and footer. Brands design their own header and footer, so
 // these tests check what a visitor can do with them, not how they look: skip the header (WCAG 2.4.1),
-// find the landmarks, reach every navigation link by keyboard at any width, and see the current page.
+// find the landmarks, reach every navigation link by keyboard at any width, close a menu with Escape,
+// and see the current page.
 // Contrast, focus visibility and reflow are covered for them by the other tests, which scan the whole page.
 import { test, expect } from "@playwright/test";
 import { brandOf, contentPaths, openShowcase, siteOf } from "./support.js";
@@ -64,12 +65,12 @@ test("Tab reaches every link in the site's nav from the header, at every width",
     for (let i = 0; i < 100; i++) {
       await page.keyboard.press("Tab");
       const focus = await page.evaluate(() => {
-        const el = document.activeElement;
+        const el = /** @type {HTMLElement | null} */ (document.activeElement);
         return {
           inMain: Boolean(el?.closest("main")),
           inHeader: Boolean(el?.closest("header") && !el.closest("main")),
           href: el?.getAttribute("href"),
-          collapsed: el?.getAttribute("aria-expanded") === "false",
+          collapsed: window.a11y.collapsed(el),
         };
       });
       if (focus.inMain) break;
@@ -78,6 +79,26 @@ test("Tab reaches every link in the site's nav from the header, at every width",
     }
     const missing = nav.filter(({ href }) => !reached.has(href)).map(({ href, label }) => `${label} (${href})`);
     expect.soft(missing, `at ${width}px, Tab through the header should reach every link in site.json nav`).toEqual([]);
+  }
+});
+
+test("Escape closes an open menu in the header and puts focus back on its button", async ({ page }) => {
+  for (const width of [320, 768, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    await openShowcase(page, "/");
+    const buttons = page.locator("header:not(main header) :is(button, summary):visible");
+    for (const button of await buttons.all()) {
+      if (!(await button.evaluate((el) => window.a11y.collapsed(el)))) continue;
+      await button.focus();
+      await page.keyboard.press("Enter");
+      const label = `at ${width}px, the menu ${await button.evaluate((el) => window.a11y.describe(el))}`;
+      expect(await button.evaluate((el) => window.a11y.collapsed(el)), `${label} should open on Enter`).toBe(false);
+      await page.keyboard.press("Escape");
+      expect
+        .soft(await button.evaluate((el) => window.a11y.collapsed(el)), `${label} should close on Escape`)
+        .toBe(true);
+      await expect.soft(button, `${label} should get focus back after Escape`).toBeFocused();
+    }
   }
 });
 
