@@ -59,6 +59,7 @@ Never:
 - A section whose `type` is neither a core set nor a brand component fails `npm run build`. `npm run typecheck` catches it in `showcase.js` sooner.
 - Brand pages and `site.json` are JSON that editors change in Pages CMS (`.pages.yml`). Prettier skips them, and the typecheck does not read them; `npm run validate` does. When a set's fields change, update `content.schema.json` and the set's block in `.pages.yml` too.
 - The showcase page, `/showcase/`, has several `h1` elements on purpose. Real pages, in `src/brands/<brand>/content/`, have one, and a test checks it.
+- A brand can also live in its own repository, which installs this one from a release tag and runs `sj build` and `sj test` (`scripts/sj.mjs`). Scripts and tests find brands through `scripts/brands.mjs`, never by reading `src/brands` themselves, so they work for both. A change to anything a brand repository runs needs a new `version` and `v<version>` tag before a brand can use it.
 - A brand is a folder: `theme.css`, `public/` (favicon and link-preview image), `header/`, `footer/`, `content/` (JSON pages plus `site.json`) and optional `components/`. The build stops if `content/site.json`, `header/Header.jsx` or `footer/Footer.jsx` is missing. Everything is found by folder name, so never register a brand or a brand component in shared code.
 
 ## Git

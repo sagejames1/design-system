@@ -15,8 +15,19 @@ test("the skip link is the first stop, shows when focused and jumps to the main 
   await expect(skip, "the skip link should be on screen while it has focus").toBeInViewport({ ratio: 1 });
   await page.keyboard.press("Enter");
   await page.keyboard.press("Tab");
-  const inMain = await page.evaluate(() => Boolean(document.activeElement?.closest("main")));
-  expect(inMain, "Tab after following the skip link should land on the first control in <main>").toBe(true);
+  // On the first control in <main>, or past <main> when it has none, but never back in the header
+  const { where, hasControl } = await page.evaluate(() => {
+    const main = /** @type {HTMLElement} */ (document.querySelector("main"));
+    const focused = /** @type {Node} */ (document.activeElement);
+    const after = main.compareDocumentPosition(focused) & Node.DOCUMENT_POSITION_FOLLOWING;
+    return {
+      where: main.contains(focused) ? "main" : after ? "after main" : "before main",
+      hasControl: Boolean(main.querySelector('a[href], button, summary, input, select, textarea, [tabindex="0"]')),
+    };
+  });
+  expect(where, "Tab after following the skip link should land on the first control in <main>").toBe(
+    hasControl ? "main" : "after main",
+  );
 });
 
 test("every page has one banner, main and contentinfo landmark, and distinctly named navigation", async ({ page }) => {

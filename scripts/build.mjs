@@ -2,6 +2,7 @@
 //
 //   npm run build                    every brand in src/brands, into dist/<brand>/
 //   BRAND=acme npm run build         one brand
+//   sj build                         in a brand's own repository: that brand, into its dist/
 //
 // A client build makes the CSS and the HTML template, a server build of src/entry-server.jsx
 // renders the pages with React's prerender, and this script writes each page into the template with
@@ -10,12 +11,14 @@
 // Any console error while rendering, such as an unknown section type, fails the build.
 
 import { globSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { relative } from "node:path";
 import { pathToFileURL } from "node:url";
 import { build } from "vite";
+import { brandNames, coreDir, externalDir, outDir as outDirOf } from "./brands.mjs";
 
-const brands = process.env.BRAND
-  ? [process.env.BRAND]
-  : globSync("src/brands/*/theme.css").map((file) => file.split("/").at(-2));
+const startDir = process.cwd();
+process.chdir(coreDir); // the paths below, and Vite's, are the design system's
+const brands = process.env.BRAND && !externalDir ? [process.env.BRAND] : brandNames;
 
 const escape = (text) =>
   text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -53,7 +56,7 @@ function headTags(site, path, page) {
 
 for (const brand of brands) {
   process.env.BRAND = brand; // read by vite.config.js
-  const outDir = `dist/${brand}`;
+  const outDir = outDirOf(brand);
   const ssrDir = `node_modules/.cache/ssr/${brand}`;
   await build({ logLevel: "warn" });
   await build({ logLevel: "warn", build: { ssr: "src/entry-server.jsx", outDir: ssrDir, emptyOutDir: true } });
@@ -102,5 +105,7 @@ for (const brand of brands) {
     console.error(`${brand}: rendering logged errors:\n  ${errors.join("\n  ")}`);
     process.exit(1);
   }
-  console.log(`${brand}: ${Object.keys(pages).join(", ")}, 404.html, sitemap.xml, robots.txt in ${outDir}/`);
+  console.log(
+    `${brand}: ${Object.keys(pages).join(", ")}, 404.html, sitemap.xml, robots.txt in ${relative(externalDir ?? startDir, outDir) || "."}/`,
+  );
 }

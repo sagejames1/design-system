@@ -2,7 +2,7 @@
 // canonical and Open Graph tags, the sitemap, robots.txt, the 404 page and structured data. The
 // values come from the brand's content/site.json and content pages, so every brand is checked against its own.
 import { test, expect } from "@playwright/test";
-import { brandOf, contentFiles, pathOf, readContent, siteOf } from "../a11y/support.js";
+import { brandDir, brandOf, contentFiles, pathOf, readContent, siteOf } from "../a11y/support.js";
 
 // The brand's content pages by path, with the title and description each must show
 const contentPages = async (brand) =>
@@ -48,7 +48,7 @@ test("every content page has its title, description, language, canonical and lin
 test("the favicon exists", async ({ page, request }) => {
   await page.goto("/");
   const icon = /** @type {string} */ (await attr(page, 'link[rel="icon"]', "href"));
-  expect(await isImage(request, icon), `add ${icon} to src/brands/${brandOf()}/public/`).toBe(true);
+  expect(await isImage(request, icon), `add ${icon} to ${brandDir(brandOf())}/public/`).toBe(true);
 });
 
 test("the sitemap lists every indexable page by its full address, and robots.txt points to it", async ({ request }) => {

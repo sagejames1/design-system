@@ -1,7 +1,21 @@
 {
   "name": "design-system",
   "private": true,
+  "version": "0.1.0",
+  "description": "A design system for marketing sites: shared sets, components and tokens, with one folder per brand",
   "type": "module",
+  "bin": {
+    "sj": "scripts/sj.mjs"
+  },
+  "files": [
+    "index.html",
+    "vite.config.js",
+    "playwright.config.js",
+    "scripts/",
+    "src/",
+    "tests/",
+    "!tests/visual/"
+  ],
   "scripts": {
     "dev": "vite",
     "build": "node scripts/build.mjs",
@@ -15,26 +29,26 @@
     "test:screenshots": "docker run --rm --ipc=host --user \"$(id -u):$(id -g)\" -e HOME=/tmp -e PLAYWRIGHT_CONTAINER=1 -v \"$PWD\":/work -w /work mcr.microsoft.com/playwright:v1.66.1-noble npx playwright test tests/visual"
   },
   "dependencies": {
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1"
-  },
-  "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
-    "@eslint/js": "^9.39.5",
     "@playwright/test": "^1.66.1",
-    "@types/react": "^19.3.4",
-    "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.4.0",
     "ajv": "^8.20.0",
     "apca-w3": "^0.1.9",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "vite": "^8.4.5"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
     "eslint": "^9.39.5",
     "eslint-plugin-jsx-a11y": "^6.10.2",
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^17.15.1",
     "prettier": "^3.10.3",
-    "typescript": "^7.1.2",
-    "vite": "^8.4.5"
+    "typescript": "^7.1.2"
   },
   "engines": {
     "node": ">=26"

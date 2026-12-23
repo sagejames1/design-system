@@ -3,6 +3,7 @@ import { fileURLToPath } from "node:url";
 import AxeBuilder from "@axe-core/playwright";
 import { test } from "@playwright/test";
 import { sections as coreShowcase } from "../../src/data/showcase.js";
+import { brandDir, brandNames } from "../../scripts/brands.mjs";
 
 const src = fileURLToPath(new URL("../../src/", import.meta.url));
 const folders = (dir) =>
@@ -10,17 +11,23 @@ const folders = (dir) =>
     .filter((d) => d.isDirectory())
     .map((d) => d.name);
 
-// Every set, component and brand in the repo, so new ones are tested without editing the tests
+// Every set and component in the repo, so new ones are tested without editing the tests
 export const setNames = folders("sets");
 export const componentNames = folders("components");
-export const brandNames = folders("brands");
 
 // The brand the current project tests, from its metadata in playwright.config.js
 export const brandOf = () => test.info().project.metadata.brand;
 
-// A brand's local components, which render sections like sets
-export const brandComponentNames = (brand) =>
-  existsSync(`${src}brands/${brand}/components`) ? folders(`brands/${brand}/components`) : [];
+// A brand's folder (scripts/brands.mjs), and its local components, which render sections like sets
+export { brandDir, brandNames };
+export const brandComponentNames = (brand) => {
+  const dir = `${brandDir(brand)}/components`;
+  return existsSync(dir)
+    ? readdirSync(dir, { withFileTypes: true })
+        .filter((d) => d.isDirectory())
+        .map((d) => d.name)
+    : [];
+};
 
 // Every section type the brand's showcase must show
 export const sectionNames = (brand) => [...setNames, ...brandComponentNames(brand)];
@@ -29,7 +36,7 @@ export const sectionNames = (brand) => [...setNames, ...brandComponentNames(bran
 export async function showcaseSections(brand) {
   const examples = await Promise.all(
     brandComponentNames(brand).map(
-      async (name) => (await import(`${src}brands/${brand}/components/${name}/example.js`)).default,
+      async (name) => (await import(`${brandDir(brand)}/components/${name}/example.js`)).default,
     ),
   );
   return [...coreShowcase, ...examples.flat()];
@@ -38,10 +45,10 @@ export async function showcaseSections(brand) {
 // A brand's content pages, as JSON files: content/index.json is "/", content/about.json is "/about/".
 // content/site.json holds the site settings and is not a page.
 export const contentFiles = (brand) =>
-  readdirSync(`${src}brands/${brand}/content`).filter((file) => file.endsWith(".json") && file !== "site.json");
+  readdirSync(`${brandDir(brand)}/content`).filter((file) => file.endsWith(".json") && file !== "site.json");
 export const pathOf = (file) => (file === "index.json" ? "/" : `/${file.slice(0, -5)}/`);
 export const contentPaths = (brand) => contentFiles(brand).map(pathOf);
-export const readContent = (brand, file) => JSON.parse(readFileSync(`${src}brands/${brand}/content/${file}`, "utf8"));
+export const readContent = (brand, file) => JSON.parse(readFileSync(`${brandDir(brand)}/content/${file}`, "utf8"));
 
 // A brand's content/site.json: its name and the links its header and footer must show
 export const siteOf = async (brand) => readContent(brand, "site.json");

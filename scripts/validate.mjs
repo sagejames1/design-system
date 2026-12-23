@@ -10,6 +10,9 @@
 
 import { existsSync, globSync, readFileSync } from "node:fs";
 import Ajv from "ajv/dist/2020.js";
+import { brandDir as dirOf, brandNames, coreDir } from "./brands.mjs";
+
+process.chdir(coreDir);
 
 const schema = JSON.parse(readFileSync("src/data/content.schema.json", "utf8"));
 // Every core set, by folder; each needs its $defs/section-<type> in the schema
@@ -29,8 +32,8 @@ const report = (file, errors) => {
 };
 
 // Brands and their components are found by folder, as the build finds them
-for (const brand of globSync("src/brands/*/theme.css").map((file) => file.split("/").at(-2))) {
-  const brandDir = `src/brands/${brand}/`;
+for (const brand of brandNames) {
+  const brandDir = `${dirOf(brand)}/`;
   const local = globSync(`${brandDir}components/*/*.jsx`).map((file) => file.split("/").at(-2));
   const sectionSchemas = Object.fromEntries([
     ...core.map((type) => {

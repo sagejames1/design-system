@@ -34,6 +34,14 @@ The build, the showcase page and the tests find all of this by folder name, so n
 
 `acme/` is a sample brand to copy from, with its own header and footer.
 
+## A brand in its own repository
+
+A real brand can live in a repository of its own, so its editors and Pages CMS see only that brand, while every brand still runs this one codebase. The brand repository holds the same folder as above, at its root, and installs this repository as the `design-system` package from a release tag, such as `"design-system": "github:sagejames1/design-system#v0.1.0"`.
+
+The package's `sj` command runs this repository's own build, checks and tests on that folder: `sj dev`, `sj build` (into the brand's `dist/`), `sj preview`, `sj validate`, `sj contrast` and `sj test`. It sets `BRAND_DIR` to the brand's folder, which `scripts/brands.mjs` passes to everything else. The tests skip the screenshots, whose baselines belong to this repository. A brand component in its own repository imports core pieces by package name, such as `design-system/src/components/card/Card.jsx`.
+
+To release a change for brand repositories, raise `version` in `package.json`, and tag the commit `v<version>`. Each brand moves to the new tag when it is ready. `sagejames1/sj-portfolio` is the first brand set up this way.
+
 ## Header and footer
 
 Every page has the same shell, from `src/pages/Page.jsx`: a skip link, then `<header>`, `<main id="main">` and `<footer>`. The brand fills the header and footer with its own components, so each site can look completely different. [ARCHITECTURE.md](../../ARCHITECTURE.md#the-header-and-footer-are-slots-each-brand-fills) explains why.

@@ -1,10 +1,10 @@
 // Every content page of the brand: it renders, has one h1, logs no errors and has no axe violations.
 import { test, expect } from "@playwright/test";
-import { axe, brandOf, contentPaths, formatViolations, openShowcase } from "./support.js";
+import { axe, brandDir, brandOf, contentPaths, formatViolations, openShowcase } from "./support.js";
 
 test("every content page renders with one h1 and no axe violations", { tag: "@scheme" }, async ({ page }) => {
   const paths = contentPaths(brandOf());
-  expect(paths, `add src/brands/${brandOf()}/content/index.json, the home page`).toContain("/");
+  expect(paths, `add ${brandDir(brandOf())}/content/index.json, the home page`).toContain("/");
   for (const path of paths) {
     const errors = [];
     page.on("console", (message) => message.type() === "error" && errors.push(message.text()));

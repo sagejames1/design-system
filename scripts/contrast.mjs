@@ -3,15 +3,18 @@
 //
 //   npm run contrast                               every brand in src/brands, on top of the defaults
 //   npm run contrast -- src/brands/acme/theme.css  one brand on top of the defaults
+//   sj contrast                                    in a brand's own repository: that brand
 //
 // Reads the --sj-color-* declarations, with the brand's after the defaults, the same order the
 // browser applies them. Understands hex colors, var() aliases and light-dark(light, dark).
 // Exits with 1 if any pair fails or a color can't be read.
 
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { brandDir, brandNames, coreDir } from "./brands.mjs";
 import { REGIONS, apcaLc, contrastRatio, hex, tokenPairs } from "./contrast-rules.js";
 
-const TOKENS = "src/css/base/tokens.css";
+const TOKENS = path.join(coreDir, "src/css/base/tokens.css");
 
 // Every --sj-color-* declaration in a stylesheet
 function readColors(path) {
@@ -83,9 +86,7 @@ function check(brandPath) {
 
 const brands = process.argv[2]
   ? [process.argv[2]]
-  : readdirSync("src/brands")
-      .map((name) => `src/brands/${name}/theme.css`)
-      .filter(existsSync);
+  : brandNames.map((name) => path.relative(process.cwd(), path.join(brandDir(name), "theme.css")));
 const failures = brands.reduce((sum, brand) => sum + check(brand), 0);
 console.log(failures ? `\n${failures} failing pair${failures > 1 ? "s" : ""}` : "\nAll pairs pass");
 process.exit(failures ? 1 : 0);

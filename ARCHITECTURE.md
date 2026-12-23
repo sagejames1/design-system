@@ -19,6 +19,8 @@ content           src/brands/<brand>/content/: the brand's pages, as plain data
 
 **Content** is data: each page is a JSON file holding a list of sections, and each section names its type. Editors change it in Pages CMS, which commits to the repository, and `npm run validate` checks it against `src/data/content.schema.json` in CI.
 
+**A brand can live in its own repository.** The theme and content layers, with the brand's header, footer and components, are one folder, so a real brand can keep that folder in a repository of its own and install this one as a package pinned to a release tag. Its editors see only its content, every brand still runs one codebase, and a brand takes a core change when it moves to the new tag. [src/brands/README.md](src/brands/README.md#a-brand-in-its-own-repository) says how.
+
 ## What a brand may change
 
 A brand may:

@@ -9,6 +9,8 @@ A brand is one folder, `src/brands/<name>/`: a `theme.css` that overrides only t
 
 ## Procedure
 
+A real brand, such as a client's or the portfolio in `sagejames1/sj-portfolio`, can live in its own repository instead; see "A brand in its own repository" in `src/brands/README.md`. There the folder is that repository's root, `npm run dev`, `npm run contrast` and `npm test` replace the `BRAND=<name>` commands below, and `.pages.yml` has one collection and one image library. The procedure is otherwise the same.
+
 1. Copy `src/brands/default` to `src/brands/<name>`. Use a lowercase folder name. Never edit or delete another brand's folder.
 2. Collect what the brand changes: colors, fonts, type sizes, spacing, radius, content widths. List the variables you can set with `grep -o -e '--sj-[a-z0-9-]*' src/css/base/tokens.css | sort -u`. Set only variables that already exist; adding a token is an ask-first change.
 3. Write each color once, with both themes: `--sj-color-primary: light-dark(#0f766e, #99f6e4);`. A plain color applies in both themes, so the light color would end up on the dark background. A `var(--sj-color-…)` alias follows the aliased color. `--sj-color-inverse-bg` takes one dark value, because bands always use the dark theme.

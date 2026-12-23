@@ -2,12 +2,21 @@
 // tokens. Raw colors belong in src/css/base/tokens.css, and in a brand's theme.css only as the
 // value of a --sj-color-* token. Runs once, in the light project; it reads files, not pages.
 import { globSync, readFileSync } from "node:fs";
+import path from "node:path";
 import { test, expect } from "@playwright/test";
+import { coreDir, externalDir } from "../../scripts/brands.mjs";
 
-const read = (file) => readFileSync(file, "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
-const files = globSync("src/**/*.css").sort();
-const isTheme = (file) => /^src\/brands\/[^/]+\/theme\.css$/.test(file);
-const isBrand = (file) => file.startsWith("src/brands/");
+const read = (file) => readFileSync(path.resolve(coreDir, file), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+// The design system's CSS, plus an outside brand's (scripts/brands.mjs), by its full path
+const outside = externalDir
+  ? globSync("**/*.css", { cwd: externalDir, exclude: ["node_modules/**", "dist/**"] }).map((file) =>
+      path.join(externalDir, file),
+    )
+  : [];
+const files = [...globSync("src/**/*.css", { cwd: coreDir }), ...outside].sort();
+const isTheme = (file) =>
+  /^src\/brands\/[^/]+\/theme\.css$/.test(file) || file === path.join(externalDir ?? "", "theme.css");
+const isBrand = (file) => file.startsWith("src/brands/") || outside.includes(file);
 
 // Shared CSS defines the tokens: the base ones in tokens.css, component tokens in core component files
 const known = new Set(

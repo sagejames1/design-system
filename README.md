@@ -52,6 +52,8 @@ src/
   main.jsx            imports the CSS, mounts React
 index.html            the HTML template for every page; the build fills in each page's head tags
 scripts/build.mjs      prerenders each brand's site (npm run build)
+scripts/brands.mjs     where each brand's folder is and where it builds, for every script and test
+scripts/sj.mjs         the sj command a brand in its own repository runs (sj build, sj test, ...)
 scripts/contrast.mjs   color contrast check (npm run contrast)
 scripts/contrast-rules.js contrast math and pair rules, shared with the tests
 ```
@@ -59,6 +61,8 @@ scripts/contrast-rules.js contrast math and pair rules, shared with the tests
 ## Brands
 
 A brand is one folder in `src/brands/`: a `theme.css` with the token values that differ, its pages in `content/`, and optional components of its own. `src/brands/acme` is a sample. `BRAND=<name> npm run dev` shows one; `npm run build` builds every brand's site. How to make one, the variables a brand can set, and the rules are in [src/brands/README.md](src/brands/README.md); why it works this way is in [ARCHITECTURE.md](ARCHITECTURE.md).
+
+A real brand can instead live in its own repository, which installs this one as a package and runs its build and tests with the `sj` command; see [src/brands/README.md](src/brands/README.md#a-brand-in-its-own-repository).
 
 ## Editing content
 

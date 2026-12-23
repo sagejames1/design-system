@@ -1,25 +1,31 @@
 import { existsSync } from "node:fs";
-import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
+import { brandDir, coreDir, externalDir, outDir } from "./scripts/brands.mjs";
 
-// The brand comes from the environment, such as `BRAND=acme npm run dev`, and `@brand` points at its folder
-const brand = process.env.BRAND || "default";
-const brandDir = fileURLToPath(new URL(`./src/brands/${brand}/`, import.meta.url));
-if (!existsSync(`${brandDir}theme.css`)) {
-  throw new Error(`BRAND=${brand}, but src/brands/${brand}/theme.css does not exist`);
+// The brand comes from the environment, such as `BRAND=acme npm run dev`, or is the outside folder
+// in BRAND_DIR (see scripts/brands.mjs). `@brand` points at its folder.
+const brand = externalDir ? "" : process.env.BRAND || "default";
+const dir = `${brandDir(brand)}/`;
+if (!existsSync(`${dir}theme.css`)) {
+  throw new Error(`The brand folder ${dir} has no theme.css`);
 }
 
 export default defineConfig({
+  // The design system's folder, so the build works when it is run from a brand's own repository
+  root: coreDir,
   plugins: [react()],
   // Each brand has its own static files, such as its favicon and link-preview image
-  publicDir: `${brandDir}public`,
+  publicDir: `${dir}public`,
   resolve: {
-    alias: { "@brand": brandDir },
+    alias: { "@brand": dir },
   },
+  // The dev server may serve a brand folder outside the design system
+  server: { fs: { allow: [coreDir, dir] } },
   build: {
     // Each brand builds to its own folder, so brands can be built and previewed side by side
-    outDir: `dist/${brand}`,
+    outDir: outDir(brand),
+    emptyOutDir: true,
     // Browsers with native light-dark(). For older targets the build rewrites light-dark() into a
     // fallback that resolves on :root, so data-color-scheme regions would keep the page's colors.
     target: ["chrome123", "edge123", "firefox120", "safari17.5"],
