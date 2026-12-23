@@ -28,15 +28,19 @@ src/
       layouts.css     .content-width, -narrow, -base, -full
   brands/             one folder per brand: theme.css, public/, header/, footer/, content/ (JSON) and components/
     default/          the defaults, with a plain header and footer and a sample home page
-    acme/             a sample brand with its own header, footer and a local component
+    acme/             a sample brand with its own header and footer
   sets/               page sections, one folder per type
-    cards/Cards.jsx   one folder per set (also intro, headings, text, widths, schemes)
+    cards/Cards.jsx   one folder per set: intro, hero, text, rich-text, faq, cards, media-text, timeline,
+                      stats, logos, testimonials, pricing, comparison, team, gallery, contact, cta,
+                      and headings, widths and schemes for the showcase
     cards/cards.css   scoped to [data-set="cards"]
     index.js          maps a section's type to its set
   components/         small reusable pieces
     card/Card.jsx
     card/card.css
-    button/           a link styled as a button (secondary variant)
+    button/           a link styled as a button (primary and secondary variants)
+    actions/          a row of buttons, the first one primary
+    markdown/         the safe Markdown subset editors write, as React elements
     section-header/   the heading, description and action that open a section
     skip-link/        the first stop on every page, which jumps to the main content
     media/            an image that reserves its space and loads lazily
@@ -127,10 +131,12 @@ Automated tests can't judge everything, so still check new work with a screen re
 
 **Sets** are page sections, like the sets in a CMS. Each one is a `<section aria-labelledby="…" data-set="name">`, named by its heading, which carries the `id`, with a `.content-width` inside it (the widths set uses the width classes instead), and its CSS is scoped to `[data-set="name"]`. `.content-width` is the query container, so `@container` rules work on elements inside it, not on `.content-width` itself.
 
-**Components** are smaller pieces used inside sets and pages. Each lives in its own folder with its own CSS, which it imports. Five so far:
+**Components** are smaller pieces used inside sets and pages. Each lives in its own folder with its own CSS, which it imports. Seven so far:
 
 - `card`: `<Card title="...">children</Card>` renders `<article data-card>` with an `<h3>` title. `headingLevel` (2 to 6, default 3) keeps it one below the heading the card sits under. `headingId` sets the title's `id`, so a link inside can say `aria-describedby={headingId}`; without it the title gets a stable id from `useId()`. Any other prop, such as `id` or `aria-*`, goes on the `<article>`.
-- `button`: `<Button href variant>label</Button>` renders `<a data-button data-variant>`, a link styled as a button. Only `variant="secondary"` (outlined, in the link color) exists so far.
+- `button`: `<Button href variant>label</Button>` renders `<a data-button data-variant>`, a link styled as a button: `variant="secondary"` (outlined, in the link color, the default) or `variant="primary"` (filled with the link color).
+- `actions`: `<Actions links />` renders a list of links as buttons, the first primary and the rest secondary. It renders nothing for an empty list.
+- `markdown`: `<Markdown source />` renders paragraphs, lists, quotes and subheadings, and `<Inline text />` renders one line with links, `` `code` ``, `**bold**` and `*italic*`. Both build React elements, never HTML, so content cannot inject markup.
 - `section-header`: `<SectionHeader id title description action />` renders the `<h2>` (with the anchor `id`), an optional description and an optional action, shown as a secondary `Button`, inside `<header data-section-header>`. It renders nothing when it has nothing to show. Every set opens with it.
 - `skip-link`: `<SkipLink href>label</SkipLink>` renders `<a data-skip-link>`, kept above the top of the page until it has keyboard focus. `Page.jsx` puts it first on every page, pointing at `#main`.
 - `media`: `<Media src alt width height srcset sizes />` renders `<img data-media>` with `loading="lazy"` and `decoding="async"`. `width` and `height` are the file's size in pixels and are required, so the browser reserves the space before the image loads; CSS scales it to the column and keeps the ratio. `alt` is required, `""` for a decorative image. The set that places it passes `sizes`, the width its layout shows the image at. Cards show it when an item has an `image`.

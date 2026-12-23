@@ -1,0 +1,68 @@
+@layer components {
+  [data-set="comparison"] {
+    table {
+      inline-size: 100%;
+      border-collapse: collapse;
+    }
+
+    th,
+    td {
+      padding: var(--sj-space-sm);
+      text-align: start;
+      vertical-align: top;
+    }
+
+    th {
+      font-weight: var(--sj-font-weight-bold);
+    }
+
+    /* Narrow: each row stacks, with its feature on top and the column name beside each value. The
+       roles in the markup keep the table semantics that display changes would otherwise remove. */
+    @container (width < 640px) {
+      /* Each value shows its column name instead (below), so the header row has nothing to add */
+      thead {
+        display: none;
+      }
+
+      tbody tr {
+        display: grid;
+        gap: var(--sj-space-sm);
+        padding-block: var(--sj-space-md);
+        border-block-end: 1px solid var(--sj-color-border);
+      }
+
+      th,
+      td {
+        padding: 0;
+      }
+
+      td {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--sj-space-sm);
+        overflow-wrap: anywhere;
+      }
+
+      /* The column name, which screen readers read with the value, as the header row is gone */
+      td::before {
+        content: attr(data-label);
+        color: var(--sj-color-text-muted);
+      }
+    }
+
+    @container (width >= 640px) {
+      th,
+      td {
+        border-block-end: 1px solid var(--sj-color-border);
+      }
+
+      thead th {
+        border-block-end-width: 2px;
+      }
+
+      tbody th {
+        font-weight: var(--sj-font-weight-normal);
+      }
+    }
+  }
+}

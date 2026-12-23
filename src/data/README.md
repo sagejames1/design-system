@@ -14,18 +14,32 @@ A page is an array of sections. Every section has:
 - `description` and `action: { href, label }`: optional. They render in the section header next to the title. The action shows as a secondary button, and only when it has both an `href` and a `label`.
 - the content for its type, below.
 
-| `type`     | Content fields                                                                                                           |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------ |
-| `intro`    | `text`: a paragraph                                                                                                      |
-| `headings` | `items`: `[{ level: 1 to 6, text }]`                                                                                     |
-| `text`     | `paragraphs`: a list of paragraphs, each one line of Markdown. Only `[label](href)` links and `` `code` `` are formatted |
-| `widths`   | `items`: `[{ size: "narrow" \| "base" \| "full", title, text, link?: { href, label } }]`                                 |
-| `cards`    | `items`: `[{ title, text, image?, link?: { href, label } }]`                                                             |
-| `schemes`  | `items`: `[{ scheme: "light" \| "dark" \| "inverse", title, text, link?: { href, label } }]`                             |
+| `type`         | Content fields                                                                                                                                                                               |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `intro`        | `text`: a paragraph                                                                                                                                                                          |
+| `hero`         | `text`, `actions?`: `[{ href, label }]` (the first is the primary button), `image?`. Like `intro`, it is a page's first section and its `h1`                                                 |
+| `headings`     | `items`: `[{ level: 1 to 6, text }]`                                                                                                                                                         |
+| `text`         | `paragraphs`: a list of paragraphs, each one line of inline Markdown: `[label](href)` links, `` `code` ``, `**bold**` and `*italic*`                                                         |
+| `rich-text`    | `body`: long-form Markdown: paragraphs, `-` and `1.` lists, `>` quotes and `##` to `####` subheadings, which render one level below the section heading                                      |
+| `widths`       | `items`: `[{ size: "narrow" \| "base" \| "full", title, text, link?: { href, label } }]`                                                                                                     |
+| `cards`        | `items`: `[{ title, text, image?, link?: { href, label } }]`                                                                                                                                 |
+| `media-text`   | `text`, `actions?`, `image`: one feature beside its image                                                                                                                                    |
+| `schemes`      | `items`: `[{ scheme: "light" \| "dark" \| "inverse", title, text, link?: { href, label } }]`                                                                                                 |
+| `cta`          | `text?`, `actions`: on the inverse band                                                                                                                                                      |
+| `stats`        | `items`: `[{ label, value }]`, such as `{ label: "Teams", value: "12,000" }`                                                                                                                 |
+| `logos`        | `items`: a list of images, each with `alt` naming the company                                                                                                                                |
+| `testimonials` | `items`: `[{ quote, name, role? }]`                                                                                                                                                          |
+| `pricing`      | `plans`: `[{ name, price, period?, description?, features: [text], action: { href, label }, highlight? }]`. `highlight`, such as `"Most popular"`, marks a plan and makes its button primary |
+| `comparison`   | `columns`: `[text]`, `rows`: `[{ label, values: [text] }]`, `feature?`: the first column's heading, `"Feature"` by default. Below 640px each row stacks                                      |
+| `faq`          | `items`: `[{ question, answer }]`; an answer is Markdown, as in `rich-text`                                                                                                                  |
+| `team`         | `items`: `[{ name, role, image?, link?: { href, label } }]`                                                                                                                                  |
+| `gallery`      | `items`: `[{ image, caption? }]`                                                                                                                                                             |
+| `timeline`     | `items`: `[{ date, title, text }]`, oldest first                                                                                                                                             |
+| `contact`      | `items`: `[{ label, value, href? }]`, such as `{ label: "Email", value: "hello@example.com", href: "mailto:hello@example.com" }`                                                             |
 
 An `image` is `{ src, alt, width, height, srcset? }`: its address, its text alternative (`""` when it only decorates), the file's size in pixels, and optionally other sizes of the same file, such as `"/a-800.webp 800w, /a-1600.webp 1600w"`. In a `.js` data file, import the image file, as `showcase.js` does, so the build copies it with a fingerprint in its name; the import is its address. Brand content JSON gives the address of a file in the brand's `public/` folder, such as `/photo.webp`, which Pages CMS's image library uploads there.
 
-`types.js` holds the same shapes as JSDoc types, including `Page` and `BrandSection`, the section of a brand component, whose fields the component defines. Files that start with `// @ts-check` are checked against them, and `npm run typecheck` fails on a misspelled `type`, a missing field or an unknown one. The typecheck does not read JSON, so `npm run validate` checks brand content instead, against `content.schema.json`: a misspelled `type`, a missing or unknown field, a duplicate section `id`, and a page whose first section, and only that one, is not an `intro` (its `h1`). A brand component describes its section in a `schema.json` beside its `.jsx`. CI runs the check. At runtime, a section with an unknown `type` still logs an error, and the build fails on it.
+`types.js` holds the same shapes as JSDoc types, including `Page` and `BrandSection`, the section of a brand component, whose fields the component defines. Files that start with `// @ts-check` are checked against them, and `npm run typecheck` fails on a misspelled `type`, a missing field or an unknown one. The typecheck does not read JSON, so `npm run validate` checks brand content instead, against `content.schema.json`: a misspelled `type`, a missing or unknown field, a duplicate section `id`, and a page whose first section, and only that one, is not an `intro` or `hero` (its `h1`). A brand component describes its section in a `schema.json` beside its `.jsx`. CI runs the check. At runtime, a section with an unknown `type` still logs an error, and the build fails on it.
 
 ## Rules
 

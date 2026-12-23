@@ -14,6 +14,10 @@ src/components/<name>/
 
 Each component gets its own folder and its own CSS file. Look at `card/` for a plain component and `section-header/` for one that renders nothing when it has no content. `media/` is the one way to show an image, so every image reserves its space. `skip-link/` is placed by the page shell, not by sets, and brands may use components in their header and footer.
 
+- `button/` is a link styled as a button: `variant="secondary"` (outlined, the default) or `variant="primary"` (filled with the link color), with a visible border in forced colors.
+- `actions/` is a row of buttons from a list of links: the first is primary, the rest secondary. Hero, media and text, and the call to action use it.
+- `markdown/` renders the safe Markdown subset editors write: `Inline` for one line (links, `` `code` ``, `**bold**`, `*italic*`), and `Markdown` for blocks (paragraphs, lists, quotes and subheadings one level below the section heading). It builds React elements, never HTML strings, so content cannot inject markup.
+
 ## Rules
 
 - Scope the CSS to one `data-*` attribute on the component's root element, such as `[data-card]`. Do not invent class names.

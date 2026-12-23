@@ -1,0 +1,55 @@
+@layer components {
+  [data-set="timeline"] {
+    ol {
+      max-inline-size: var(--sj-measure);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    li {
+      position: relative;
+      padding-inline-start: var(--sj-space-lg);
+      padding-block-end: var(--sj-space-lg);
+      border-inline-start: 2px solid var(--sj-color-border);
+
+      /* The marker on the line */
+      &::before {
+        content: "";
+        position: absolute;
+        inset-block-start: var(--sj-space-sm);
+        inset-inline-start: calc(var(--sj-space-sm) * -1 + -1px);
+        inline-size: var(--sj-space-md);
+        block-size: var(--sj-space-md);
+        background-color: var(--sj-color-primary);
+        border-radius: 50%;
+      }
+
+      &:last-child {
+        padding-block-end: 0;
+      }
+
+      > p:first-child {
+        margin-block-end: var(--sj-space-sm);
+        font-size: var(--sj-font-size-sm);
+        font-weight: var(--sj-font-weight-bold);
+        color: var(--sj-color-text-muted);
+      }
+
+      > p:last-child {
+        margin-block-end: 0;
+      }
+    }
+
+    h3 {
+      margin-block-end: var(--sj-space-sm);
+      font-size: var(--sj-font-size-h5);
+    }
+
+    @media (forced-colors: active) {
+      li::before {
+        background-color: CanvasText;
+      }
+    }
+  }
+}

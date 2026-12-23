@@ -12,8 +12,8 @@ A set is one section of a page, `<section data-set="<type>">`, picked by a secti
 Missing any one of these is the usual failure. A section whose `type` is not registered fails `npm run build`, and the tests fail when a folder in `src/sets` or `src/components` is not on the showcase page.
 
 1. `src/sets/<type>/<Type>.jsx`, starting with `// @ts-check`, plus `<type>.css` only if it needs styles, imported by the `.jsx`. The folder name is lowercase and equals the `type`.
-2. One line in the registry, `src/sets/index.js`.
-3. A row for the type's fields in the table in `src/data/README.md`, its JSDoc type in `src/data/types.js`, its `$defs/section-<type>` in `src/data/content.schema.json` (`npm run validate` fails without it), and a block in each brand's `sections` in `.pages.yml`, so editors can add it.
+2. One line in the registry, `src/sets/index.js`, and the set in the list of core sets in `src/sets/README.md`.
+3. A row for the type's fields in the table in `src/data/README.md`, its JSDoc type in `src/data/types.js`, its `$defs/section-<type>` in `src/data/content.schema.json` (`npm run validate` fails without it), and a block in each brand's `sections` in `.pages.yml`, so editors can add it. Define a block without images once under `components:` and list it in each brand as `{ name: <type>, component: <type> }`. A block with an image is written out in each brand, with its image field as `component: <brand>-image`, because the image field picks the brand's own library.
 4. An example section in `src/data/showcase.js`.
 5. A mention in the root `README.md` where sets or components are listed, if the change adds something a reader would look for.
 
@@ -21,7 +21,9 @@ A new component needs its folder (`<Name>.jsx` and `<name>.css`), a use on the s
 
 ## Markup and CSS the house way
 
-- Set markup is `<section aria-labelledby={id} data-set="<type>">` with a `<div className="content-width">` inside. Open it with `<SectionHeader id={id} title={title} description={description} action={action} />` from `src/components/section-header/`, which renders the `<h2>` and puts the anchor `id` on it. Use `<h3>` for item titles. Only the intro set, which has the page `<h1>`, skips `SectionHeader`.
+- Set markup is `<section aria-labelledby={id} data-set="<type>">` with a `<div className="content-width">` inside. Open it with `<SectionHeader id={id} title={title} description={description} action={action} />` from `src/components/section-header/`, which renders the `<h2>` and puts the anchor `id` on it. Use `<h3>` for item titles. Only `intro` and `hero`, which hold the page `<h1>`, skip `SectionHeader`; a new opener like them also goes in `H1_SETS` in `scripts/validate.mjs`.
+- Reuse what exists: `Actions` for a row of buttons (the first is primary), `Markdown` and `Inline` for editor text, `Media` for every image and `Card` for boxed items. Never render an HTML string.
+- A section must fit 320px with whole words and survive 200% text: the reflow tests fail on anything that spills, clips or scrolls sideways, including a table. Give grid columns `minmax(0, 1fr)`, and stack a wide table on narrow screens, as `comparison` does.
 - Props are plain data and children. A set never imports from `src/data/` and nothing fetches data.
 - All CSS sits inside `@layer components`, scoped to `[data-set="<type>"]` or `[data-<name>]`, with element selectors and `data-*` attributes nested under the scope. Options are `data-*` attributes, not classes; the only classes are the shared layout ones.
 - Layout changes inside a set use `@container` on elements inside `.content-width`, never on `.content-width` itself; to change the set's top-level layout, add an inner `<div>` and style `.content-width > div`. Breakpoints are 640, 768, 1024, 1280 and 1536px, in range syntax such as `(width >= 768px)`.

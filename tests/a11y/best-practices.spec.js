@@ -38,7 +38,8 @@ test.describe("names and roles", () => {
     for (const image of await images.all()) {
       await image.scrollIntoViewIfNeeded();
       const state = await image.evaluate(async (img) => {
-        await img.decode();
+        // WebKit aborts decode() when it switches srcset candidates midway; the retry waits for the new one
+        await img.decode().catch(() => img.decode());
         const { width, height } = img.getBoundingClientRect();
         return {
           name: window.a11y.describe(img),
@@ -65,6 +66,8 @@ test.describe("reduced motion (WCAG 2.3.3, best practice)", () => {
   test.use({ reducedMotion: "reduce" });
 
   test("nothing moves when the visitor asks for reduced motion", async ({ page }) => {
+    // Open every disclosure in the content, so controls inside, such as a link in an FAQ answer, can be hovered
+    await page.evaluate(() => document.querySelectorAll("main details").forEach((d) => (d.open = true)));
     for (const control of await page.locator("a[href], button, [tabindex]").all()) {
       // Focus first: some controls, such as the skip link, are only on screen while focused
       await control.focus();

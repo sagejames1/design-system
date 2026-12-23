@@ -14,6 +14,21 @@ src/sets/<type>/
 
 Folder names are lowercase and match the section `type` in the data. Component names are capitalized. Look at `cards/` for the standard shape and `widths/` for the one exception.
 
+## Core sets
+
+Every brand can use these. [../data/README.md](../data/README.md) gives each one's fields.
+
+- Page openers: `intro` and `hero`, the only sets that render an `<h1>`. A page starts with one of them.
+- Text: `text` (short paragraphs), `rich-text` (long-form Markdown, such as a legal page) and `faq` (questions that open with `<details>`).
+- Features: `cards`, `media-text` (one feature beside its image) and `timeline`.
+- Proof: `stats`, `logos` and `testimonials`.
+- Plans: `pricing` and `comparison`.
+- People and places: `team`, `gallery` and `contact`.
+- Closing: `cta`, on the inverse band.
+- Showcase only: `headings`, `widths` and `schemes`, which demonstrate the foundation.
+
+Headers, footers and navigation are not sets: each brand fills the page shell's header and footer slots (see [../../ARCHITECTURE.md](../../ARCHITECTURE.md)).
+
 ## What a set looks like
 
 ```jsx
@@ -34,8 +49,8 @@ export default function Cards({ id, title, description, action, items }) {
 
 - The root is a `<section aria-labelledby={id} data-set="<type>">`. The `id` goes to `SectionHeader`, which puts it on the `<h2>` as the anchor for links such as `/#cards`, and `aria-labelledby` names the section by that heading, which makes it a region landmark.
 - Content goes in a `.content-width`, which sets the width and is the container for `@container` queries. The `widths` set is the one exception, because it demonstrates the width classes themselves.
-- Start with `SectionHeader` for the title, description and action. It renders the `<h2>`. Only the intro uses `<h1>`.
-- Use the existing components, such as `Card`, instead of rebuilding them.
+- Start with `SectionHeader` for the title, description and action. It renders the `<h2>`. Only `intro` and `hero` use `<h1>`.
+- Use the existing components, such as `Card`, `Actions` and `Markdown`, instead of rebuilding them.
 - Props are plain data from the page. A set never fetches data, and it never imports from `data/`.
 - Use semantic elements, and keep heading levels in order.
 - A list of items, such as cards, is a `<ul role="list">` with an `<li>` per item, so screen readers announce how many there are. `role="list"` keeps that when the CSS removes the bullets.
@@ -43,8 +58,8 @@ export default function Cards({ id, title, description, action, items }) {
 ## Adding a set
 
 1. Create `src/sets/<type>/<Type>.jsx`, and `<type>.css` if it needs one. Scope the CSS to `[data-set="<type>"]`.
-2. Add it to the registry in `src/sets/index.js`.
-3. Add its data shape to `src/data/types.js` and [../data/README.md](../data/README.md), start the `.jsx` with `// @ts-check` and type its props with that shape, and add an example section to `src/data/showcase.js`, so it shows up on the showcase page.
+2. Add it to the registry in `src/sets/index.js`, and to the list of core sets above.
+3. Add its data shape to `src/data/types.js`, `src/data/content.schema.json`, `.pages.yml` and [../data/README.md](../data/README.md), start the `.jsx` with `// @ts-check` and type its props with that shape, and add an example section to `src/data/showcase.js`, so it shows up on the showcase page.
 4. Check the showcase at 320px, tablet and desktop width, in light and dark.
 
 A section whose `type` is not in the registry is skipped and logs an error in the browser console. `npm run typecheck` catches it in `showcase.js` before that.

@@ -1,0 +1,14 @@
+@layer components {
+  [data-set="cta"] {
+    text-align: center;
+
+    p {
+      margin-inline: auto;
+    }
+
+    [data-actions] {
+      justify-content: center;
+      margin-block-start: var(--sj-space-lg);
+    }
+  }
+}

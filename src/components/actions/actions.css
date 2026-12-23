@@ -1,0 +1,10 @@
+@layer components {
+  [data-actions] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sj-space-md);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+}

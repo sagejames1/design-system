@@ -58,4 +58,4 @@ Core may add building blocks that brands can use in their slots, such as a discl
 2. **Shared, opt-in.** When a second brand needs it, it moves out of the brand into shared code that brands opt into, instead of being copied. No component has reached this stage yet, so the opt-in folder does not exist; create it, with a way for a brand to list what it uses, when the first one does.
 3. **Core.** When most brands use it, it becomes a core set or component in `src/sets/` or `src/components/`, available to every brand.
 
-Each move keeps the component's tokens and data shape, so brand themes and content keep working.
+A component that fits every brand can go straight to core, as Acme's `stats` did. Each move keeps the component's tokens and data shape, so brand themes and content keep working.

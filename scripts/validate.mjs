@@ -6,7 +6,7 @@
 //
 // A section's type must be a core set or one of the brand's components, and a brand component
 // describes its section in schema.json next to its .jsx. A page has exactly one h1, so its first
-// section, and only that one, is an intro. Section ids are unique on a page.
+// section, and only that one, is an intro or a hero. Section ids are unique on a page.
 
 import { existsSync, globSync, readFileSync } from "node:fs";
 import Ajv from "ajv/dist/2020.js";
@@ -14,6 +14,8 @@ import Ajv from "ajv/dist/2020.js";
 const schema = JSON.parse(readFileSync("src/data/content.schema.json", "utf8"));
 // Every core set, by folder; each needs its $defs/section-<type> in the schema
 const core = globSync("src/sets/*/").map((dir) => dir.replace(/\/$/, "").split("/").at(-1));
+// The sets that render the page's h1
+const H1_SETS = ["intro", "hero"];
 const read = (file) => JSON.parse(readFileSync(file, "utf8"));
 const problems = [];
 
@@ -79,8 +81,8 @@ for (const brand of globSync("src/brands/*/theme.css").map((file) => file.split(
       } else if (check && !check(section)) report(where, check.errors);
       if (ids.has(section?.id)) problems.push(`${where}: id "${section.id}" is used twice on the page`);
       ids.add(section?.id);
-      if ((section?.type === "intro") !== (i === 0)) {
-        problems.push(`${where}: a page has one h1, so its first section, and only that, is an intro`);
+      if (H1_SETS.includes(section?.type) !== (i === 0)) {
+        problems.push(`${where}: a page has one h1, so its first section, and only that, is an intro or a hero`);
       }
     });
   }

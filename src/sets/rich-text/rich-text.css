@@ -1,0 +1,5 @@
+@layer components {
+  [data-set="rich-text"] [data-markdown] > :is(h3, h4, h5, h6) {
+    margin-block-start: var(--sj-space-xl);
+  }
+}

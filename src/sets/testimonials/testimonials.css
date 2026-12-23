@@ -1,0 +1,38 @@
+@layer components {
+  [data-set="testimonials"] {
+    .content-width > ul {
+      display: grid;
+      gap: var(--sj-space-lg);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+
+      @container (width >= 768px) {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+      }
+    }
+
+    figure {
+      margin: 0;
+      padding-inline-start: var(--sj-space-md);
+      border-inline-start: 3px solid var(--sj-color-primary);
+    }
+
+    blockquote {
+      margin: 0 0 var(--sj-space-md);
+      font-size: var(--sj-font-size-h6);
+    }
+
+    figcaption {
+      display: grid;
+
+      span:first-child {
+        font-weight: var(--sj-font-weight-bold);
+      }
+
+      span + span {
+        color: var(--sj-color-text-muted);
+      }
+    }
+  }
+}

@@ -16,7 +16,27 @@
  * @typedef {SectionBase & { type: "cards", items: { title: string, text: string, image?: Image, link?: Link }[] }} CardsSection
  * @typedef {SectionBase & { type: "schemes", items: { scheme: "light" | "dark" | "inverse", title: string, text: string, link?: Link }[] }} SchemesSection
  *
- * @typedef {IntroSection | HeadingsSection | TextSection | WidthsSection | CardsSection | SchemesSection} Section
+ * @typedef {SectionBase & { type: "hero", text: string, actions?: Link[], image?: Image }} HeroSection
+ * @typedef {SectionBase & { type: "media-text", text: string, actions?: Link[], image: Image }} MediaTextSection
+ * @typedef {SectionBase & { type: "cta", text?: string, actions: Link[] }} CtaSection
+ * @typedef {SectionBase & { type: "contact", items: { label: string, value: string, href?: string }[] }} ContactSection
+ * @typedef {{ name: string, price: string, period?: string, description?: string, features: string[], action: Link, highlight?: string }} Plan
+ * @typedef {SectionBase & { type: "pricing", plans: Plan[] }} PricingSection
+ * An answer is Markdown, as in rich-text
+ * @typedef {SectionBase & { type: "faq", items: { question: string, answer: string }[] }} FaqSection
+ * @typedef {SectionBase & { type: "testimonials", items: { quote: string, name: string, role?: string }[] }} TestimonialsSection
+ * Each logo's alt is the organization's name
+ * @typedef {SectionBase & { type: "logos", items: Image[] }} LogosSection
+ * @typedef {SectionBase & { type: "team", items: { name: string, role: string, image?: Image, link?: Link }[] }} TeamSection
+ * @typedef {SectionBase & { type: "gallery", items: { image: Image, caption?: string }[] }} GallerySection
+ * @typedef {SectionBase & { type: "stats", items: { label: string, value: string }[] }} StatsSection
+ * The body is Markdown: paragraphs, "- " and "1. " lists, "> " quotes, "## " to "#### " subheadings, links, `code`, **bold** and *italic*
+ * @typedef {SectionBase & { type: "rich-text", body: string }} RichTextSection
+ * `feature` heads the first column, "Feature" by default; each row has one value per column
+ * @typedef {SectionBase & { type: "comparison", feature?: string, columns: string[], rows: { label: string, values: string[] }[] }} ComparisonSection
+ * @typedef {SectionBase & { type: "timeline", items: { date: string, title: string, text: string }[] }} TimelineSection
+ *
+ * @typedef {IntroSection | HeroSection | HeadingsSection | TextSection | RichTextSection | WidthsSection | CardsSection | MediaTextSection | SchemesSection | CtaSection | StatsSection | LogosSection | TestimonialsSection | PricingSection | ComparisonSection | FaqSection | TeamSection | GallerySection | TimelineSection | ContactSection} Section
  *
  * A section rendered by a brand component (src/brands/<brand>/components/<type>/), which defines its own fields
  * @typedef {SectionBase & { type: string } & Record<string, unknown>} BrandSection

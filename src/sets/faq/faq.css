@@ -1,0 +1,26 @@
+@layer components {
+  [data-set="faq"] {
+    /* Only the question list: an answer's Markdown can hold lists of its own */
+    .content-width > ul {
+      max-inline-size: var(--sj-measure);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      border-block-start: 1px solid var(--sj-color-border);
+    }
+
+    .content-width > ul > li {
+      border-block-end: 1px solid var(--sj-color-border);
+    }
+
+    summary {
+      padding-block: var(--sj-space-md);
+      font-weight: var(--sj-font-weight-bold);
+      cursor: pointer;
+    }
+
+    [data-markdown] {
+      padding-block-end: var(--sj-space-md);
+    }
+  }
+}

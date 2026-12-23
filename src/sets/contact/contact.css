@@ -1,0 +1,22 @@
+@layer components {
+  [data-set="contact"] {
+    dl {
+      display: grid;
+      gap: var(--sj-space-lg);
+      margin: 0;
+
+      @container (width >= 768px) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    dt {
+      font-weight: var(--sj-font-weight-bold);
+    }
+
+    dd {
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+  }
+}

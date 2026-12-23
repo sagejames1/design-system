@@ -1,0 +1,22 @@
+@layer components {
+  [data-set="hero"] {
+    .content-width > div {
+      display: grid;
+      gap: var(--sj-space-lg);
+      align-items: center;
+
+      @container (width >= 768px) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--sj-space-xl);
+      }
+    }
+
+    p {
+      font-size: var(--sj-font-size-h6);
+    }
+
+    [data-actions] {
+      margin-block-start: var(--sj-space-lg);
+    }
+  }
+}

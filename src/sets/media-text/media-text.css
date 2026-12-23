@@ -1,0 +1,18 @@
+@layer components {
+  [data-set="media-text"] {
+    .content-width > div {
+      display: grid;
+      gap: var(--sj-space-lg);
+      align-items: center;
+
+      @container (width >= 768px) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--sj-space-xl);
+      }
+    }
+
+    [data-actions] {
+      margin-block-start: var(--sj-space-lg);
+    }
+  }
+}

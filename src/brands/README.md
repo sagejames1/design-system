@@ -32,7 +32,7 @@ The build, the showcase page and the tests find all of this by folder name, so n
 
 `npm test` and CI build and test every brand folder, in light and dark, so a brand must pass the accessibility tests before it is done.
 
-`acme/` is a sample brand to copy from, with its own header and footer and a local `stats` component.
+`acme/` is a sample brand to copy from, with its own header and footer.
 
 ## Header and footer
 
@@ -46,7 +46,7 @@ Every page has the same shell, from `src/pages/Page.jsx`: a skip link, then `<he
 
 ## Brand components
 
-A brand component is a section only this brand needs, such as Acme's `stats`. It follows the rules for sets in [../sets/README.md](../sets/README.md): a `<section aria-labelledby={id} data-set="<name>">` with a `.content-width` inside, CSS in `@layer components`, and its props typed with JSDoc. Its folder name must not be a core set's name; the build stops if it is.
+A brand component is a section only this brand needs, such as a booking widget. No brand has one yet: Acme's `stats` became the core `stats` set once it proved useful to every brand. It follows the rules for sets in [../sets/README.md](../sets/README.md): a `<section aria-labelledby={id} data-set="<name>">` with a `.content-width` inside, CSS in `@layer components`, and its props typed with JSDoc. Its folder name must not be a core set's name; the build stops if it is.
 
 - Use only the public `--sj-*` tokens and core pieces from `src/components/`. Never import other core files or another brand's files. ESLint stops such imports, and a test fails on an unknown `--sj-*` name or a raw color in any brand file.
 - Put the pieces it needs in its own folder.

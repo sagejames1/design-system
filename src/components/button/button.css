@@ -4,16 +4,36 @@
     align-items: center;
     min-block-size: 2.75rem;
     padding-inline: var(--sj-space-lg);
+    border: 2px solid;
     border-radius: var(--sj-radius);
     text-decoration: none;
+    /* A word too long for a narrow column, such as at 200% text size, breaks instead of spilling out */
+    overflow-wrap: anywhere;
+
+    /* The page background on the link color: the link pair, reversed, so it passes wherever links do */
+    &[data-variant="primary"] {
+      color: var(--sj-color-bg);
+      background-color: var(--sj-color-link);
+      border-color: var(--sj-color-link);
+
+      &:hover {
+        color: var(--sj-color-bg);
+        background-color: var(--sj-color-link-hover);
+        border-color: var(--sj-color-link-hover);
+      }
+    }
 
     &[data-variant="secondary"] {
       color: var(--sj-color-link);
-      border: 2px solid currentColor;
+      border-color: currentColor;
 
       &:hover {
         color: var(--sj-color-link-hover);
       }
+    }
+
+    @media (forced-colors: active) {
+      border-color: ButtonText;
     }
   }
 }

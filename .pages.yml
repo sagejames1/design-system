@@ -50,11 +50,33 @@ components:
     label: Heading
     required: true
 
-  # Section blocks shared by every brand. cards is defined per brand below, because its image
-  # field picks the brand's own image library.
+  section-description:
+    type: text
+    label: Description
+  buttons:
+    type: object
+    label: Buttons
+    list: { max: 2 }
+    description: "Up to two. The first is the main button."
+    fields:
+      - name: href
+        label: Address
+        type: string
+        required: true
+        description: "A page such as `/showcase/`, a section such as `/#products`, or a full address such as `https://…` or `mailto:…`"
+      - name: label
+        type: string
+        required: true
+  markdown:
+    type: text
+    required: true
+    description: "Markdown: a blank line between paragraphs, `- ` or `1. ` for lists, `> ` for a quote, `## ` for a subheading, `[label](/page/)` for a link and `**bold**`."
+
+  # Section blocks shared by every brand. Blocks with an image (cards, hero, media-text, logos,
+  # team, gallery) are defined per brand below, because the image field picks the brand's library.
   intro:
     type: object
-    label: Intro (the page heading; first, and only once)
+    label: Intro (a page heading; first, and only once)
     fields:
       - name: id
         component: section-id
@@ -72,14 +94,53 @@ components:
       - name: title
         component: heading
       - name: description
-        type: text
+        component: section-description
       - name: action
         label: Button
         component: link
       - name: paragraphs
         type: text
         list: true
-        description: "One paragraph each. Write a link as `[label](/page/)` and code between backticks."
+        description: "One paragraph each. Write a link as `[label](/page/)`, code between backticks, and `**bold**` or `*italic*`."
+  rich-text:
+    type: object
+    label: Rich text (long-form writing, such as a legal page)
+    fields:
+      - name: id
+        component: section-id
+      - name: title
+        component: heading
+      - name: description
+        component: section-description
+      - name: action
+        label: Button
+        component: link
+      - name: body
+        label: Text
+        component: markdown
+  faq:
+    type: object
+    label: Questions and answers
+    fields:
+      - name: id
+        component: section-id
+      - name: title
+        component: heading
+      - name: description
+        component: section-description
+      - name: action
+        label: Button
+        component: link
+      - name: items
+        label: Questions
+        type: object
+        list: { min: 1 }
+        fields:
+          - name: question
+            type: string
+            required: true
+          - name: answer
+            component: markdown
   stats:
     type: object
     label: Stats
@@ -88,10 +149,15 @@ components:
         component: section-id
       - name: title
         component: heading
+      - name: description
+        component: section-description
+      - name: action
+        label: Button
+        component: link
       - name: items
         label: Figures
         type: object
-        list: true
+        list: { min: 1 }
         fields:
           - name: label
             type: string
@@ -99,6 +165,181 @@ components:
           - name: value
             type: string
             required: true
+            description: "Such as `12,000` or `94%`"
+  testimonials:
+    type: object
+    label: Testimonials
+    fields:
+      - name: id
+        component: section-id
+      - name: title
+        component: heading
+      - name: description
+        component: section-description
+      - name: action
+        label: Button
+        component: link
+      - name: items
+        label: Quotes
+        type: object
+        list: { min: 1 }
+        fields:
+          - name: quote
+            type: text
+            required: true
+          - name: name
+            type: string
+            required: true
+          - name: role
+            type: string
+            description: "Such as `Head of Operations, Northwind`"
+  pricing:
+    type: object
+    label: Pricing
+    fields:
+      - name: id
+        component: section-id
+      - name: title
+        component: heading
+      - name: description
+        component: section-description
+      - name: action
+        label: Button
+        component: link
+      - name: plans
+        type: object
+        list: { min: 1 }
+        fields:
+          - name: name
+            type: string
+            required: true
+          - name: price
+            type: string
+            required: true
+            description: "Such as `$12` or `Custom`"
+          - name: period
+            type: string
+            description: "Such as `per person, per month`"
+          - name: description
+            type: text
+          - name: features
+            label: Includes
+            type: string
+            list: true
+            required: true
+          - name: action
+            label: Button
+            component: link
+            required: true
+          - name: highlight
+            type: string
+            description: "Such as `Most popular`. Marks the plan and makes its button the main one."
+  comparison:
+    type: object
+    label: Comparison table
+    fields:
+      - name: id
+        component: section-id
+      - name: title
+        component: heading
+      - name: description
+        component: section-description
+      - name: action
+        label: Button
+        component: link
+      - name: feature
+        label: First column heading
+        type: string
+        description: "`Feature` when empty"
+      - name: columns
+        type: string
+        list: { min: 1 }
+        required: true
+        description: "What you compare, such as plan names. Short names fit phones best."
+      - name: rows
+        type: object
+        list: { min: 1 }
+        fields:
+          - name: label
+            label: Feature
+            type: string
+            required: true
+          - name: values
+            type: string
+            list: true
+            required: true
+            description: "One per column, in the same order, such as `Yes`, `No` or `Up to 10`"
+  timeline:
+    type: object
+    label: Timeline
+    fields:
+      - name: id
+        component: section-id
+      - name: title
+        component: heading
+      - name: description
+        component: section-description
+      - name: action
+        label: Button
+        component: link
+      - name: items
+        label: Steps
+        type: object
+        list: { min: 1 }
+        fields:
+          - name: date
+            type: string
+            required: true
+            description: "Such as `2024` or `Week 1`"
+          - name: title
+            type: string
+            required: true
+          - name: text
+            type: text
+            required: true
+  contact:
+    type: object
+    label: Contact details
+    fields:
+      - name: id
+        component: section-id
+      - name: title
+        component: heading
+      - name: description
+        component: section-description
+      - name: action
+        label: Button
+        component: link
+      - name: items
+        label: Details
+        type: object
+        list: { min: 1 }
+        fields:
+          - name: label
+            type: string
+            required: true
+            description: "Such as `Email`"
+          - name: value
+            type: string
+            required: true
+            description: "Such as `hello@example.com`"
+          - name: href
+            label: Address
+            type: string
+            description: "Optional, such as `mailto:hello@example.com` or `tel:+15555550100`"
+  cta:
+    type: object
+    label: Call to action
+    fields:
+      - name: id
+        component: section-id
+      - name: title
+        component: heading
+      - name: text
+        type: text
+      - name: actions
+        component: buttons
+        list: { min: 1, max: 2 }
 
   page-title:
     type: string
@@ -129,6 +370,50 @@ components:
     type: number
     required: true
     description: "The image file's size in pixels"
+  default-image:
+    type: object
+    label: Image
+    fields:
+      - name: src
+        label: Image
+        type: image
+        required: true
+        options:
+          media: default-images
+      - name: alt
+        label: Description for screen readers
+        type: string
+        description: "Leave empty only when the image is decoration"
+      - name: width
+        component: image-size
+      - name: height
+        component: image-size
+      - name: srcset
+        label: Other sizes
+        type: string
+        description: "Optional, for developers: other sizes of the same image, such as `/a-800.webp 800w, /a-1600.webp 1600w`"
+  acme-image:
+    type: object
+    label: Image
+    fields:
+      - name: src
+        label: Image
+        type: image
+        required: true
+        options:
+          media: acme-images
+      - name: alt
+        label: Description for screen readers
+        type: string
+        description: "Leave empty only when the image is decoration"
+      - name: width
+        component: image-size
+      - name: height
+        component: image-size
+      - name: srcset
+        label: Other sizes
+        type: string
+        description: "Optional, for developers: other sizes of the same image, such as `/a-800.webp 800w, /a-1600.webp 1600w`"
 
 content:
   - name: default
@@ -163,7 +448,23 @@ content:
             blockKey: type
             blocks:
               - { name: intro, component: intro }
+              - name: hero
+                label: Hero (a page heading; first, and only once)
+                fields:
+                  - name: id
+                    component: section-id
+                  - name: title
+                    component: heading
+                  - name: text
+                    type: text
+                    required: true
+                  - name: actions
+                    component: buttons
+                  - name: image
+                    component: default-image
               - { name: text, component: text }
+              - { name: rich-text, component: rich-text }
+              - { name: faq, component: faq }
               - name: cards
                 label: Cards
                 fields:
@@ -172,7 +473,7 @@ content:
                   - name: title
                     component: heading
                   - name: description
-                    type: text
+                    component: section-description
                   - name: action
                     label: Button
                     component: link
@@ -188,28 +489,98 @@ content:
                         type: text
                         required: true
                       - name: image
-                        type: object
-                        fields:
-                          - name: src
-                            label: Image
-                            type: image
-                            required: true
-                            options:
-                              media: default-images
-                          - name: alt
-                            label: Description for screen readers
-                            type: string
-                            description: "Leave empty only when the image is decoration"
-                          - name: width
-                            component: image-size
-                          - name: height
-                            component: image-size
-                          - name: srcset
-                            label: Other sizes
-                            type: string
-                            description: "Optional, for developers: other sizes of the same image, such as `/a-800.webp 800w, /a-1600.webp 1600w`"
+                        component: default-image
                       - name: link
                         component: link
+              - name: media-text
+                label: Media and text (one feature beside its image)
+                fields:
+                  - name: id
+                    component: section-id
+                  - name: title
+                    component: heading
+                  - name: text
+                    type: text
+                    required: true
+                  - name: actions
+                    component: buttons
+                  - name: image
+                    component: default-image
+                    required: true
+              - { name: timeline, component: timeline }
+              - { name: stats, component: stats }
+              - name: logos
+                label: Logos
+                fields:
+                  - name: id
+                    component: section-id
+                  - name: title
+                    component: heading
+                  - name: description
+                    component: section-description
+                  - name: action
+                    label: Button
+                    component: link
+                  - name: items
+                    label: Logos
+                    component: default-image
+                    list: { min: 1 }
+                    description: "Describe each logo with the company's name"
+              - { name: testimonials, component: testimonials }
+              - { name: pricing, component: pricing }
+              - { name: comparison, component: comparison }
+              - name: team
+                label: Team
+                fields:
+                  - name: id
+                    component: section-id
+                  - name: title
+                    component: heading
+                  - name: description
+                    component: section-description
+                  - name: action
+                    label: Button
+                    component: link
+                  - name: items
+                    label: People
+                    type: object
+                    list: { min: 1 }
+                    fields:
+                      - name: name
+                        type: string
+                        required: true
+                      - name: role
+                        type: string
+                        required: true
+                      - name: image
+                        label: Photo
+                        component: default-image
+                      - name: link
+                        component: link
+              - name: gallery
+                label: Gallery
+                fields:
+                  - name: id
+                    component: section-id
+                  - name: title
+                    component: heading
+                  - name: description
+                    component: section-description
+                  - name: action
+                    label: Button
+                    component: link
+                  - name: items
+                    label: Images
+                    type: object
+                    list: { min: 1 }
+                    fields:
+                      - name: image
+                        component: default-image
+                        required: true
+                      - name: caption
+                        type: string
+              - { name: contact, component: contact }
+              - { name: cta, component: cta }
       - name: default-site
         label: Site settings
         type: file
@@ -267,7 +638,23 @@ content:
             blockKey: type
             blocks:
               - { name: intro, component: intro }
+              - name: hero
+                label: Hero (a page heading; first, and only once)
+                fields:
+                  - name: id
+                    component: section-id
+                  - name: title
+                    component: heading
+                  - name: text
+                    type: text
+                    required: true
+                  - name: actions
+                    component: buttons
+                  - name: image
+                    component: acme-image
               - { name: text, component: text }
+              - { name: rich-text, component: rich-text }
+              - { name: faq, component: faq }
               - name: cards
                 label: Cards
                 fields:
@@ -276,7 +663,7 @@ content:
                   - name: title
                     component: heading
                   - name: description
-                    type: text
+                    component: section-description
                   - name: action
                     label: Button
                     component: link
@@ -292,29 +679,98 @@ content:
                         type: text
                         required: true
                       - name: image
-                        type: object
-                        fields:
-                          - name: src
-                            label: Image
-                            type: image
-                            required: true
-                            options:
-                              media: acme-images
-                          - name: alt
-                            label: Description for screen readers
-                            type: string
-                            description: "Leave empty only when the image is decoration"
-                          - name: width
-                            component: image-size
-                          - name: height
-                            component: image-size
-                          - name: srcset
-                            label: Other sizes
-                            type: string
-                            description: "Optional, for developers: other sizes of the same image, such as `/a-800.webp 800w, /a-1600.webp 1600w`"
+                        component: acme-image
                       - name: link
                         component: link
+              - name: media-text
+                label: Media and text (one feature beside its image)
+                fields:
+                  - name: id
+                    component: section-id
+                  - name: title
+                    component: heading
+                  - name: text
+                    type: text
+                    required: true
+                  - name: actions
+                    component: buttons
+                  - name: image
+                    component: acme-image
+                    required: true
+              - { name: timeline, component: timeline }
               - { name: stats, component: stats }
+              - name: logos
+                label: Logos
+                fields:
+                  - name: id
+                    component: section-id
+                  - name: title
+                    component: heading
+                  - name: description
+                    component: section-description
+                  - name: action
+                    label: Button
+                    component: link
+                  - name: items
+                    label: Logos
+                    component: acme-image
+                    list: { min: 1 }
+                    description: "Describe each logo with the company's name"
+              - { name: testimonials, component: testimonials }
+              - { name: pricing, component: pricing }
+              - { name: comparison, component: comparison }
+              - name: team
+                label: Team
+                fields:
+                  - name: id
+                    component: section-id
+                  - name: title
+                    component: heading
+                  - name: description
+                    component: section-description
+                  - name: action
+                    label: Button
+                    component: link
+                  - name: items
+                    label: People
+                    type: object
+                    list: { min: 1 }
+                    fields:
+                      - name: name
+                        type: string
+                        required: true
+                      - name: role
+                        type: string
+                        required: true
+                      - name: image
+                        label: Photo
+                        component: acme-image
+                      - name: link
+                        component: link
+              - name: gallery
+                label: Gallery
+                fields:
+                  - name: id
+                    component: section-id
+                  - name: title
+                    component: heading
+                  - name: description
+                    component: section-description
+                  - name: action
+                    label: Button
+                    component: link
+                  - name: items
+                    label: Images
+                    type: object
+                    list: { min: 1 }
+                    fields:
+                      - name: image
+                        component: acme-image
+                        required: true
+                      - name: caption
+                        type: string
+              - { name: contact, component: contact }
+              - { name: cta, component: cta }
       - name: acme-site
         label: Site settings
         type: file

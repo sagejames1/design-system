@@ -2,8 +2,8 @@
 import "./button.css";
 
 /**
- * A link that looks like a button. Only the secondary variant exists so far.
- * @param {{ href: string, variant?: "secondary", children: import("react").ReactNode }} props
+ * A link that looks like a button: primary (filled) for the main action, secondary (outlined) for the rest.
+ * @param {{ href: string, variant?: "primary" | "secondary", children: import("react").ReactNode }} props
  */
 export default function Button({ href, variant = "secondary", children }) {
   return (

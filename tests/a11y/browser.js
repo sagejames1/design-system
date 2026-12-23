@@ -68,9 +68,10 @@ window.a11y = (() => {
   }
 
   // Every visible element that directly holds text, with its rendered colors and type
-  function textRuns() {
+  // Every element under root, and root itself, that holds text directly
+  function textRuns(root = document.body) {
     const runs = [];
-    for (const el of document.body.querySelectorAll("*")) {
+    for (const el of [root, ...root.querySelectorAll("*")]) {
       const hasText = [...el.childNodes].some((n) => n.nodeType === Node.TEXT_NODE && n.textContent.trim());
       if (!hasText || !el.checkVisibility({ visibilityProperty: true, opacityProperty: true })) continue;
       const style = getComputedStyle(el);

@@ -1,0 +1,21 @@
+@layer components {
+  [data-set="logos"] {
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--sj-space-lg) var(--sj-space-xl);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    /* A logo keeps its own shape at one height, and never grows wider than the column */
+    [data-media] {
+      inline-size: auto;
+      max-inline-size: 100%;
+      block-size: var(--sj-space-lg);
+      border-radius: 0;
+    }
+  }
+}

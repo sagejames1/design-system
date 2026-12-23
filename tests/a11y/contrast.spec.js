@@ -44,13 +44,17 @@ test("rendered text meets WCAG 2.2 AA and APCA contrast for its size", { tag: "@
   // Links are checked in their hover color as well, since that state is shown to pointer users
   const states = [{ name: "default" }, { name: "hover", hover: "main a[href]" }];
   const failures = [];
+  // Open every disclosure, such as FAQ answers, so the text inside is checked too
+  await page.evaluate(() => document.querySelectorAll("main details").forEach((d) => (d.open = true)));
   for (const state of states) {
     const targets = state.hover ? await page.locator(state.hover).all() : [null];
     for (const target of targets) {
       await (target ? target.hover() : page.mouse.move(0, 0));
-      const runs = await page.evaluate(() => window.a11y.textRuns());
-      const checked = target ? runs.filter((r) => r.element.includes("<a>")) : runs;
-      for (const run of checked) {
+      // Hovering changes only the hovered link, so only its text needs checking again
+      const runs = target
+        ? await target.evaluate((a) => window.a11y.textRuns(a))
+        : await page.evaluate(() => window.a11y.textRuns());
+      for (const run of runs) {
         expect(run.background, `${run.element} sits on a background image; check it by hand`).not.toBeNull();
         const where = `${run.element} (${state.name}, ${run.fontSize}px/${run.fontWeight}) ${hex(run.color)} on ${hex(run.background)}`;
         const ratio = contrastRatio(run.color, run.background);
