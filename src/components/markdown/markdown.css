@@ -1,6 +1,9 @@
 @layer components {
   [data-markdown] {
-    max-inline-size: var(--sj-measure);
+    /* Text keeps a readable line length; figures and tables may use the whole column */
+    > :not(figure, table) {
+      max-inline-size: var(--sj-measure);
+    }
 
     > :last-child {
       margin-block-end: 0;
@@ -31,6 +34,85 @@
 
       p {
         margin: 0;
+      }
+    }
+
+    figure {
+      margin: 0 0 var(--sj-space-lg);
+
+      /* Both sizes auto keep the image's shape, so a tall screenshot stops at most of the screen's
+         height instead of the column's width; the width and height attributes still save its space */
+      [data-media] {
+        inline-size: auto;
+        block-size: auto;
+        max-inline-size: 100%;
+        max-block-size: 80vh;
+      }
+    }
+
+    /* Small text keeps the full text color: muted at this size misses the APCA target */
+    figcaption {
+      margin-block-start: var(--sj-space-sm);
+      font-size: var(--sj-font-size-sm);
+    }
+
+    table {
+      inline-size: 100%;
+      margin-block-end: var(--sj-space-lg);
+      border-collapse: collapse;
+    }
+
+    th,
+    td {
+      padding: var(--sj-space-sm);
+      text-align: start;
+      vertical-align: top;
+    }
+
+    /* Narrow: each row stacks, its first cell on top and each value beside its column's name */
+    @container (width < 640px) {
+      thead {
+        display: none;
+      }
+
+      tbody tr {
+        display: grid;
+        gap: var(--sj-space-sm);
+        padding-block: var(--sj-space-md);
+        border-block-end: 1px solid var(--sj-color-border);
+      }
+
+      th,
+      td {
+        padding: 0;
+      }
+
+      td {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--sj-space-sm);
+        overflow-wrap: anywhere;
+      }
+
+      /* The column's name, which screen readers read with the value, as the header row is gone */
+      td::before {
+        content: attr(data-label);
+        color: var(--sj-color-text-muted);
+      }
+    }
+
+    @container (width >= 640px) {
+      th,
+      td {
+        border-block-end: 1px solid var(--sj-color-border);
+      }
+
+      thead th {
+        border-block-end-width: 2px;
+      }
+
+      tbody th {
+        font-weight: var(--sj-font-weight-normal);
       }
     }
   }

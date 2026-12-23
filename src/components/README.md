@@ -16,7 +16,7 @@ Each component gets its own folder and its own CSS file. Look at `card/` for a p
 
 - `button/` is a link styled as a button: `variant="secondary"` (outlined, the default) or `variant="primary"` (filled with the link color), with a visible border in forced colors.
 - `actions/` is a row of buttons from a list of links: the first is primary, the rest secondary. Hero, media and text, and the call to action use it.
-- `markdown/` renders the safe Markdown subset editors write: `Inline` for one line (links, `` `code` ``, `**bold**`, `*italic*`), and `Markdown` for blocks (paragraphs, lists, quotes and subheadings one level below the section heading). It builds React elements, never HTML strings, so content cannot inject markup.
+- `markdown/` renders the safe Markdown subset editors write: `Inline` for one line (links, `` `code` ``, `**bold**`, `*italic*`), and `Markdown` for blocks (paragraphs, lists, quotes, subheadings one level below the section heading, tables, and figures: `![alt](/photo.webp "caption")` on a line of its own). A figure's image needs its size, written `=WIDTHxHEIGHT` after the address; in brand content `scripts/markdown-images.mjs` adds it from the file at build time, so editors never type it. Text keeps the reading width, and figures and tables use the whole column. It builds React elements, never HTML strings, so content cannot inject markup.
 
 ## Rules
 

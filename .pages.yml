@@ -70,7 +70,7 @@ components:
   markdown:
     type: text
     required: true
-    description: "Markdown: a blank line between paragraphs, `- ` or `1. ` for lists, `> ` for a quote, `## ` for a subheading, `[label](/page/)` for a link and `**bold**`."
+    description: 'Markdown: a blank line between paragraphs, `- ` or `1. ` for lists, `> ` for a quote, `## ` for a subheading, `[label](/page/)` for a link and `**bold**`. An image on its own line, `![What it shows](/photo.webp "Caption")`, shows as a figure; upload it to the image library first. A table is rows of `| cell | cell |`, with `| --- | --- |` under the first.'
 
   # Section blocks shared by every brand. Blocks with an image (cards, hero, media-text, logos,
   # team, gallery) are defined per brand below, because the image field picks the brand's library.

@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { brandDir, coreDir, externalDir, outDir } from "./scripts/brands.mjs";
+import markdownImages from "./scripts/markdown-images.mjs";
 
 // The brand comes from the environment, such as `BRAND=acme npm run dev`, or is the outside folder
 // in BRAND_DIR (see scripts/brands.mjs). `@brand` points at its folder.
@@ -14,7 +15,8 @@ if (!existsSync(`${dir}theme.css`)) {
 export default defineConfig({
   // The design system's folder, so the build works when it is run from a brand's own repository
   root: coreDir,
-  plugins: [react()],
+  // markdownImages gives each image in the brand's Markdown content its size, read from its file
+  plugins: [react(), markdownImages(dir)],
   // Each brand has its own static files, such as its favicon and link-preview image
   publicDir: `${dir}public`,
   resolve: {

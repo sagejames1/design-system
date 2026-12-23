@@ -263,7 +263,7 @@ export const sections = [
     type: "rich-text",
     title: "Rich text",
     description: "Long-form writing, such as a legal page.",
-    body: "A paragraph of **bold**, *italic*, a [link to the FAQ](#faq) and `code`.\n\n## A subheading\n\nSubheadings in the body sit one level below the section heading.\n\n- A list item\n- Another list item\n\n1. A numbered item\n2. Another numbered item\n\n> A quote set apart from the text.",
+    body: `A paragraph of **bold**, *italic*, a [link to the FAQ](#faq) and \`code\`.\n\n## A subheading\n\nSubheadings in the body sit one level below the section heading.\n\n- A list item\n- Another list item\n\n1. A numbered item\n2. Another numbered item\n\n> A quote set apart from the text.\n\n![${sample.alt}](${sample.src} =1600x1000 "A figure: an image on a line of its own, with an optional caption.")\n\n| Plan | People | Support |\n| --- | --- | --- |\n| Starter | Up to 5 | Email |\n| Team | Unlimited | Priority, within one business day |`,
   },
   {
     id: "contact",

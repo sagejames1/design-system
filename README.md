@@ -53,6 +53,7 @@ src/
 index.html            the HTML template for every page; the build fills in each page's head tags
 scripts/build.mjs      prerenders each brand's site (npm run build)
 scripts/brands.mjs     where each brand's folder is and where it builds, for every script and test
+scripts/markdown-images.mjs adds each Markdown image's size from its file, at build time
 scripts/sj.mjs         the sj command a brand in its own repository runs (sj build, sj test, ...)
 scripts/contrast.mjs   color contrast check (npm run contrast)
 scripts/contrast-rules.js contrast math and pair rules, shared with the tests
@@ -140,7 +141,7 @@ Automated tests can't judge everything, so still check new work with a screen re
 - `card`: `<Card title="...">children</Card>` renders `<article data-card>` with an `<h3>` title. `headingLevel` (2 to 6, default 3) keeps it one below the heading the card sits under. `headingId` sets the title's `id`, so a link inside can say `aria-describedby={headingId}`; without it the title gets a stable id from `useId()`. Any other prop, such as `id` or `aria-*`, goes on the `<article>`.
 - `button`: `<Button href variant>label</Button>` renders `<a data-button data-variant>`, a link styled as a button: `variant="secondary"` (outlined, in the link color, the default) or `variant="primary"` (filled with the link color).
 - `actions`: `<Actions links />` renders a list of links as buttons, the first primary and the rest secondary. It renders nothing for an empty list.
-- `markdown`: `<Markdown source />` renders paragraphs, lists, quotes and subheadings, and `<Inline text />` renders one line with links, `` `code` ``, `**bold**` and `*italic*`. Both build React elements, never HTML, so content cannot inject markup.
+- `markdown`: `<Markdown source />` renders paragraphs, lists, quotes, subheadings, tables and figures (images with captions, sized from their files at build time), and `<Inline text />` renders one line with links, `` `code` ``, `**bold**` and `*italic*`. Both build React elements, never HTML, so content cannot inject markup.
 - `section-header`: `<SectionHeader id title description action />` renders the `<h2>` (with the anchor `id`), an optional description and an optional action, shown as a secondary `Button`, inside `<header data-section-header>`. It renders nothing when it has nothing to show. Every set opens with it.
 - `skip-link`: `<SkipLink href>label</SkipLink>` renders `<a data-skip-link>`, kept above the top of the page until it has keyboard focus. `Page.jsx` puts it first on every page, pointing at `#main`.
 - `media`: `<Media src alt width height srcset sizes />` renders `<img data-media>` with `loading="lazy"` and `decoding="async"`. `width` and `height` are the file's size in pixels and are required, so the browser reserves the space before the image loads; CSS scales it to the column and keeps the ratio. `alt` is required, `""` for a decorative image. The set that places it passes `sizes`, the width its layout shows the image at. Cards show it when an item has an `image`.
