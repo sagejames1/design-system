@@ -3,6 +3,9 @@
 
 /**
  * @typedef {{ href: string, label: string }} Link
+ * An image: its address, its text alternative ("" when it only decorates), its size in pixels, and
+ * optionally other sizes of the same file as a srcset, such as "/a-800.webp 800w, /a-1600.webp 1600w"
+ * @typedef {{ src: string, alt: string, width: number, height: number, srcset?: string }} Image
  * @typedef {{ id: string, title: string, description?: string, action?: Link }} SectionBase
  *
  * @typedef {SectionBase & { type: "intro", text: string }} IntroSection
@@ -10,7 +13,7 @@
  * @typedef {string | { link: Link } | { code: string } | { small: string }} Run
  * @typedef {SectionBase & { type: "text", paragraphs: Run[][] }} TextSection
  * @typedef {SectionBase & { type: "widths", items: { size: "narrow" | "base" | "full", title: string, text: string, link?: Link }[] }} WidthsSection
- * @typedef {SectionBase & { type: "cards", items: { title: string, text: string, link?: Link }[] }} CardsSection
+ * @typedef {SectionBase & { type: "cards", items: { title: string, text: string, image?: Image, link?: Link }[] }} CardsSection
  * @typedef {SectionBase & { type: "schemes", items: { scheme: "light" | "dark" | "inverse", title: string, text: string, link?: Link }[] }} SchemesSection
  *
  * @typedef {IntroSection | HeadingsSection | TextSection | WidthsSection | CardsSection | SchemesSection} Section

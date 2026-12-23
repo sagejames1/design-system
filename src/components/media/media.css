@@ -1,0 +1,6 @@
+@layer components {
+  [data-media] {
+    inline-size: 100%;
+    border-radius: var(--sj-radius);
+  }
+}

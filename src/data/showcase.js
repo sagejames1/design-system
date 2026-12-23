@@ -1,6 +1,9 @@
 // @ts-check
 // Content for the showcase page. Each section has a `type` that picks how it renders.
 // Change the data to test the design; later this can come from a CMS.
+// Importing an image gives its address on the site; the build copies it with a fingerprint in its name
+import sample800 from "./images/sample-800.webp";
+import sample1600 from "./images/sample-1600.webp";
 
 /** @type {import("./types.js").Section[]} */
 export const sections = [
@@ -64,6 +67,13 @@ export const sections = [
       {
         title: "Card with a link",
         text: "Cards use the surface and border colors.",
+        image: {
+          src: sample1600,
+          srcset: `${sample800} 800w, ${sample1600} 1600w`,
+          alt: "Three translucent circles on a gradient from blue to teal",
+          width: 1600,
+          height: 1000,
+        },
         link: { href: "#widths", label: "See the content widths" },
       },
       { title: "Card", text: "They sit in a grid that goes to two columns on wider screens." },

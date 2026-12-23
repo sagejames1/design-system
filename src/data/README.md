@@ -20,8 +20,10 @@ A page is an array of sections. Every section has:
 | `headings` | `items`: `[{ level: 1 to 6, text }]`                                                                                               |
 | `text`     | `paragraphs`: a list of paragraphs, each a list of runs. A run is a string, `{ link: { href, label } }`, `{ code }` or `{ small }` |
 | `widths`   | `items`: `[{ size: "narrow" \| "base" \| "full", title, text, link?: { href, label } }]`                                           |
-| `cards`    | `items`: `[{ title, text, link?: { href, label } }]`                                                                               |
+| `cards`    | `items`: `[{ title, text, image?, link?: { href, label } }]`                                                                       |
 | `schemes`  | `items`: `[{ scheme: "light" \| "dark" \| "inverse", title, text, link?: { href, label } }]`                                       |
+
+An `image` is `{ src, alt, width, height, srcset? }`: its address, its text alternative (`""` when it only decorates), the file's size in pixels, and optionally other sizes of the same file, such as `"/a-800.webp 800w, /a-1600.webp 1600w"`. In a `.js` data file, import the image file, as `showcase.js` does, so the build copies it with a fingerprint in its name; the import is its address. A CMS supplies the addresses instead.
 
 `types.js` holds the same shapes as JSDoc types, including `Page` and `BrandSection`, the section of a brand component, whose fields the component defines. Files that start with `// @ts-check` are checked against them, and `npm run typecheck` fails on a misspelled `type`, a missing field or an unknown one. Data from a CMS is not checked, so at runtime a section with an unknown `type`, or an unknown text run, logs an error in the browser console instead of vanishing silently, and the tests fail on any console error.
 

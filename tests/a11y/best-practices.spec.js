@@ -32,6 +32,27 @@ test.describe("names and roles", () => {
     expect(vague, "say where the link goes, or point aria-describedby at the card's heading").toEqual([]);
   });
 
+  test("images reserve their space before loading and keep their shape", async ({ page }) => {
+    const images = page.locator("main img");
+    await expect(images, "the showcase should show at least one image").not.toHaveCount(0);
+    for (const image of await images.all()) {
+      await image.scrollIntoViewIfNeeded();
+      const state = await image.evaluate(async (img) => {
+        await img.decode();
+        const { width, height } = img.getBoundingClientRect();
+        return {
+          name: window.a11y.describe(img),
+          attrs: Number(img.getAttribute("width")) > 0 && Number(img.getAttribute("height")) > 0,
+          shown: width / height,
+          file: img.naturalWidth / img.naturalHeight,
+        };
+      });
+      // Without width and height the browser cannot reserve the space, and the page jumps when it loads (CLS)
+      expect.soft(state.attrs, `${state.name} needs width and height attributes`).toBe(true);
+      expect.soft(Math.abs(state.shown - state.file), `${state.name} is stretched or squashed`).toBeLessThan(0.02);
+    }
+  });
+
   test("links are underlined, so color is not the only cue (WCAG 1.4.1)", async ({ page }) => {
     // A link styled as a button has its border as the cue instead
     for (const link of await page.locator("main a[href]:not([data-button])").all()) {

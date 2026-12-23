@@ -1,5 +1,17 @@
 import { readdirSync } from "node:fs";
+import { registerHooks } from "node:module";
 import { defineConfig, devices } from "@playwright/test";
+
+// Tests import src/data/showcase.js, which imports images the way Vite does. Node cannot load an
+// image, so here an image import gives its file's address instead, which is all the tests need.
+registerHooks({
+  load(url, context, nextLoad) {
+    if (/\.(avif|gif|jpe?g|png|svg|webp)$/.test(url)) {
+      return { format: "module", source: `export default ${JSON.stringify(url)};`, shortCircuit: true };
+    }
+    return nextLoad(url, context);
+  },
+});
 
 // Accessibility and screenshot tests run against the prerendered site of each brand.
 // Each project runs only what can differ there:

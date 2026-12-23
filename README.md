@@ -38,6 +38,7 @@ src/
     button/           a link styled as a button (secondary variant)
     section-header/   the heading, description and action that open a section
     skip-link/        the first stop on every page, which jumps to the main content
+    media/            an image that reserves its space and loads lazily
   pages/Page.jsx      the page shell: skip link, the brand's header and footer, and the sections
   data/showcase.js    the content of the showcase page
   site.js             the active brand's pages and section types
@@ -112,12 +113,13 @@ Automated tests can't judge everything, so still check new work with a screen re
 
 **Sets** are page sections, like the sets in a CMS. Each one is a `<section aria-labelledby="…" data-set="name">`, named by its heading, which carries the `id`, with a `.content-width` inside it (the widths set uses the width classes instead), and its CSS is scoped to `[data-set="name"]`. `.content-width` is the query container, so `@container` rules work on elements inside it, not on `.content-width` itself.
 
-**Components** are smaller pieces used inside sets and pages. Each lives in its own folder with its own CSS, which it imports. Four so far:
+**Components** are smaller pieces used inside sets and pages. Each lives in its own folder with its own CSS, which it imports. Five so far:
 
 - `card`: `<Card title="...">children</Card>` renders `<article data-card>` with an `<h3>` title. `headingLevel` (2 to 6, default 3) keeps it one below the heading the card sits under. `headingId` sets the title's `id`, so a link inside can say `aria-describedby={headingId}`; without it the title gets a stable id from `useId()`. Any other prop, such as `id` or `aria-*`, goes on the `<article>`.
 - `button`: `<Button href variant>label</Button>` renders `<a data-button data-variant>`, a link styled as a button. Only `variant="secondary"` (outlined, in the link color) exists so far.
 - `section-header`: `<SectionHeader id title description action />` renders the `<h2>` (with the anchor `id`), an optional description and an optional action, shown as a secondary `Button`, inside `<header data-section-header>`. It renders nothing when it has nothing to show. Every set opens with it.
 - `skip-link`: `<SkipLink href>label</SkipLink>` renders `<a data-skip-link>`, kept above the top of the page until it has keyboard focus. `Page.jsx` puts it first on every page, pointing at `#main`.
+- `media`: `<Media src alt width height srcset sizes />` renders `<img data-media>` with `loading="lazy"` and `decoding="async"`. `width` and `height` are the file's size in pixels and are required, so the browser reserves the space before the image loads; CSS scales it to the column and keeps the ratio. `alt` is required, `""` for a decorative image. The set that places it passes `sizes`, the width its layout shows the image at. Cards show it when an item has an `image`.
 
 **The page shell** in `src/pages/Page.jsx` is the same on every page: the skip link, then `<header>`, `<main id="main">` and `<footer>`. Each brand fills the header and footer with its own components and links, as [src/brands/README.md](src/brands/README.md#header-and-footer) describes.
 

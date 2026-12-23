@@ -15,5 +15,9 @@
     li {
       display: grid;
     }
+
+    [data-media] {
+      margin-block-end: var(--sj-space-md);
+    }
   }
 }
