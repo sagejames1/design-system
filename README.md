@@ -10,6 +10,7 @@ npm run dev     # the default brand's site; the showcase is /showcase/
 npm run build   # every brand's site, prerendered to HTML, in dist/<brand>/
 npm run preview # serves the built site (BRAND=acme npm run preview for a brand)
 npm run typecheck  # checks the JSDoc types, such as the data shapes
+npm run validate   # checks every brand's content JSON against the schema
 npm run lint    # ESLint, and Prettier formatting (npm run format fixes it)
 ```
 
@@ -25,7 +26,7 @@ src/
       elements.css    color schemes, body, headings, links, focus ring
       sets.css        section spacing
       layouts.css     .content-width, -narrow, -base, -full
-  brands/             one folder per brand: theme.css, site.js, public/, header/, footer/, content/ and components/
+  brands/             one folder per brand: theme.css, public/, header/, footer/, content/ (JSON) and components/
     default/          the defaults, with a plain header and footer and a sample home page
     acme/             a sample brand with its own header, footer and a local component
   sets/               page sections, one folder per type
@@ -54,6 +55,19 @@ scripts/contrast-rules.js contrast math and pair rules, shared with the tests
 ## Brands
 
 A brand is one folder in `src/brands/`: a `theme.css` with the token values that differ, its pages in `content/`, and optional components of its own. `src/brands/acme` is a sample. `BRAND=<name> npm run dev` shows one; `npm run build` builds every brand's site. How to make one, the variables a brand can set, and the rules are in [src/brands/README.md](src/brands/README.md); why it works this way is in [ARCHITECTURE.md](ARCHITECTURE.md).
+
+## Editing content
+
+Editors change each brand's pages, header and footer links and images in [Pages CMS](https://pagescms.org), a free hosted editor that shows forms and commits every save to this repository. `.pages.yml` at the repository root says what they can edit: per brand, a **Pages** collection (`content/<page>.json`), a **Site settings** file (`content/site.json`) and an image library (`public/`). The "add section" menu offers only the section types the brand can render. Every save runs CI, where `npm run validate`, the build and the tests catch broken content. No deploy is set up yet, so a save changes the repository, not a live site.
+
+To set it up and invite editors:
+
+1. Sign in at [app.pagescms.org](https://app.pagescms.org) with a GitHub account that has write access to the repository, install the Pages CMS GitHub App on this repository only, and open it.
+2. Open the project, go to **Collaborators**, choose **Invite collaborator** and enter the editors' email addresses. They need no GitHub account. Each gets an email with a link, and must sign in with the address that received it.
+3. Invite yourself at a second address first and make a test edit, such as a footer link in a brand's **Site settings**, to see what an editor sees. Check that CI passes on the commit it makes.
+4. Remove someone in **Collaborators** when they no longer edit. Their past commits stay in the history.
+
+Editors save straight to `main`. Their commits come from the Pages CMS app unless `.pages.yml` sets `commit.identity: user`. When a set's fields change, update its block in `.pages.yml` with `src/data/content.schema.json`; a new brand needs its own entries there too.
 
 ## Light, dark and inverse
 

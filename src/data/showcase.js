@@ -32,14 +32,8 @@ export const sections = [
     type: "text",
     title: "Text",
     paragraphs: [
-      [
-        "Body text sits at the base font size with a comfortable line height. It can hold a ",
-        { link: { href: "#cards", label: "link to the cards" } },
-        " and some ",
-        { code: "inline code" },
-        ".",
-      ],
-      [{ small: "Small, muted text for captions and fine print." }],
+      "Body text sits at the base font size with a comfortable line height. It can hold a [link to the cards](#cards) and some `inline code`.",
+      "Each paragraph is one line of Markdown, so editors can write it in a form. Only links and inline code are formatted; other Markdown shows as typed.",
     ],
   },
   {

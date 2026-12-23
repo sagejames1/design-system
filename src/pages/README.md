@@ -13,7 +13,7 @@ A page renders a list of sections inside the page shell. `Page.jsx` renders the 
 
 **Decision: pages are prerendered to HTML at build time, and ship no JavaScript.** `npm run build` builds every brand's site from the same code into `dist/<brand>/`, one `index.html` per page, so visitors, search engines and link previews get the full content from the HTML, and `#anchor` links work without JavaScript.
 
-How it works: `scripts/build.mjs` runs a Vite client build for the CSS and the HTML template, then a Vite server build of `src/entry-server.jsx`, which renders each page in `src/site.js` with React's `prerender` from `react-dom/static`. The script writes each page into the template with its head tags, and removes the script tag. From the page and the brand's `site.js` it sets `<html lang>`, the title ("Page · Brand", or the brand's name alone on the home page), the description, the canonical link, Open Graph and Twitter card tags, `robots` `noindex` for pages that ask for it, and `Organization` structured data on the home page. It also writes `404.html` (the `notFound` page in `src/site.js`, with the shell), `sitemap.xml` with every indexable page's full address, and `robots.txt`. `tests/seo/head.spec.js` checks all of it on every brand. A console error while rendering, such as an unknown section type, fails the build.
+How it works: `scripts/build.mjs` runs a Vite client build for the CSS and the HTML template, then a Vite server build of `src/entry-server.jsx`, which renders each page in `src/site.js` with React's `prerender` from `react-dom/static`. The script writes each page into the template with its head tags, and removes the script tag. From the page and the brand's `content/site.json` it sets `<html lang>`, the title ("Page · Brand", or the brand's name alone on the home page), the description, the canonical link, Open Graph and Twitter card tags, `robots` `noindex` for pages that ask for it, and `Organization` structured data on the home page. It also writes `404.html` (the `notFound` page in `src/site.js`, with the shell), `sitemap.xml` with every indexable page's full address, and `robots.txt`. `tests/seo/head.spec.js` checks all of it on every brand. A console error while rendering, such as an unknown section type, fails the build.
 
 `npm run dev` still renders in the browser, through `src/main.jsx` and `src/App.jsx`, so edits show at once.
 
@@ -27,4 +27,4 @@ Write components so they can prerender:
 
 ## Adding a page
 
-Add a file to the brand's `content/` folder, such as `src/brands/acme/content/about.js` for `/about/`, in the shape in [../data/README.md](../data/README.md). Nothing else changes.
+Add a file to the brand's `content/` folder, such as `src/brands/acme/content/about.json` for `/about/`, in the shape in [../data/README.md](../data/README.md), or create it in Pages CMS. Nothing else changes. `npm run validate` checks it.

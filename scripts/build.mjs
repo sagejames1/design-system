@@ -6,7 +6,7 @@
 // A client build makes the CSS and the HTML template, a server build of src/entry-server.jsx
 // renders the pages with React's prerender, and this script writes each page into the template with
 // its head tags (title, description, canonical, Open Graph, structured data on the home page). It also
-// writes 404.html, sitemap.xml and robots.txt from the brand's site.js.
+// writes 404.html, sitemap.xml and robots.txt from the brand's content/site.json.
 // Any console error while rendering, such as an unknown section type, fails the build.
 
 import { globSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -69,7 +69,7 @@ for (const brand of brands) {
   const errors = [];
   const consoleError = console.error;
   console.error = (...args) => errors.push(args.join(" "));
-  new URL(site.url); // throws unless site.js has an absolute address, which canonical and Open Graph need
+  new URL(site.url); // throws unless site.json has an absolute address, which canonical and Open Graph need
   const write = async (path, page, file) => {
     // The home page is titled by its own title; other pages add the site's name, such as "Pricing · Acme"
     const title = page.title === site.name ? page.title : `${page.title} · ${site.name}`;

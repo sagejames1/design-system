@@ -13,6 +13,7 @@ Stack: React 19, Vite 8, and plain CSS (cascade layers, native nesting, containe
 - `npm run lint` runs ESLint and checks Prettier formatting. It must pass before you finish. `npm run format` fixes the formatting.
 - `npm run typecheck` checks the JSDoc types in files that start with `// @ts-check`. It must pass before you finish. Start new `.js` and `.jsx` files with `// @ts-check`.
 - A visual change fails the screenshot tests in `tests/visual`, which run only in Playwright's Docker image: `npm run test:screenshots`. Check the diff, then run `npm run test:screenshots -- --update-snapshots` and commit the images with the change. Never update them to silence a change you did not intend.
+- `npm run validate` checks every brand's content JSON against `src/data/content.schema.json` and each brand component's `schema.json`. It must pass before you finish when you change content, a set's fields or a brand component. CI runs it.
 - `npm run contrast` is a quick color check of every brand in light, dark and on the inverse band, with no browser. Run it after any color change. For one brand: `npm run contrast -- src/brands/<name>/theme.css`.
 - `BRAND=<name> npm run dev` shows a brand. Without `BRAND`, it is `default`.
 
@@ -56,8 +57,9 @@ Never:
 - Colors are `light-dark(light, dark)` values. A plain color in a brand's `theme.css` applies in both themes.
 - `.content-width` is the container for `@container` queries, and an element cannot query itself.
 - A section whose `type` is neither a core set nor a brand component fails `npm run build`. `npm run typecheck` catches it in `showcase.js` sooner.
+- Brand pages and `site.json` are JSON that editors change in Pages CMS (`.pages.yml`). Prettier skips them, and the typecheck does not read them; `npm run validate` does. When a set's fields change, update `content.schema.json` and the set's block in `.pages.yml` too.
 - The showcase page, `/showcase/`, has several `h1` elements on purpose. Real pages, in `src/brands/<brand>/content/`, have one, and a test checks it.
-- A brand is a folder: `theme.css`, `site.js`, `public/` (favicon and link-preview image), `header/`, `footer/`, `content/` and optional `components/`. The build stops if `site.js`, `header/Header.jsx` or `footer/Footer.jsx` is missing. Everything is found by folder name, so never register a brand or a brand component in shared code.
+- A brand is a folder: `theme.css`, `public/` (favicon and link-preview image), `header/`, `footer/`, `content/` (JSON pages plus `site.json`) and optional `components/`. The build stops if `content/site.json`, `header/Header.jsx` or `footer/Footer.jsx` is missing. Everything is found by folder name, so never register a brand or a brand component in shared code.
 
 ## Git
 

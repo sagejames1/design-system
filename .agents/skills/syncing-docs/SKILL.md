@@ -16,7 +16,7 @@ This repo keeps its rules in docs: `AGENTS.md`, `ARCHITECTURE.md`, the root `REA
   ```
 
 - Commands (`npm run …`, `npm test`) must exist in `package.json` `scripts`, and what a doc says they do must match the script, `playwright.config.js` or `vite.config.js`.
-- The table in `src/data/README.md` must have one row per key in `src/sets/index.js`, with the fields each set's `.jsx` actually reads.
+- The table in `src/data/README.md` must have one row per key in `src/sets/index.js`, with the fields each set's `.jsx` actually reads, and `src/data/content.schema.json` and the blocks in `.pages.yml` must have the same fields.
 - The variables list in `src/brands/README.md` must match the tokens in `src/css/base/tokens.css`.
 - The structure tree and the components section of the root `README.md` must match the folders in `src/`.
 - Rules that name a selector, class, breakpoint or layer (in `src/css/README.md`) must match what the newest sets and components do.

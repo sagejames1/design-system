@@ -1,0 +1,328 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "content.schema.json",
+  "title": "Brand content",
+  "description": "The shape of a brand's content/<page>.json and content/site.json. $defs/section-<type> describes each core set's section, as the table in src/data/README.md does; scripts/validate.mjs checks every brand against them, adding each brand component's schema.json as one more section type.",
+  "$defs": {
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "link": {
+      "type": "object",
+      "properties": {
+        "href": {
+          "$ref": "#/$defs/text"
+        },
+        "label": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": ["href", "label"],
+      "additionalProperties": false
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/link"
+      }
+    },
+    "id": {
+      "description": "Unique on the page; the anchor on the section's heading",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "page": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "$ref": "#/$defs/text"
+        },
+        "description": {
+          "$ref": "#/$defs/text"
+        },
+        "noindex": {
+          "type": "boolean"
+        },
+        "sections": {
+          "type": "array",
+          "minItems": 1
+        }
+      },
+      "required": ["title", "description", "sections"],
+      "additionalProperties": false
+    },
+    "site": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https?://[^/]+(/.*[^/])?$"
+        },
+        "locale": {
+          "type": "string",
+          "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]+)*$"
+        },
+        "image": {
+          "type": "string",
+          "pattern": "^/"
+        },
+        "nav": {
+          "$ref": "#/$defs/links"
+        },
+        "footer": {
+          "$ref": "#/$defs/links"
+        }
+      },
+      "required": ["name", "url", "locale", "image", "nav", "footer"],
+      "additionalProperties": false
+    },
+    "section-intro": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "intro"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "title": {
+          "$ref": "#/$defs/text"
+        },
+        "text": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": ["type", "id", "title", "text"],
+      "additionalProperties": false
+    },
+    "section-headings": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "headings"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "title": {
+          "$ref": "#/$defs/text"
+        },
+        "description": {
+          "type": "string"
+        },
+        "action": {
+          "$ref": "#/$defs/link"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "level": {
+                "enum": [1, 2, 3, 4, 5, 6]
+              },
+              "text": {
+                "$ref": "#/$defs/text"
+              }
+            },
+            "required": ["level", "text"],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": ["type", "id", "title", "items"],
+      "additionalProperties": false
+    },
+    "section-text": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "text"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "title": {
+          "$ref": "#/$defs/text"
+        },
+        "description": {
+          "type": "string"
+        },
+        "action": {
+          "$ref": "#/$defs/link"
+        },
+        "paragraphs": {
+          "description": "One line of Markdown each: [label](href) for a link, `code` for inline code",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[^\\n]+$"
+          }
+        }
+      },
+      "required": ["type", "id", "title", "paragraphs"],
+      "additionalProperties": false
+    },
+    "section-widths": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "widths"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "title": {
+          "$ref": "#/$defs/text"
+        },
+        "description": {
+          "type": "string"
+        },
+        "action": {
+          "$ref": "#/$defs/link"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "size": {
+                "enum": ["narrow", "base", "full"]
+              },
+              "title": {
+                "$ref": "#/$defs/text"
+              },
+              "text": {
+                "$ref": "#/$defs/text"
+              },
+              "link": {
+                "$ref": "#/$defs/link"
+              }
+            },
+            "required": ["size", "title", "text"],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": ["type", "id", "title", "items"],
+      "additionalProperties": false
+    },
+    "section-cards": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "cards"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "title": {
+          "$ref": "#/$defs/text"
+        },
+        "description": {
+          "type": "string"
+        },
+        "action": {
+          "$ref": "#/$defs/link"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "$ref": "#/$defs/text"
+              },
+              "text": {
+                "$ref": "#/$defs/text"
+              },
+              "link": {
+                "$ref": "#/$defs/link"
+              },
+              "image": {
+                "$ref": "#/$defs/image"
+              }
+            },
+            "required": ["title", "text"],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": ["type", "id", "title", "items"],
+      "additionalProperties": false
+    },
+    "section-schemes": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "schemes"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "title": {
+          "$ref": "#/$defs/text"
+        },
+        "description": {
+          "type": "string"
+        },
+        "action": {
+          "$ref": "#/$defs/link"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "scheme": {
+                "enum": ["light", "dark", "inverse"]
+              },
+              "title": {
+                "$ref": "#/$defs/text"
+              },
+              "text": {
+                "$ref": "#/$defs/text"
+              },
+              "link": {
+                "$ref": "#/$defs/link"
+              }
+            },
+            "required": ["scheme", "title", "text"],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": ["type", "id", "title", "items"],
+      "additionalProperties": false
+    },
+    "image": {
+      "description": "An image: its address, its text alternative (\"\" when it only decorates), its size in pixels, and optionally a srcset",
+      "type": "object",
+      "properties": {
+        "src": {
+          "$ref": "#/$defs/text"
+        },
+        "alt": {
+          "type": "string"
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "srcset": {
+          "type": "string"
+        }
+      },
+      "required": ["src", "alt", "width", "height"],
+      "additionalProperties": false
+    }
+  }
+}

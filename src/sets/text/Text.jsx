@@ -2,23 +2,30 @@
 
 import SectionHeader from "../../components/section-header/SectionHeader.jsx";
 
-/** @param {{ runs: import("../../data/types.js").Run[] }} props */
-function Runs({ runs }) {
-  return runs.map((run, i) => {
-    if (typeof run === "string") return run;
-    if ("link" in run)
-      return (
-        <a key={i} href={run.link.href}>
-          {run.link.label}
+// The Markdown a paragraph may hold: [label](href) and `code`. Anything else stays plain text.
+const INLINE = /\[([^\]]+)\]\(([^)\s]+)\)|`([^`]+)`/g;
+
+/** @param {{ markdown: string }} props */
+function Inline({ markdown }) {
+  /** @type {import("react").ReactNode[]} */
+  const parts = [];
+  let last = 0;
+  for (const match of markdown.matchAll(INLINE)) {
+    const [whole, label, href, code] = match;
+    parts.push(markdown.slice(last, match.index));
+    parts.push(
+      code === undefined ? (
+        <a key={match.index} href={href}>
+          {label}
         </a>
-      );
-    if ("code" in run) return <code key={i}>{run.code}</code>;
-    if ("small" in run) return <small key={i}>{run.small}</small>;
-    console.error(
-      `Unknown text run ${JSON.stringify(run)}. A run is a string, { link }, { code } or { small }; see src/data/README.md.`,
+      ) : (
+        <code key={match.index}>{code}</code>
+      ),
     );
-    return null;
-  });
+    last = match.index + whole.length;
+  }
+  parts.push(markdown.slice(last));
+  return parts;
 }
 
 /** @param {Omit<import("../../data/types.js").TextSection, "type">} props */
@@ -27,9 +34,9 @@ export default function Text({ id, title, description, action, paragraphs }) {
     <section aria-labelledby={id} data-set="text">
       <div className="content-width">
         <SectionHeader id={id} title={title} description={description} action={action} />
-        {paragraphs.map((runs, i) => (
+        {paragraphs.map((markdown, i) => (
           <p key={i}>
-            <Runs runs={runs} />
+            <Inline markdown={markdown} />
           </p>
         ))}
       </div>

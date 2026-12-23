@@ -1,0 +1,26 @@
+{
+  "name": "Design system",
+  "url": "https://design-system.example",
+  "locale": "en-US",
+  "image": "/og-image.png",
+  "nav": [
+    {
+      "href": "/#features",
+      "label": "Features"
+    },
+    {
+      "href": "/showcase/",
+      "label": "Showcase"
+    }
+  ],
+  "footer": [
+    {
+      "href": "/",
+      "label": "Home"
+    },
+    {
+      "href": "/showcase/",
+      "label": "Showcase"
+    }
+  ]
+}

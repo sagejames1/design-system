@@ -4,22 +4,26 @@
 import sets from "./sets/index.js";
 import { sections as showcaseSections } from "./data/showcase.js";
 
-// The brand fills the page shell's header and footer, from the links in its site.js. Every brand
-// must have all three files; the build stops when one is missing.
+// The brand fills the page shell's header and footer, from the links in its content/site.json. Every
+// brand must have all three files; the build stops when one is missing.
 export { default as Header } from "@brand/header/Header.jsx";
 export { default as Footer } from "@brand/footer/Footer.jsx";
-export { default as site } from "@brand/site.js";
+export { default as site } from "@brand/content/site.json";
 
 /** @typedef {import("./data/types.js").Page} Page */
 
 const components = import.meta.glob("@brand/components/*/*.jsx", { eager: true, import: "default" });
 const examples = import.meta.glob("@brand/components/*/example.js", { eager: true, import: "default" });
-const content = import.meta.glob("@brand/content/*.js", { eager: true, import: "default" });
+// Pages are JSON, so editors can change them in Pages CMS (.pages.yml); site.json is the settings
+const content = import.meta.glob(["@brand/content/*.json", "!@brand/content/site.json"], {
+  eager: true,
+  import: "default",
+});
 
 /** @param {string} path */
 const folderOf = (path) => path.split("/").at(-2) ?? "";
 /** @param {string} path */
-const fileOf = (path) => (path.split("/").at(-1) ?? "").replace(/\.jsx?$/, "");
+const fileOf = (path) => (path.split("/").at(-1) ?? "").replace(/\.(jsx?|json)$/, "");
 /** @param {string} name */
 const pascal = (name) => name.replace(/(?:^|-)([a-z])/g, (_, c) => c.toUpperCase());
 

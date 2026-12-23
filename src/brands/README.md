@@ -5,17 +5,18 @@ A brand is one folder. It changes values, not shared code, and it can add code o
 ```text
 src/brands/<name>/
   theme.css            values for the --sj-* tokens that differ from src/css/base/tokens.css
-  site.js              the brand's name, address, language, preview image, and header and footer links
   public/              files copied to the site as they are: favicon.svg and og-image.png
   header/Header.jsx    what goes inside the page's <header>, with header.css beside it
   footer/Footer.jsx    what goes inside the page's <footer>, with footer.css beside it
-  content/             the brand's pages, one file each
-    index.js           the home page, /. about.js would be /about/
+  content/             the brand's pages and settings, as JSON that editors change in Pages CMS
+    site.json          the brand's name, address, language, preview image, and header and footer links
+    index.json         the home page, /. about.json would be /about/
   components/          optional: components only this brand uses
     <name>/
       <Name>.jsx       renders a section; its folder name is the section type
       <name>.css       optional, scoped to [data-set="<name>"]
       example.js       sections that show it on the showcase page
+      schema.json      the JSON Schema of its section, which npm run validate checks content against
 ```
 
 The build, the showcase page and the tests find all of this by folder name, so nothing needs registering. Every brand's site has its content pages and `/showcase/`, which shows every core set plus the brand's components.
@@ -24,9 +25,10 @@ The build, the showcase page and the tests find all of this by folder name, so n
 
 1. Copy `src/brands/default` to `src/brands/<name>`.
 2. In `theme.css`, set the `--sj-*` variables that differ.
-3. Write its pages in `content/`, in the shape in [../data/README.md](../data/README.md).
-4. Set its name, address, language and links in `site.js`, replace `public/favicon.svg` and `public/og-image.png` (1200 by 630 pixels, used when a page is shared), and design its header and footer in `header/` and `footer/`. The copies from `default` are a plain starting point.
-5. Run it with `BRAND=<name> npm run dev`. The tests pick up every brand folder by themselves.
+3. Write its pages in `content/` as JSON, in the shape in [../data/README.md](../data/README.md), and run `npm run validate`.
+4. Set its name, address, language and links in `content/site.json`, replace `public/favicon.svg` and `public/og-image.png` (1200 by 630 pixels, used when a page is shared), and design its header and footer in `header/` and `footer/`. The copies from `default` are a plain starting point.
+5. Add the brand to `.pages.yml`, copying another brand's group and media library, so editors can manage it.
+6. Run it with `BRAND=<name> npm run dev`. The tests pick up every brand folder by themselves.
 
 `npm test` and CI build and test every brand folder, in light and dark, so a brand must pass the accessibility tests before it is done.
 
@@ -36,7 +38,7 @@ The build, the showcase page and the tests find all of this by folder name, so n
 
 Every page has the same shell, from `src/pages/Page.jsx`: a skip link, then `<header>`, `<main id="main">` and `<footer>`. The brand fills the header and footer with its own components, so each site can look completely different. [ARCHITECTURE.md](../../ARCHITECTURE.md#the-header-and-footer-are-slots-each-brand-fills) explains why.
 
-- `Header` and `Footer` get `{ site, path }`: the brand's `site.js` and the path of the page, such as `/` or `/about/`. Render the links in `site.nav` in the header and `site.footer` in the footer, and set `aria-current="page"` on any link whose `href` is the page's path.
+- `Header` and `Footer` get `{ site, path }`: the brand's `content/site.json` and the path of the page, such as `/` or `/about/`. Render the links in `site.nav` in the header and `site.footer` in the footer, and set `aria-current="page"` on any link whose `href` is the page's path.
 - Render only what goes inside the landmark: no `<header>`, `<footer>`, `<main>` or skip link of your own. Put each `<nav>` under a distinct `aria-label`, such as "Main" and "Footer".
 - Follow the rules for brand components: CSS in `@layer components`, scoped to a `data-*` attribute on your root element, such as `[data-site-header]`, using only public tokens. Use `@media` for the header and footer layout, not `@container`.
 - Every nav link must be reachable by Tab at 320px. A menu that collapses on small screens needs a button with `aria-expanded` that opens it with Enter.
@@ -49,6 +51,7 @@ A brand component is a section only this brand needs, such as Acme's `stats`. It
 - Use only the public `--sj-*` tokens and core pieces from `src/components/`. Never import other core files or another brand's files. ESLint stops such imports, and a test fails on an unknown `--sj-*` name or a raw color in any brand file.
 - Put the pieces it needs in its own folder.
 - `example.js` exports an array of sections, so the showcase, the accessibility tests and the screenshot tests cover it.
+- `schema.json` describes its section's fields as JSON Schema, so `npm run validate` can check the brand's content. Add a matching block to the brand's `sections` in `.pages.yml`, so editors can add it.
 - When a second brand needs it, move it to shared code rather than copying it.
 
 ## Variables a brand can set

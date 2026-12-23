@@ -66,7 +66,7 @@ test("Tab reaches every link in the site's nav from the header, at every width",
       if (focus.inHeader && focus.collapsed) await page.keyboard.press("Enter");
     }
     const missing = nav.filter(({ href }) => !reached.has(href)).map(({ href, label }) => `${label} (${href})`);
-    expect.soft(missing, `at ${width}px, Tab through the header should reach every link in site.js nav`).toEqual([]);
+    expect.soft(missing, `at ${width}px, Tab through the header should reach every link in site.json nav`).toEqual([]);
   }
 });
 

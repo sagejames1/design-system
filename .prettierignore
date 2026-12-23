@@ -3,3 +3,5 @@ playwright-report
 test-results
 package-lock.json
 .amp
+# Pages CMS writes content JSON in its own format, and npm run validate checks it
+src/brands/*/content/*.json

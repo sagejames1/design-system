@@ -1,4 +1,4 @@
-import { existsSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import AxeBuilder from "@axe-core/playwright";
 import { test } from "@playwright/test";
@@ -35,14 +35,16 @@ export async function showcaseSections(brand) {
   return [...coreShowcase, ...examples.flat()];
 }
 
-// The paths of a brand's content pages: content/index.js is "/", content/about.js is "/about/"
-export const contentPaths = (brand) =>
-  readdirSync(`${src}brands/${brand}/content`)
-    .filter((file) => file.endsWith(".js"))
-    .map((file) => (file === "index.js" ? "/" : `/${file.slice(0, -3)}/`));
+// A brand's content pages, as JSON files: content/index.json is "/", content/about.json is "/about/".
+// content/site.json holds the site settings and is not a page.
+export const contentFiles = (brand) =>
+  readdirSync(`${src}brands/${brand}/content`).filter((file) => file.endsWith(".json") && file !== "site.json");
+export const pathOf = (file) => (file === "index.json" ? "/" : `/${file.slice(0, -5)}/`);
+export const contentPaths = (brand) => contentFiles(brand).map(pathOf);
+export const readContent = (brand, file) => JSON.parse(readFileSync(`${src}brands/${brand}/content/${file}`, "utf8"));
 
-// A brand's site.js: its name and the links its header and footer must show
-export const siteOf = async (brand) => (await import(`${src}brands/${brand}/site.js`)).default;
+// A brand's content/site.json: its name and the links its header and footer must show
+export const siteOf = async (brand) => readContent(brand, "site.json");
 
 export async function openShowcase(page, path = "/showcase/") {
   await page.addInitScript({ path: fileURLToPath(new URL("./browser.js", import.meta.url)) });

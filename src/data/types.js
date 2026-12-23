@@ -10,8 +10,8 @@
  *
  * @typedef {SectionBase & { type: "intro", text: string }} IntroSection
  * @typedef {SectionBase & { type: "headings", items: { level: 1 | 2 | 3 | 4 | 5 | 6, text: string }[] }} HeadingsSection
- * @typedef {string | { link: Link } | { code: string } | { small: string }} Run
- * @typedef {SectionBase & { type: "text", paragraphs: Run[][] }} TextSection
+ * A paragraph is one line of Markdown that may hold links, [label](href), and inline code, `code`
+ * @typedef {SectionBase & { type: "text", paragraphs: string[] }} TextSection
  * @typedef {SectionBase & { type: "widths", items: { size: "narrow" | "base" | "full", title: string, text: string, link?: Link }[] }} WidthsSection
  * @typedef {SectionBase & { type: "cards", items: { title: string, text: string, image?: Image, link?: Link }[] }} CardsSection
  * @typedef {SectionBase & { type: "schemes", items: { scheme: "light" | "dark" | "inverse", title: string, text: string, link?: Link }[] }} SchemesSection
@@ -21,11 +21,11 @@
  * A section rendered by a brand component (src/brands/<brand>/components/<type>/), which defines its own fields
  * @typedef {SectionBase & { type: string } & Record<string, unknown>} BrandSection
  *
- * A page of a brand's content (src/brands/<brand>/content/<name>.js). index.js is the home page.
+ * A page of a brand's content (src/brands/<brand>/content/<name>.json). index.json is the home page.
  * `noindex` keeps a page out of search results and the sitemap, such as a campaign page or the showcase.
  * @typedef {{ title: string, description: string, noindex?: boolean, sections: (Section | BrandSection)[] }} Page
  *
- * A brand's site (src/brands/<brand>/site.js): its name, its address, such as "https://acme.example", its
+ * A brand's site (src/brands/<brand>/content/site.json): its name, its address, such as "https://acme.example", its
  * language, such as "en-US", the link-preview image in its public/ folder, such as "/og-image.png", and
  * the links its header and footer show
  * @typedef {{ name: string, url: string, locale: string, image: string, nav: Link[], footer: Link[] }} Site

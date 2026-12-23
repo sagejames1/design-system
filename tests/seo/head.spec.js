@@ -1,23 +1,12 @@
 // What search engines and link previews read from each brand's built site: titles, descriptions,
 // canonical and Open Graph tags, the sitemap, robots.txt, the 404 page and structured data. The
-// values come from the brand's site.js and content pages, so every brand is checked against its own.
-import { readdirSync } from "node:fs";
-import { fileURLToPath } from "node:url";
+// values come from the brand's content/site.json and content pages, so every brand is checked against its own.
 import { test, expect } from "@playwright/test";
-import { brandOf, contentPaths, siteOf } from "../a11y/support.js";
-
-const content = fileURLToPath(new URL("../../src/brands/", import.meta.url));
+import { brandOf, contentFiles, pathOf, readContent, siteOf } from "../a11y/support.js";
 
 // The brand's content pages by path, with the title and description each must show
-async function contentPages(brand) {
-  const files = readdirSync(`${content}${brand}/content`).filter((file) => file.endsWith(".js"));
-  return Promise.all(
-    files.map(async (file, i) => ({
-      path: contentPaths(brand)[i],
-      ...(await import(`${content}${brand}/content/${file}`)).default,
-    })),
-  );
-}
+const contentPages = async (brand) =>
+  contentFiles(brand).map((file) => ({ path: pathOf(file), ...readContent(brand, file) }));
 
 // An attribute of the first match, or null at once when nothing matches
 const attr = (page, selector, name) =>
@@ -43,7 +32,7 @@ test("every content page has its title, description, language, canonical and lin
       .soft(page, `${path}: the title names the page and the site`)
       .toHaveTitle(title === site.name ? title : `${title} · ${site.name}`);
     expect.soft(await attr(page, 'meta[name="description"]', "content"), `${path}: description`).toBe(description);
-    expect.soft(await attr(page, "html", "lang"), `${path}: lang comes from site.js locale`).toBe(site.locale);
+    expect.soft(await attr(page, "html", "lang"), `${path}: lang comes from site.json locale`).toBe(site.locale);
     expect.soft(await attr(page, 'link[rel="canonical"]', "href"), `${path}: canonical`).toBe(url);
     expect.soft(await attr(page, 'meta[property="og:url"]', "content"), `${path}: og:url`).toBe(url);
     expect.soft(await attr(page, 'meta[property="og:title"]', "content"), `${path}: og:title`).toBe(title);

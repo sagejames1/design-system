@@ -17,7 +17,7 @@ content           src/brands/<brand>/content/: the brand's pages, as plain data
 
 **A brand theme** sets token values. It can restyle the whole system without a single rule.
 
-**Content** is data: each page is a list of sections, and each section names its type. A CMS can supply the same shapes.
+**Content** is data: each page is a JSON file holding a list of sections, and each section names its type. Editors change it in Pages CMS, which commits to the repository, and `npm run validate` checks it against `src/data/content.schema.json` in CI.
 
 ## What a brand may change
 
@@ -25,7 +25,7 @@ A brand may:
 
 - set any public token in `theme.css`, including component tokens on their component, such as `[data-card] { --sj-card-radius: 0; }`
 - write its own pages in `content/`
-- design its own header and footer in `header/` and `footer/`, with their links in `site.js`
+- design its own header and footer in `header/` and `footer/`, with their links in `content/site.json`
 - add components only it needs in `components/`, built from public tokens and core pieces in `src/components/`
 
 A brand may not:
@@ -42,7 +42,7 @@ Some parts of a page must look completely different on each site, such as the he
 
 **Core owns the page shell** in `src/pages/Page.jsx`: the skip link, and the `<header>`, `<main id="main">` and `<footer>` elements. Every page of every brand has the same landmarks and the same first stop for keyboard users, so no brand can lose them.
 
-**The brand fills the slots** with `header/Header.jsx` and `footer/Footer.jsx` in its folder, and their links come from its `site.js`, so a CMS can supply them later. Each brand writes its own markup and CSS. A brand that lacks one of the three files does not build. The default brand has a plain header and footer to copy.
+**The brand fills the slots** with `header/Header.jsx` and `footer/Footer.jsx` in its folder, and their links come from its `content/site.json`, which editors change in Pages CMS. Each brand writes its own markup and CSS. A brand that lacks one of the three files does not build. The default brand has a plain header and footer to copy.
 
 **Tests check what visitors can do, not the design.** `tests/a11y/shell.spec.js` runs on every brand: the skip link is the first stop and jumps to main, each landmark appears once and every `<nav>` has a distinct name, Tab reaches every nav link at 320px, tablet and desktop width, opening collapsed menus on the way, the footer shows its links, and only links to the current page carry `aria-current="page"`. The contrast, focus, reflow and axe tests cover the header and footer like the rest of the page.
 

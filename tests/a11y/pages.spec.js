@@ -4,7 +4,7 @@ import { axe, brandOf, contentPaths, formatViolations, openShowcase } from "./su
 
 test("every content page renders with one h1 and no axe violations", { tag: "@scheme" }, async ({ page }) => {
   const paths = contentPaths(brandOf());
-  expect(paths, `add src/brands/${brandOf()}/content/index.js, the home page`).toContain("/");
+  expect(paths, `add src/brands/${brandOf()}/content/index.json, the home page`).toContain("/");
   for (const path of paths) {
     const errors = [];
     page.on("console", (message) => message.type() === "error" && errors.push(message.text()));
