@@ -1,0 +1,341 @@
+# Pages CMS: what editors can change in each brand's site (https://pagescms.org/docs/reference/).
+# Each brand has a Pages collection (content/<page>.json), a Site settings file (content/site.json)
+# and an image library (public/). A section's block name is saved as its "type", which picks the
+# set or brand component that renders it. Keep each block's fields in line with
+# src/data/content.schema.json; npm run validate checks every save in CI.
+
+media:
+  - name: default-images
+    label: Design system images
+    input: src/brands/default/public
+    output: /
+    categories: [image]
+  - name: acme-images
+    label: Acme images
+    input: src/brands/acme/public
+    output: /
+    categories: [image]
+
+components:
+  link:
+    type: object
+    fields:
+      - name: href
+        label: Address
+        type: string
+        required: true
+        description: "A page such as `/showcase/`, a section such as `/#products`, or a full address such as `https://…` or `mailto:…`"
+      - name: label
+        type: string
+        required: true
+  links:
+    type: object
+    list: true
+    fields:
+      - name: href
+        label: Address
+        type: string
+        required: true
+        description: "A page such as `/showcase/`, a section such as `/#products`, or a full address such as `https://…` or `mailto:…`"
+      - name: label
+        type: string
+        required: true
+  section-id:
+    type: string
+    label: Anchor
+    required: true
+    description: "Unique on the page: lowercase letters, numbers and dashes, such as `products`. Links to `/#products` jump here."
+  heading:
+    type: string
+    label: Heading
+    required: true
+
+  # Section blocks shared by every brand. cards is defined per brand below, because its image
+  # field picks the brand's own image library.
+  intro:
+    type: object
+    label: Intro (the page heading; first, and only once)
+    fields:
+      - name: id
+        component: section-id
+      - name: title
+        component: heading
+      - name: text
+        type: text
+        required: true
+  text:
+    type: object
+    label: Text
+    fields:
+      - name: id
+        component: section-id
+      - name: title
+        component: heading
+      - name: description
+        type: text
+      - name: action
+        label: Button
+        component: link
+      - name: paragraphs
+        type: text
+        list: true
+        description: "One paragraph each. Write a link as `[label](/page/)` and code between backticks."
+  stats:
+    type: object
+    label: Stats
+    fields:
+      - name: id
+        component: section-id
+      - name: title
+        component: heading
+      - name: items
+        label: Figures
+        type: object
+        list: true
+        fields:
+          - name: label
+            type: string
+            required: true
+          - name: value
+            type: string
+            required: true
+
+  page-title:
+    type: string
+    required: true
+    description: "Shown in the browser tab and search results, followed by the brand name"
+  page-description:
+    type: text
+    required: true
+    description: "The summary under the title in search results and link previews"
+  page-noindex:
+    type: boolean
+    label: Hide from search engines
+  site-name:
+    type: string
+    required: true
+    description: "Ends every page title, and names the organization in search results"
+  site-url:
+    type: string
+    label: Public address
+    required: true
+    description: "Such as `https://acme.example`, with no slash at the end"
+  site-locale:
+    type: string
+    label: Language
+    required: true
+    description: "A language code such as `en` or `en-US`"
+  image-size:
+    type: number
+    required: true
+    description: "The image file's size in pixels"
+
+content:
+  - name: default
+    label: Design system
+    type: group
+    items:
+      - name: default-pages
+        label: Pages
+        type: collection
+        path: src/brands/default/content
+        exclude: [site.json]
+        subfolders: false
+        # A page's filename is its address, and the home page must exist, so editors only edit and add pages
+        operations:
+          rename: false
+          delete: false
+        filename:
+          template: "{primary}.json"
+          field: create
+        view:
+          primary: title
+        fields:
+          - name: title
+            component: page-title
+          - name: description
+            component: page-description
+          - name: noindex
+            component: page-noindex
+          - name: sections
+            type: block
+            list: true
+            blockKey: type
+            blocks:
+              - { name: intro, component: intro }
+              - { name: text, component: text }
+              - name: cards
+                label: Cards
+                fields:
+                  - name: id
+                    component: section-id
+                  - name: title
+                    component: heading
+                  - name: description
+                    type: text
+                  - name: action
+                    label: Button
+                    component: link
+                  - name: items
+                    label: Cards
+                    type: object
+                    list: true
+                    fields:
+                      - name: title
+                        type: string
+                        required: true
+                      - name: text
+                        type: text
+                        required: true
+                      - name: image
+                        type: object
+                        fields:
+                          - name: src
+                            label: Image
+                            type: image
+                            required: true
+                            options:
+                              media: default-images
+                          - name: alt
+                            label: Description for screen readers
+                            type: string
+                            description: "Leave empty only when the image is decoration"
+                          - name: width
+                            component: image-size
+                          - name: height
+                            component: image-size
+                          - name: srcset
+                            label: Other sizes
+                            type: string
+                            description: "Optional, for developers: other sizes of the same image, such as `/a-800.webp 800w, /a-1600.webp 1600w`"
+                      - name: link
+                        component: link
+      - name: default-site
+        label: Site settings
+        type: file
+        path: src/brands/default/content/site.json
+        fields:
+          - name: name
+            component: site-name
+          - name: url
+            component: site-url
+          - name: locale
+            component: site-locale
+          - name: image
+            label: Link preview image
+            type: image
+            required: true
+            description: "1200 by 630 pixels"
+            options:
+              media: default-images
+          - name: nav
+            label: Header links
+            component: links
+          - name: footer
+            label: Footer links
+            component: links
+
+  - name: acme
+    label: Acme
+    type: group
+    items:
+      - name: acme-pages
+        label: Pages
+        type: collection
+        path: src/brands/acme/content
+        exclude: [site.json]
+        subfolders: false
+        # A page's filename is its address, and the home page must exist, so editors only edit and add pages
+        operations:
+          rename: false
+          delete: false
+        filename:
+          template: "{primary}.json"
+          field: create
+        view:
+          primary: title
+        fields:
+          - name: title
+            component: page-title
+          - name: description
+            component: page-description
+          - name: noindex
+            component: page-noindex
+          - name: sections
+            type: block
+            list: true
+            blockKey: type
+            blocks:
+              - { name: intro, component: intro }
+              - { name: text, component: text }
+              - name: cards
+                label: Cards
+                fields:
+                  - name: id
+                    component: section-id
+                  - name: title
+                    component: heading
+                  - name: description
+                    type: text
+                  - name: action
+                    label: Button
+                    component: link
+                  - name: items
+                    label: Cards
+                    type: object
+                    list: true
+                    fields:
+                      - name: title
+                        type: string
+                        required: true
+                      - name: text
+                        type: text
+                        required: true
+                      - name: image
+                        type: object
+                        fields:
+                          - name: src
+                            label: Image
+                            type: image
+                            required: true
+                            options:
+                              media: acme-images
+                          - name: alt
+                            label: Description for screen readers
+                            type: string
+                            description: "Leave empty only when the image is decoration"
+                          - name: width
+                            component: image-size
+                          - name: height
+                            component: image-size
+                          - name: srcset
+                            label: Other sizes
+                            type: string
+                            description: "Optional, for developers: other sizes of the same image, such as `/a-800.webp 800w, /a-1600.webp 1600w`"
+                      - name: link
+                        component: link
+              - { name: stats, component: stats }
+      - name: acme-site
+        label: Site settings
+        type: file
+        path: src/brands/acme/content/site.json
+        fields:
+          - name: name
+            component: site-name
+          - name: url
+            component: site-url
+          - name: locale
+            component: site-locale
+          - name: image
+            label: Link preview image
+            type: image
+            required: true
+            description: "1200 by 630 pixels"
+            options:
+              media: acme-images
+          - name: nav
+            label: Header links
+            component: links
+          - name: footer
+            label: Footer links
+            component: links

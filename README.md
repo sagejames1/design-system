@@ -67,7 +67,7 @@ To set it up and invite editors:
 3. Invite yourself at a second address first and make a test edit, such as a footer link in a brand's **Site settings**, to see what an editor sees. Check that CI passes on the commit it makes.
 4. Remove someone in **Collaborators** when they no longer edit. Their past commits stay in the history.
 
-Editors save straight to `main`. Their commits come from the Pages CMS app unless `.pages.yml` sets `commit.identity: user`. When a set's fields change, update its block in `.pages.yml` with `src/data/content.schema.json`; a new brand needs its own entries there too.
+Editors save straight to `main`. They can edit and add pages but not rename or delete them, because a page's filename is its address; a developer does that. Their commits come from the Pages CMS app unless `.pages.yml` sets `commit.identity: user`. When a set's fields change, update its block in `.pages.yml` with `src/data/content.schema.json`; a new brand needs its own entries there too.
 
 ## Light, dark and inverse
 
