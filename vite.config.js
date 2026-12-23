@@ -12,6 +12,8 @@ if (!existsSync(`${brandDir}theme.css`)) {
 
 export default defineConfig({
   plugins: [react()],
+  // Each brand has its own static files, such as its favicon and link-preview image
+  publicDir: `${brandDir}public`,
   resolve: {
     alias: { "@brand": brandDir },
   },

@@ -1,8 +1,8 @@
 # Data
 
-Page content as plain data. `showcase.js` drives the showcase page: every heading level, text style, content width and component. Brand pages live in `src/brands/<brand>/content/`, one file per page, each exporting `{ title, description, sections }`; the build puts `title` and `description` in the page's `<title>` and meta description. A CMS can supply the same shapes later.
+Page content as plain data. `showcase.js` drives the showcase page: every heading level, text style, content width and component. Brand pages live in `src/brands/<brand>/content/`, one file per page, each exporting `{ title, description, noindex?, sections }`. The build puts `title` and `description` in the page's `<title>` (followed by the site's name, except on the home page), meta description and Open Graph tags. `noindex: true` keeps a page out of search results and the sitemap, such as a campaign page. A CMS can supply the same shapes later.
 
-Each brand's `site.js` exports `{ name, nav, footer }`: the brand's name, the links its header shows (`nav: [{ href, label }]`) and the links its footer shows (`footer: [{ href, label }]`). `types.js` calls this shape `Site`.
+Each brand's `site.js` exports `{ name, url, locale, image, nav, footer }`: the brand's name; its full address, such as `https://acme.example`, used for canonical links, Open Graph and the sitemap; its language, such as `en-US`, for `<html lang>`; its link-preview image in `public/`, such as `/og-image.png` (1200 by 630 pixels); the links its header shows (`nav: [{ href, label }]`) and the links its footer shows (`footer: [{ href, label }]`). `types.js` calls this shape `Site`.
 
 ## Shape
 

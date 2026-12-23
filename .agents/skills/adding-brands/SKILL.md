@@ -12,7 +12,7 @@ A brand is one folder, `src/brands/<name>/`: a `theme.css` that overrides only t
 1. Copy `src/brands/default` to `src/brands/<name>`. Use a lowercase folder name. Never edit or delete another brand's folder.
 2. Collect what the brand changes: colors, fonts, type sizes, spacing, radius, content widths. List the variables you can set with `grep -o -e '--sj-[a-z0-9-]*' src/css/base/tokens.css | sort -u`. Set only variables that already exist; adding a token is an ask-first change.
 3. Write each color once, with both themes: `--sj-color-primary: light-dark(#0f766e, #99f6e4);`. A plain color applies in both themes, so the light color would end up on the dark background. A `var(--sj-color-…)` alias follows the aliased color. `--sj-color-inverse-bg` takes one dark value, because bands always use the dark theme.
-4. Write the home page in `content/index.js`, in the shape in `src/data/README.md`. Set the brand's name and links in `site.js`, and design its header and footer in `header/` and `footer/`, following "Header and footer" in `src/brands/README.md`.
+4. Write the home page in `content/index.js`, in the shape in `src/data/README.md`. Set the brand's name, address, language and links in `site.js`, replace `public/favicon.svg` and `public/og-image.png`, and design its header and footer in `header/` and `footer/`, following "Header and footer" in `src/brands/README.md`.
 5. Run the checks below and fix every failure.
 6. Preview it with `BRAND=<name> npm run dev`, and check the home page and `/showcase/` at 320px, tablet and desktop width in light and dark.
 7. Run `npm test`. It builds and tests every brand folder, so the new brand must pass the accessibility tests, not only the quick contrast check.

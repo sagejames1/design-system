@@ -19,10 +19,13 @@
  * @typedef {SectionBase & { type: string } & Record<string, unknown>} BrandSection
  *
  * A page of a brand's content (src/brands/<brand>/content/<name>.js). index.js is the home page.
- * @typedef {{ title: string, description: string, sections: (Section | BrandSection)[] }} Page
+ * `noindex` keeps a page out of search results and the sitemap, such as a campaign page or the showcase.
+ * @typedef {{ title: string, description: string, noindex?: boolean, sections: (Section | BrandSection)[] }} Page
  *
- * A brand's site (src/brands/<brand>/site.js): its name and the links its header and footer show
- * @typedef {{ name: string, nav: Link[], footer: Link[] }} Site
+ * A brand's site (src/brands/<brand>/site.js): its name, its address, such as "https://acme.example", its
+ * language, such as "en-US", the link-preview image in its public/ folder, such as "/og-image.png", and
+ * the links its header and footer show
+ * @typedef {{ name: string, url: string, locale: string, image: string, nav: Link[], footer: Link[] }} Site
  *
  * The props of a brand's Header and Footer: the site, and the path of the page, such as "/" or "/about/"
  * @typedef {{ site: Site, path: string }} ShellProps

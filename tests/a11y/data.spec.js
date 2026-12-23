@@ -16,6 +16,8 @@ test("every showcase section renders, without console errors", async ({ page }) 
 test("pages ship no JavaScript, since none has interactive parts", async ({ page }) => {
   for (const path of ["/showcase/", ...contentPaths(brandOf())]) {
     await page.goto(path);
-    await expect.soft(page.locator("script"), `${path} should be plain HTML`).toHaveCount(0);
+    // Structured data is a script element, but data, not code
+    const scripts = page.locator('script:not([type="application/ld+json"])');
+    await expect.soft(scripts, `${path} should be plain HTML`).toHaveCount(0);
   }
 });

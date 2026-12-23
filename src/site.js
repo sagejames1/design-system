@@ -47,7 +47,17 @@ export const pages = {
   ),
   "/showcase/": {
     title: "Design system showcase",
+    // A demo of every component, with several h1s on purpose, so it stays out of search results
+    noindex: true,
     description: "Every element and component of the design system, in the active brand.",
     sections: [...showcaseSections, .../** @type {Page["sections"]} */ (Object.values(examples).flat())],
   },
+};
+
+/** @type {Page} The page for an address with no page: the build writes it to 404.html */
+export const notFound = {
+  title: "Page not found",
+  description: "There is no page at this address.",
+  noindex: true,
+  sections: [{ id: "not-found", type: "intro", title: "No page at this address", text: "Check the address." }],
 };

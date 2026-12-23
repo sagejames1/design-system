@@ -25,7 +25,7 @@ src/
       elements.css    color schemes, body, headings, links, focus ring
       sets.css        section spacing
       layouts.css     .content-width, -narrow, -base, -full
-  brands/             one folder per brand: theme.css, site.js, header/, footer/, content/ and components/
+  brands/             one folder per brand: theme.css, site.js, public/, header/, footer/, content/ and components/
     default/          the defaults, with a plain header and footer and a sample home page
     acme/             a sample brand with its own header, footer and a local component
   sets/               page sections, one folder per type
@@ -44,7 +44,7 @@ src/
   entry-server.jsx    renders pages to HTML for the build
   App.jsx
   main.jsx            imports the CSS, mounts React
-index.html            the HTML template for every page
+index.html            the HTML template for every page; the build fills in each page's head tags
 scripts/build.mjs      prerenders each brand's site (npm run build)
 scripts/contrast.mjs   color contrast check (npm run contrast)
 scripts/contrast-rules.js contrast math and pair rules, shared with the tests

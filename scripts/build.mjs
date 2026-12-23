@@ -4,7 +4,9 @@
 //   BRAND=acme npm run build         one brand
 //
 // A client build makes the CSS and the HTML template, a server build of src/entry-server.jsx
-// renders the pages with React's prerender, and this script writes each page into the template.
+// renders the pages with React's prerender, and this script writes each page into the template with
+// its head tags (title, description, canonical, Open Graph, structured data on the home page). It also
+// writes 404.html, sitemap.xml and robots.txt from the brand's site.js.
 // Any console error while rendering, such as an unknown section type, fails the build.
 
 import { globSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -17,6 +19,37 @@ const brands = process.env.BRAND
 
 const escape = (text) =>
   text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+// The head tags for a page. path is null for the 404 page, which has no address of its own.
+function headTags(site, path, page) {
+  const url = path && new URL(path, site.url).href;
+  const image = new URL(site.image, site.url).href;
+  const meta = (attr, key, value) => `<meta ${attr}="${key}" content="${escape(value)}" />`;
+  // Organization on the home page tells search engines who runs the site; < is escaped so text cannot end the script
+  const organization = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: site.name,
+    url: new URL("/", site.url).href,
+    description: page.description,
+  }).replace(/</g, "\\u003c");
+  return [
+    meta("name", "description", page.description),
+    page.noindex && meta("name", "robots", "noindex"),
+    url && `<link rel="canonical" href="${escape(url)}" />`,
+    meta("property", "og:type", "website"),
+    meta("property", "og:site_name", site.name),
+    meta("property", "og:title", page.title),
+    meta("property", "og:description", page.description),
+    url && meta("property", "og:url", url),
+    meta("property", "og:image", image),
+    meta("property", "og:locale", site.locale.replace("-", "_")),
+    meta("name", "twitter:card", "summary_large_image"),
+    path === "/" && `<script type="application/ld+json">${organization}</script>`,
+  ]
+    .filter(Boolean)
+    .join("\n    ");
+}
 
 for (const brand of brands) {
   process.env.BRAND = brand; // read by vite.config.js
@@ -32,25 +65,42 @@ for (const brand of brands) {
   rmSync(`${outDir}/index.html`);
   for (const file of globSync(`${outDir}/assets/*.js`)) rmSync(file);
 
-  const { pages, render } = await import(`${pathToFileURL(`${ssrDir}/entry-server.js`)}?${Date.now()}`);
+  const { notFound, pages, render, site } = await import(`${pathToFileURL(`${ssrDir}/entry-server.js`)}?${Date.now()}`);
   const errors = [];
   const consoleError = console.error;
   console.error = (...args) => errors.push(args.join(" "));
-  for (const [path, page] of Object.entries(pages)) {
+  new URL(site.url); // throws unless site.js has an absolute address, which canonical and Open Graph need
+  const write = async (path, page, file) => {
+    // The home page is titled by its own title; other pages add the site's name, such as "Pricing · Acme"
+    const title = page.title === site.name ? page.title : `${page.title} · ${site.name}`;
     const html = template
-      .replace("<title>Design system</title>", `<title>${escape(page.title)}</title>`)
-      .replace(
-        '<meta name="description" content="" />',
-        `<meta name="description" content="${escape(page.description)}" />`,
-      )
-      .replace('<div id="root"></div>', `<div id="root">${await render(path)}</div>`);
+      .replace('<html lang="en">', `<html lang="${escape(site.locale)}">`)
+      .replace("<title>Design system</title>", `<title>${escape(title)}</title>`)
+      .replace('<meta name="description" content="" />', headTags(site, path, page))
+      .replace('<div id="root"></div>', `<div id="root">${await render(path ?? "/404.html", page)}</div>`);
+    writeFileSync(`${outDir}${file}`, html);
+  };
+  for (const [path, page] of Object.entries(pages)) {
     mkdirSync(`${outDir}${path}`, { recursive: true });
-    writeFileSync(`${outDir}${path}index.html`, html);
+    await write(path, page, `${path}index.html`);
   }
+  await write(null, notFound, "/404.html");
+
+  const urls = Object.entries(pages)
+    .filter(([, page]) => !page.noindex)
+    .map(([path]) => `  <url><loc>${escape(new URL(path, site.url).href)}</loc></url>`);
+  writeFileSync(
+    `${outDir}/sitemap.xml`,
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`,
+  );
+  writeFileSync(
+    `${outDir}/robots.txt`,
+    `User-agent: *\nAllow: /\n\nSitemap: ${new URL("/sitemap.xml", site.url).href}\n`,
+  );
   console.error = consoleError;
   if (errors.length) {
     console.error(`${brand}: rendering logged errors:\n  ${errors.join("\n  ")}`);
     process.exit(1);
   }
-  console.log(`${brand}: ${Object.keys(pages).join(", ")} in ${outDir}/`);
+  console.log(`${brand}: ${Object.keys(pages).join(", ")}, 404.html, sitemap.xml, robots.txt in ${outDir}/`);
 }

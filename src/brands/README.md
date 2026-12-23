@@ -5,7 +5,8 @@ A brand is one folder. It changes values, not shared code, and it can add code o
 ```text
 src/brands/<name>/
   theme.css            values for the --sj-* tokens that differ from src/css/base/tokens.css
-  site.js              the brand's name, and the links its header and footer show
+  site.js              the brand's name, address, language, preview image, and header and footer links
+  public/              files copied to the site as they are: favicon.svg and og-image.png
   header/Header.jsx    what goes inside the page's <header>, with header.css beside it
   footer/Footer.jsx    what goes inside the page's <footer>, with footer.css beside it
   content/             the brand's pages, one file each
@@ -24,7 +25,7 @@ The build, the showcase page and the tests find all of this by folder name, so n
 1. Copy `src/brands/default` to `src/brands/<name>`.
 2. In `theme.css`, set the `--sj-*` variables that differ.
 3. Write its pages in `content/`, in the shape in [../data/README.md](../data/README.md).
-4. Set its name and links in `site.js`, and design its header and footer in `header/` and `footer/`. The copies from `default` are a plain starting point.
+4. Set its name, address, language and links in `site.js`, replace `public/favicon.svg` and `public/og-image.png` (1200 by 630 pixels, used when a page is shared), and design its header and footer in `header/` and `footer/`. The copies from `default` are a plain starting point.
 5. Run it with `BRAND=<name> npm run dev`. The tests pick up every brand folder by themselves.
 
 `npm test` and CI build and test every brand folder, in light and dark, so a brand must pass the accessibility tests before it is done.
