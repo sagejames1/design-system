@@ -28,8 +28,9 @@ A new component needs its folder (`<Name>.jsx` and `<name>.css`), a use on the s
 - All CSS sits inside `@layer components`, scoped to `[data-set="<type>"]` or `[data-<name>]`, with element selectors and `data-*` attributes nested under the scope. Options are `data-*` attributes, not classes; the only classes are the shared layout ones.
 - Layout changes inside a set use `@container` on elements inside `.content-width`, never on `.content-width` itself; to change the set's top-level layout, add an inner `<div>` and style `.content-width > div`. Breakpoints are 640, 768, 1024, 1280 and 1536px, in range syntax such as `(width >= 768px)`.
 - Every value comes from an existing `--sj-*` variable, and every length uses logical properties. Ask before adding a token, breakpoint, layer, shared class, or an option the design does not ask for.
+- Pages ship no JavaScript. A part that cannot work without it, such as something visitors drag, gets an `island.js` beside its `.jsx` and `data-island="<folder>"` on the element it works on; follow [the islands section](../../../src/pages/README.md#islands). The prerendered HTML must work without the island, and decoration it moves goes in an `aria-hidden="true"` element.
 
-A component only one brand needs goes in that brand's `components/` folder instead; see `src/brands/README.md`. A brand section component also needs a `schema.json` beside its `.jsx` and a block in that brand's `sections` in `.pages.yml`.
+A component only one brand needs goes in that brand's `components/` folder instead; see `src/brands/README.md`. A brand section component also needs a `schema.json` beside its `.jsx` and a block in that brand's `sections` in `.pages.yml`. A brand component that renders the page `<h1>` says `"x-page-heading": true` in its `schema.json` instead of going in `H1_SETS`.
 
 ## Before you finish
 

@@ -11,19 +11,28 @@ A page renders a list of sections inside the page shell. `Page.jsx` renders the 
 
 ## Rendering
 
-**Decision: pages are prerendered to HTML at build time, and ship no JavaScript.** `npm run build` builds every brand's site from the same code into `dist/<brand>/`, one `index.html` per page, so visitors, search engines and link previews get the full content from the HTML, and `#anchor` links work without JavaScript.
+**Decision: pages are prerendered to HTML at build time, and ship no JavaScript except the islands of the components they render.** `npm run build` builds every brand's site from the same code into `dist/<brand>/`, one `index.html` per page, so visitors, search engines and link previews get the full content from the HTML, and `#anchor` links work without JavaScript.
 
 How it works: `scripts/build.mjs` runs a Vite client build for the CSS and the HTML template, then a Vite server build of `src/entry-server.jsx`, which renders each page in `src/site.js` with React's `prerender` from `react-dom/static`. The script writes each page into the template with its head tags, and removes the script tag. From the page and the brand's `content/site.json` it sets `<html lang>`, the title ("Page · Brand", or the brand's name alone on the home page), the description, the canonical link, Open Graph and Twitter card tags, `robots` `noindex` for pages that ask for it, and `Organization` structured data on the home page. It also writes `404.html` (the `notFound` page in `src/site.js`, with the shell), `sitemap.xml` with every indexable page's full address, and `robots.txt`. `tests/seo/head.spec.js` checks all of it on every brand. A console error while rendering, such as an unknown section type, fails the build.
 
 `npm run dev` still renders in the browser, through `src/main.jsx` and `src/App.jsx`, so edits show at once.
 
-No page has interactive parts yet, so no page ships JavaScript, and a test checks it. When a component needs the browser, such as a menu, give the pages that use it a small client entry that hydrates only that component, and keep every other page free of JavaScript.
-
 Write components so they can prerender:
 
 - Render the same output from the same props. Do not read `window`, `document`, `localStorage` or the current time while rendering. Use `useEffect` for anything that needs the browser.
 - Make ids with `useId()`, not counters or random values, so server and browser agree.
-- Keep interactivity in small components, so pages without it need no JavaScript.
+- Keep interactivity in small components with an island, so pages without them need no JavaScript.
+
+## Islands
+
+A component that needs JavaScript in the browser, such as icons visitors can drag, gets an island: an `island.js` in its folder, next to its `.jsx`. Sets, core components and brand components can each have one. Use an island only when the interaction cannot work without it; a menu that a native popover or `<details>` can open needs none.
+
+- The component renders `data-island="<folder name>"` on the element the island works on, usually its root.
+- `island.js` default-exports a function that takes that element, such as `export default function start(element) { … }`. It is plain browser code, not React, and may import packages.
+- The page's prerendered HTML must work without it: the island adds behavior, and the content is already there. It respects `prefers-reduced-motion`.
+- Decoration an island moves, such as falling icons, goes in an element with `aria-hidden="true"`. The reflow tests let hidden decoration overlap and clip, since it holds no content.
+
+`vite.config.js` makes each `island.js` its own entry. `scripts/build.mjs` looks for `data-island` in each rendered page and adds a small module script that imports the island and starts it on every marked element, so only the pages that render the component load it. Every other JS file is deleted. `npm run dev` starts islands the same way, from `src/App.jsx`. `tests/a11y/data.spec.js` checks that each page has one script per island it renders and no other.
 
 ## Adding a page
 

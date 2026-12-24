@@ -1,6 +1,8 @@
 // What search engines and link previews read from each brand's built site: titles, descriptions,
 // canonical and Open Graph tags, the sitemap, robots.txt, the 404 page and structured data. The
 // values come from the brand's content/site.json and content pages, so every brand is checked against its own.
+import { existsSync } from "node:fs";
+import path from "node:path";
 import { test, expect } from "@playwright/test";
 import { brandDir, brandOf, contentFiles, pathOf, readContent, siteOf } from "../a11y/support.js";
 
@@ -49,6 +51,26 @@ test("the favicon exists", async ({ page, request }) => {
   await page.goto("/");
   const icon = /** @type {string} */ (await attr(page, 'link[rel="icon"]', "href"));
   expect(await isImage(request, icon), `add ${icon} to ${brandDir(brandOf())}/public/`).toBe(true);
+});
+
+test("the web manifest is linked when the brand has one, and names the site and real icons", async ({
+  page,
+  request,
+}) => {
+  const site = await siteOf(brandOf());
+  const shipsOne = existsSync(path.join(brandDir(brandOf()), "public/site.webmanifest"));
+  await page.goto("/");
+  const href = await attr(page, 'link[rel="manifest"]', "href");
+  expect(href, shipsOne ? "link public/site.webmanifest" : "no manifest, so no link").toBe(
+    shipsOne ? "/site.webmanifest" : null,
+  );
+  if (!href) return;
+  const manifest = await (await request.get(href)).json();
+  expect.soft(manifest.name, "the manifest names the site").toBe(site.name);
+  expect.soft(manifest.icons?.length, "the manifest lists its icons").toBeGreaterThan(0);
+  for (const { src } of manifest.icons ?? []) {
+    expect.soft(await isImage(request, src), `${src} in the manifest must be an image`).toBe(true);
+  }
 });
 
 test("the sitemap lists every indexable page by its full address, and robots.txt points to it", async ({ request }) => {

@@ -148,7 +148,7 @@ Automated tests can't judge everything, so still check new work with a screen re
 
 **The page shell** in `src/pages/Page.jsx` is the same on every page: the skip link, then `<header>`, `<main id="main">` and `<footer>`. Each brand fills the header and footer with its own components and links, as [src/brands/README.md](src/brands/README.md#header-and-footer) describes.
 
-**Pages** are prerendered to static HTML at build time, for each brand, and ship no JavaScript; see [src/pages/README.md](src/pages/README.md#rendering), which also lists the rules that keep components prerenderable.
+**Pages** are prerendered to static HTML at build time, for each brand, and ship no JavaScript except the islands of the interactive components they render; see [src/pages/README.md](src/pages/README.md#rendering), which also lists the rules that keep components prerenderable.
 
 **Pages** render a list of sections from data. Each section has a `type`, an optional `id` (its anchor, like `#cards`, made from its heading when missing; see `src/pages/anchors.js`) and its content. `src/sets/index.js` maps the `type` to a set, so adding a section type means adding a set and one line there. The data can come from a CMS later.
 

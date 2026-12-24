@@ -40,7 +40,9 @@ test.describe("names and roles", () => {
       const state = await image.evaluate(async (img) => {
         // WebKit aborts decode() when it switches srcset candidates midway; the retry waits for the new one
         await img.decode().catch(() => img.decode());
-        const { width, height } = img.getBoundingClientRect();
+        // The laid-out size, without transforms, so an image that is only rotated does not count as stretched
+        const style = getComputedStyle(img);
+        const [width, height] = [parseFloat(style.width), parseFloat(style.height)];
         return {
           name: window.a11y.describe(img),
           attrs: Number(img.getAttribute("width")) > 0 && Number(img.getAttribute("height")) > 0,
@@ -107,6 +109,8 @@ test.describe("reduced motion (WCAG 2.3.3, best practice)", () => {
 test.describe("resizing and reflow", () => {
   // Content that spills out of its box, boxes in a set that overlap, and a page that scrolls sideways.
   // These are the usual ways text resizing (1.4.4), text spacing (1.4.12) and reflow (1.4.10) fail.
+  // Decoration hidden with aria-hidden="true", such as a layer of icons over a hero, holds no content
+  // to lose, so it may clip and overlap.
   const overflow = (page) =>
     page.evaluate(() => {
       const found = [];
@@ -115,7 +119,7 @@ test.describe("resizing and reflow", () => {
         found.push(`page scrolls sideways: ${scrollWidth}px wide in a ${innerWidth}px window`);
       for (const el of document.body.querySelectorAll("*")) {
         const s = getComputedStyle(el);
-        if (s.display === "inline" || s.display === "contents") continue;
+        if (s.display === "inline" || s.display === "contents" || el.closest('[aria-hidden="true"]')) continue;
         // Visible overflow still pushes into the next box, so every box counts, not only clipping ones.
         // Glyphs of a tall font can poke a few pixels out of a tight line height without hiding
         // anything, so vertical spill counts only beyond 15% of the font size.
@@ -128,7 +132,11 @@ test.describe("resizing and reflow", () => {
         }
       }
       const boxes = (parent) =>
-        [...parent.children].filter((el) => !["inline", "contents", "none"].includes(getComputedStyle(el).display));
+        [...parent.children].filter(
+          (el) =>
+            !["inline", "contents", "none"].includes(getComputedStyle(el).display) &&
+            !el.closest('[aria-hidden="true"]'),
+        );
       for (const set of document.querySelectorAll("[data-set]")) {
         for (const parent of [set, ...set.querySelectorAll("*")]) {
           const rects = boxes(parent).map((el) => [el, el.getBoundingClientRect()]);

@@ -27,6 +27,17 @@ const fileOf = (path) => (path.split("/").at(-1) ?? "").replace(/\.(jsx?|json)$/
 /** @param {string} name */
 const pascal = (name) => name.replace(/(?:^|-)([a-z])/g, (_, c) => c.toUpperCase());
 
+/**
+ * Islands by folder name, loaded on demand: `npm run dev` starts them in the browser, and the build
+ * adds each to the pages that render it (vite.config.js).
+ * @type {Record<string, () => Promise<{ default: (element: HTMLElement) => void }>>}
+ */
+export const islands = Object.fromEntries(
+  Object.entries(
+    import.meta.glob(["./sets/*/island.js", "./components/*/island.js", "@brand/components/*/island.js"]),
+  ).map(([path, load]) => [folderOf(path), /** @type {any} */ (load)]),
+);
+
 // A brand component folder renders the section type named after it, from <Name>.jsx. Other files
 // in the folder are pieces it uses.
 /** @type {Record<string, import("react").ComponentType<any>>} */

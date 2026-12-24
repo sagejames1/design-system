@@ -1,0 +1,8 @@
+{
+  "name": "Acme",
+  "short_name": "Acme",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }],
+  "theme_color": "#042f2e",
+  "background_color": "#fffdf8",
+  "display": "browser"
+}

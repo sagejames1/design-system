@@ -6,7 +6,7 @@
 //
 // A section's type must be a core set or one of the brand's components, and a brand component
 // describes its section in schema.json next to its .jsx. A page has exactly one h1, so its first
-// section, and only that one, is an intro or a hero. Ids an editor or developer set are unique on a
+// section, and only that one, is an intro, a hero or a brand component marked "x-page-heading". Ids an editor or developer set are unique on a
 // page; a section without one gets its anchor from its heading. A button is either filled in or empty.
 
 import { existsSync, globSync, readFileSync } from "node:fs";
@@ -18,7 +18,7 @@ process.chdir(coreDir);
 const schema = JSON.parse(readFileSync("src/data/content.schema.json", "utf8"));
 // Every core set, by folder; each needs its $defs/section-<type> in the schema
 const core = globSync("src/sets/*/").map((dir) => dir.replace(/\/$/, "").split("/").at(-1));
-// The sets that render the page's h1
+// The sets that render the page's h1. A brand component that does says "x-page-heading": true in its schema.json.
 const H1_SETS = ["intro", "hero"];
 const read = (file) => JSON.parse(readFileSync(file, "utf8"));
 const problems = [];
@@ -38,6 +38,7 @@ function halfButtons(value, where) {
 
 const ajv = new Ajv({ allErrors: true });
 ajv.addSchema(schema);
+ajv.addKeyword({ keyword: "x-page-heading", schemaType: "boolean" });
 const report = (file, errors) => {
   for (const e of errors ?? []) {
     const field = e.params?.additionalProperty ? `: ${e.params.additionalProperty}` : "";
@@ -48,6 +49,7 @@ const report = (file, errors) => {
 // Brands and their components are found by folder, as the build finds them
 for (const brand of brandNames) {
   const brandDir = `${dirOf(brand)}/`;
+  const h1Types = [...H1_SETS];
   const local = globSync(`${brandDir}components/*/*.jsx`).map((file) => file.split("/").at(-2));
   const sectionSchemas = Object.fromEntries([
     ...core.map((type) => {
@@ -61,7 +63,9 @@ for (const brand of brandNames) {
         problems.push(`${file}: missing. Describe the ${type} section's fields, so its content can be checked.`);
         return [type, null];
       }
-      return [type, ajv.compile(read(file))];
+      const sectionSchema = read(file);
+      if (sectionSchema["x-page-heading"]) h1Types.push(type);
+      return [type, ajv.compile(sectionSchema)];
     }),
   ]);
 
@@ -101,8 +105,10 @@ for (const brand of brandNames) {
         ids.add(section.id);
       }
       halfButtons(section, where);
-      if (H1_SETS.includes(section?.type) !== (i === 0)) {
-        problems.push(`${where}: a page has one h1, so its first section, and only that, is an intro or a hero`);
+      if (h1Types.includes(section?.type) !== (i === 0)) {
+        problems.push(
+          `${where}: a page has one h1, so its first section, and only that, is one of ${h1Types.join(", ")}`,
+        );
       }
     });
   }

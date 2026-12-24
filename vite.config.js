@@ -1,4 +1,5 @@
-import { existsSync } from "node:fs";
+import { existsSync, globSync } from "node:fs";
+import path from "node:path";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { brandDir, coreDir, externalDir, outDir } from "./scripts/brands.mjs";
@@ -11,6 +12,16 @@ const dir = `${brandDir(brand)}/`;
 if (!existsSync(`${dir}theme.css`)) {
   throw new Error(`The brand folder ${dir} has no theme.css`);
 }
+
+// Islands: the island.js of a set, a core component or a brand component, which makes it interactive
+// in the browser. Each one is its own entry, named after its folder, so scripts/build.mjs can add it
+// to the pages that render that component and to no others.
+const islands = Object.fromEntries(
+  [
+    ...globSync("src/{sets,components}/*/island.js", { cwd: coreDir }).map((file) => path.join(coreDir, file)),
+    ...globSync("components/*/island.js", { cwd: dir }).map((file) => path.join(dir, file)),
+  ].map((file) => [`island-${path.basename(path.dirname(file))}`, file]),
+);
 
 export default defineConfig({
   // The design system's folder, so the build works when it is run from a brand's own repository
@@ -28,6 +39,9 @@ export default defineConfig({
     // Each brand builds to its own folder, so brands can be built and previewed side by side
     outDir: outDir(brand),
     emptyOutDir: true,
+    rolldownOptions: { input: { index: path.join(coreDir, "index.html"), ...islands } },
+    // .vite/manifest.json tells scripts/build.mjs which files each island needs
+    manifest: true,
     // Browsers with native light-dark(). For older targets the build rewrites light-dark() into a
     // fallback that resolves on :root, so data-color-scheme regions would keep the page's colors.
     target: ["chrome123", "edge123", "firefox120", "safari17.5"],

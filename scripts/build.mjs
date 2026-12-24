@@ -1,4 +1,5 @@
-// Builds each brand's site as static HTML, one file per page, with no client JavaScript.
+// Builds each brand's site as static HTML, one file per page. Pages ship no JavaScript, except the
+// islands of the components they render (see src/pages/README.md#islands).
 //
 //   npm run build                    every brand in src/brands, into dist/<brand>/
 //   BRAND=acme npm run build         one brand
@@ -6,11 +7,12 @@
 //
 // A client build makes the CSS and the HTML template, a server build of src/entry-server.jsx
 // renders the pages with React's prerender, and this script writes each page into the template with
-// its head tags (title, description, canonical, Open Graph, structured data on the home page). It also
+// its head tags (title, description, canonical, Open Graph, structured data on the home page, and a link
+// to the brand's public/site.webmanifest when it has one). It also
 // writes 404.html, sitemap.xml and robots.txt from the brand's content/site.json.
 // Any console error while rendering, such as an unknown section type, fails the build.
 
-import { globSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, globSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { relative } from "node:path";
 import { pathToFileURL } from "node:url";
 import { build } from "vite";
@@ -61,12 +63,44 @@ for (const brand of brands) {
   await build({ logLevel: "warn" });
   await build({ logLevel: "warn", build: { ssr: "src/entry-server.jsx", outDir: ssrDir, emptyOutDir: true } });
 
-  // The template keeps the CSS and drops the script: pages have no interactive parts yet
+  // The template keeps the CSS and drops the app's script, which only npm run dev uses.
+  // A brand's public/site.webmanifest, copied into outDir, lets visitors install the site to a home screen
+  const webManifest = existsSync(`${outDir}/site.webmanifest`);
   const template = readFileSync(`${outDir}/index.html`, "utf8")
     .replace(/\s*<script type="module"[^>]*><\/script>/g, "")
-    .replace(/\s*<link rel="modulepreload"[^>]*>/g, "");
+    .replace(/\s*<link rel="modulepreload"[^>]*>/g, "")
+    .replace(
+      /(<link rel="icon"[^>]*>)/,
+      webManifest ? '$1\n    <link rel="manifest" href="/site.webmanifest" />' : "$1",
+    );
   rmSync(`${outDir}/index.html`);
-  for (const file of globSync(`${outDir}/assets/*.js`)) rmSync(file);
+
+  // Each island's entry file by its folder name, and the JS files islands load; the rest is deleted
+  const manifest = JSON.parse(readFileSync(`${outDir}/.vite/manifest.json`, "utf8"));
+  const islands = {};
+  const keep = new Set();
+  const need = (key) => {
+    if (keep.has(manifest[key].file)) return;
+    keep.add(manifest[key].file);
+    for (const imported of manifest[key].imports ?? []) need(imported);
+  };
+  for (const [key, chunk] of Object.entries(manifest)) {
+    if (!chunk.isEntry || !chunk.name?.startsWith("island-")) continue;
+    islands[chunk.name.slice("island-".length)] = `/${chunk.file}`;
+    need(key);
+  }
+  rmSync(`${outDir}/.vite`, { recursive: true });
+  for (const file of globSync("assets/*.js", { cwd: outDir })) if (!keep.has(file)) rmSync(`${outDir}/${file}`);
+  // A small module per island on the page, which starts it on each element marked data-island="<name>"
+  const islandScripts = (body) =>
+    [...new Set([...body.matchAll(/ data-island="([^"]+)"/g)].map(([, name]) => name))]
+      .map((name) => {
+        if (!islands[name]) return console.error(`data-island="${name}" has no ${name}/island.js`);
+        const run = `import start from "${islands[name]}";\nfor (const element of document.querySelectorAll('[data-island="${name}"]')) start(element);`;
+        return `<script type="module">\n${run}\n</script>`;
+      })
+      .filter(Boolean)
+      .join("\n    ");
 
   const { notFound, pages, render, site } = await import(`${pathToFileURL(`${ssrDir}/entry-server.js`)}?${Date.now()}`);
   const errors = [];
@@ -76,11 +110,14 @@ for (const brand of brands) {
   const write = async (path, page, file) => {
     // The home page is titled by its own title; other pages add the site's name, such as "Pricing · Acme"
     const title = page.title === site.name ? page.title : `${page.title} · ${site.name}`;
+    const body = await render(path ?? "/404.html", page);
+    const scripts = islandScripts(body);
     const html = template
       .replace('<html lang="en">', `<html lang="${escape(site.locale)}">`)
       .replace("<title>Design system</title>", `<title>${escape(title)}</title>`)
       .replace('<meta name="description" content="" />', headTags(site, path, page))
-      .replace('<div id="root"></div>', `<div id="root">${await render(path ?? "/404.html", page)}</div>`);
+      .replace('<div id="root"></div>', `<div id="root">${body}</div>`)
+      .replace("</body>", scripts ? `  ${scripts}\n  </body>` : "</body>");
     writeFileSync(`${outDir}${file}`, html);
   };
   for (const [path, page] of Object.entries(pages)) {

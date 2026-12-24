@@ -28,7 +28,7 @@ A brand may:
 - set any public token in `theme.css`, including component tokens on their component, such as `[data-card] { --sj-card-radius: 0; }`
 - write its own pages in `content/`
 - design its own header and footer in `header/` and `footer/`, with their links in `content/site.json`
-- add components only it needs in `components/`, built from public tokens and core pieces in `src/components/`
+- add components only it needs in `components/`, built from public tokens and core pieces in `src/components/`, with an island (`island.js`) when one needs JavaScript in the browser
 
 A brand may not:
 

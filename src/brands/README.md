@@ -5,7 +5,7 @@ A brand is one folder. It changes values, not shared code, and it can add code o
 ```text
 src/brands/<name>/
   theme.css            values for the --sj-* tokens that differ from src/css/base/tokens.css
-  public/              files copied to the site as they are: favicon.svg and og-image.png
+  public/              files copied to the site as they are: favicon.svg, og-image.png, optional site.webmanifest
   header/Header.jsx    what goes inside the page's <header>, with header.css beside it
   footer/Footer.jsx    what goes inside the page's <footer>, with footer.css beside it
   content/             the brand's pages and settings, as JSON that editors change in Pages CMS
@@ -26,7 +26,7 @@ The build, the showcase page and the tests find all of this by folder name, so n
 1. Copy `src/brands/default` to `src/brands/<name>`.
 2. In `theme.css`, set the `--sj-*` variables that differ.
 3. Write its pages in `content/` as JSON, in the shape in [../data/README.md](../data/README.md), and run `npm run validate`.
-4. Set its name, address, language and links in `content/site.json`, replace `public/favicon.svg` and `public/og-image.png` (1200 by 630 pixels, used when a page is shared), and design its header and footer in `header/` and `footer/`. The copies from `default` are a plain starting point.
+4. Set its name, address, language and links in `content/site.json`, replace `public/favicon.svg` and `public/og-image.png` (1200 by 630 pixels, used when a page is shared), optionally add `public/site.webmanifest` so visitors can add the site to a home screen (the build links it when it exists), and design its header and footer in `header/` and `footer/`. The copies from `default` are a plain starting point.
 5. Add the brand to `.pages.yml`, copying another brand's group and media library, so editors can manage it.
 6. Run it with `BRAND=<name> npm run dev`. The tests pick up every brand folder by themselves.
 
@@ -54,12 +54,14 @@ Every page has the same shell, from `src/pages/Page.jsx`: a skip link, then `<he
 
 ## Brand components
 
-A brand component is a section only this brand needs, such as a booking widget. No brand has one yet: Acme's `stats` became the core `stats` set once it proved useful to every brand. It follows the rules for sets in [../sets/README.md](../sets/README.md): a `<section aria-labelledby={id} data-set="<name>">` with a `.content-width` inside, CSS in `@layer components`, and its props typed with JSDoc. Its folder name must not be a core set's name; the build stops if it is.
+A brand component is a section only this brand needs, such as a booking widget. No brand in this repository has one: Acme's `stats` became the core `stats` set once it proved useful to every brand. It follows the rules for sets in [../sets/README.md](../sets/README.md): a `<section aria-labelledby={id} data-set="<name>">` with a `.content-width` inside, CSS in `@layer components`, and its props typed with JSDoc. Its folder name must not be a core set's name; the build stops if it is.
 
 - Use only the public `--sj-*` tokens and core pieces from `src/components/`. Never import other core files or another brand's files. ESLint stops such imports, and a test fails on an unknown `--sj-*` name or a raw color in any brand file.
 - Put the pieces it needs in its own folder.
 - `example.js` exports an array of sections, so the showcase, the accessibility tests and the screenshot tests cover it.
 - `schema.json` describes its section's fields as JSON Schema, so `npm run validate` can check the brand's content. Add a matching block to the brand's `sections` in `.pages.yml`, so editors can add it.
+- A component that renders the page's `h1`, such as a hero of the brand's own, says `"x-page-heading": true` in its `schema.json`, so `npm run validate` lets it be a page's first section.
+- A component that needs JavaScript in the browser gets an `island.js` and a `data-island` attribute; [the pages README](../pages/README.md#islands) explains them. Packages it imports go in the brand's own `package.json`.
 - When a second brand needs it, move it to shared code rather than copying it.
 
 ## Variables a brand can set
