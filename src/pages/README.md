@@ -25,7 +25,7 @@ Write components so they can prerender:
 
 ## Islands
 
-A component that needs JavaScript in the browser, such as icons visitors can drag, gets an island: an `island.js` in its folder, next to its `.jsx`. Sets, core components and brand components can each have one. Use an island only when the interaction cannot work without it; a menu that a native popover or `<details>` can open needs none.
+A component that needs JavaScript in the browser, such as icons visitors can drag, gets an island: an `island.js` in its folder, next to its `.jsx`. Sets, core components and brand components can each have one, and so can a brand's `header/` and `footer/`, whose island is named `header` or `footer`. Use an island only when the interaction cannot work without it; a menu that a native popover or `<details>` can open needs none.
 
 - The component renders `data-island="<folder name>"` on the element the island works on, usually its root.
 - `island.js` default-exports a function that takes that element, such as `export default function start(element) { … }`. It is plain browser code, not React, and may import packages.

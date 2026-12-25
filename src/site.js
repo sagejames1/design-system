@@ -34,7 +34,12 @@ const pascal = (name) => name.replace(/(?:^|-)([a-z])/g, (_, c) => c.toUpperCase
  */
 export const islands = Object.fromEntries(
   Object.entries(
-    import.meta.glob(["./sets/*/island.js", "./components/*/island.js", "@brand/components/*/island.js"]),
+    import.meta.glob([
+      "./sets/*/island.js",
+      "./components/*/island.js",
+      "@brand/components/*/island.js",
+      "@brand/{header,footer}/island.js",
+    ]),
   ).map(([path, load]) => [folderOf(path), /** @type {any} */ (load)]),
 );
 

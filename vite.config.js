@@ -13,13 +13,13 @@ if (!existsSync(`${dir}theme.css`)) {
   throw new Error(`The brand folder ${dir} has no theme.css`);
 }
 
-// Islands: the island.js of a set, a core component or a brand component, which makes it interactive
-// in the browser. Each one is its own entry, named after its folder, so scripts/build.mjs can add it
-// to the pages that render that component and to no others.
+// Islands: the island.js of a set, a core component, a brand component or the brand's header or footer,
+// which makes it interactive in the browser. Each one is its own entry, named after its folder, so
+// scripts/build.mjs can add it to the pages that render that component and to no others.
 const islands = Object.fromEntries(
   [
     ...globSync("src/{sets,components}/*/island.js", { cwd: coreDir }).map((file) => path.join(coreDir, file)),
-    ...globSync("components/*/island.js", { cwd: dir }).map((file) => path.join(dir, file)),
+    ...globSync("{components/*,header,footer}/island.js", { cwd: dir }).map((file) => path.join(dir, file)),
   ].map((file) => [`island-${path.basename(path.dirname(file))}`, file]),
 );
 
