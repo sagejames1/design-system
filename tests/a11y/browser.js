@@ -90,10 +90,20 @@ window.a11y = (() => {
   const FOCUSABLE =
     'a[href], area[href], button, input, select, textarea, summary, iframe, [contenteditable=""], [contenteditable="true"], [tabindex]';
 
+  // A named group of radio buttons is one Tab stop, its checked button or else its first; arrow keys move inside it
+  function radioStop(el) {
+    if (el.type !== "radio" || !el.name) return true;
+    const group = [...document.querySelectorAll(`input[type="radio"]`)].filter(
+      (other) => other.name === el.name && other.form === el.form && !other.disabled,
+    );
+    return el === (group.find((other) => other.checked) ?? group[0]);
+  }
+
   // Elements a keyboard user should reach with Tab, in DOM order, each tagged with an index
   function tabStops() {
     return [...document.querySelectorAll(FOCUSABLE)]
       .filter((el) => el.tabIndex >= 0 && !el.disabled && el.checkVisibility({ visibilityProperty: true }))
+      .filter(radioStop)
       .map((el, i) => {
         el.dataset.a11yStop = i;
         return { index: i, element: describe(el), tabIndex: el.getAttribute("tabindex") };

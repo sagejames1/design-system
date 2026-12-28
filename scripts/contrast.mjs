@@ -6,7 +6,10 @@
 //   sj contrast                                    in a brand's own repository: that brand
 //
 // Reads the --sj-color-* declarations, with the brand's after the defaults, the same order the
-// browser applies them. Understands hex colors, var() aliases and light-dark(light, dark).
+// browser applies them. Understands hex colors, var() aliases and light-dark(light, dark). It reads
+// :root blocks, and each [data-theme="<name>"] block in a brand's file as an extra theme, checked on
+// its own on top of the brand's :root colors (src/brands/README.md#themes). Tokens set on one
+// element are left to the browser tests, which check the rendered text.
 // Exits with 1 if any pair fails or a color can't be read.
 
 import { readFileSync } from "node:fs";
@@ -16,12 +19,21 @@ import { REGIONS, apcaLc, contrastRatio, hex, tokenPairs } from "./contrast-rule
 
 const TOKENS = path.join(coreDir, "src/css/base/tokens.css");
 
-// Every --sj-color-* declaration in a stylesheet
-function readColors(path) {
-  const css = readFileSync(path, "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
-  return Object.fromEntries(
+// Every --sj-color-* declaration in some CSS
+const colorsIn = (css) =>
+  Object.fromEntries(
     [...css.matchAll(/--sj-color-([a-z-]+)\s*:\s*([^;]+);/g)].map(([, name, value]) => [name, value.trim()]),
   );
+
+// A stylesheet's page colors: "" for its :root blocks, then each theme's [data-theme] block by its
+// name. A color token set on one element, such as a logo's own colors, is not a page color
+function readColors(path) {
+  const css = readFileSync(path, "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+  const colors = { "": {} };
+  for (const [, body] of css.matchAll(/:root\s*\{([^{}]*)\}/g)) Object.assign(colors[""], colorsIn(body));
+  for (const [, name, body] of css.matchAll(/(?::root)?\[data-theme="([a-z0-9-]+)"\]\s*\{([^{}]*)\}/g))
+    colors[name] = { ...colors[name], ...colorsIn(body) };
+  return colors;
 }
 
 // Split "a, b" at its top-level comma
@@ -53,16 +65,26 @@ function resolve(value, scheme, colors, seen = []) {
   return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
 }
 
-// Checks one stylesheet on top of the defaults and returns the number of failures
+// Checks one stylesheet, and each of its themes, on top of the defaults and returns the number of failures
 function check(brandPath) {
-  const colors = { ...readColors(TOKENS), ...(brandPath ? readColors(brandPath) : {}) };
+  const defaults = readColors(TOKENS)[""];
+  const { "": brand, ...themes } = brandPath ? readColors(brandPath) : { "": {} };
+  return Object.entries({ "": {}, ...themes }).reduce(
+    (sum, [theme, own]) =>
+      sum + checkColors({ ...defaults, ...brand, ...own }, `${brandPath ?? ""}${theme ? `, theme ${theme}` : ""}`),
+    0,
+  );
+}
+
+// Checks one set of colors, labeled with where they come from, and returns the number of failures
+function checkColors(colors, source) {
   let failures = 0;
   for (const scheme of ["light", "dark"]) {
     for (const region of REGIONS) {
       // A band always uses the dark theme, so checking it once is enough
       if (region.scheme === "inverse" && scheme === "light") continue;
       const label = region.scheme === "inverse" ? region.label : scheme;
-      console.log(`\n${label}${brandPath ? ` (with ${brandPath})` : ""}`);
+      console.log(`\n${label}${source ? ` (with ${source})` : ""}`);
       for (const { fg, bg, role, ratio: minRatio, lc: minLc } of tokenPairs(Object.keys(colors), region)) {
         const pair = `${fg} on ${bg}`.padEnd(30);
         const [a, b] = [fg, bg].map((name) => resolve(colors[name], scheme, colors));

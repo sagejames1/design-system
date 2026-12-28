@@ -34,6 +34,8 @@ A component that needs JavaScript in the browser, such as icons visitors can dra
 
 `vite.config.js` makes each `island.js` its own entry. `scripts/build.mjs` looks for `data-island` in each rendered page and adds a small module script that imports the island and starts it on every marked element, so only the pages that render the component load it. Every other JS file is deleted. `npm run dev` starts islands the same way, from `src/App.jsx`. `tests/a11y/data.spec.js` checks that each page has one script per island it renders and no other.
 
+The one script outside islands restores a brand's extra theme: when the brand's `theme.css` has a `[data-theme]` block, `vite.config.js` puts a small inline script first in `<head>`, which sets the theme saved in `localStorage` on `<html>` before the page draws. [The brands README](../brands/README.md#themes) explains themes.
+
 ## Adding a page
 
 Add a file to the brand's `content/` folder, such as `src/brands/acme/content/about.json` for `/about/`, in the shape in [../data/README.md](../data/README.md), or create it in Pages CMS. Nothing else changes. `npm run validate` checks it.

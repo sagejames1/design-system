@@ -3,7 +3,7 @@ import { fileURLToPath } from "node:url";
 import AxeBuilder from "@axe-core/playwright";
 import { test } from "@playwright/test";
 import { sections as coreShowcase } from "../../src/data/showcase.js";
-import { brandDir, brandNames } from "../../scripts/brands.mjs";
+import { brandDir, brandNames, themeNames } from "../../scripts/brands.mjs";
 
 const src = fileURLToPath(new URL("../../src/", import.meta.url));
 const folders = (dir) =>
@@ -19,7 +19,7 @@ export const componentNames = folders("components");
 export const brandOf = () => test.info().project.metadata.brand;
 
 // A brand's folder (scripts/brands.mjs), and its local components, which render sections like sets
-export { brandDir, brandNames };
+export { brandDir, brandNames, themeNames };
 export const brandComponentNames = (brand) => {
   const dir = `${brandDir(brand)}/components`;
   return existsSync(dir)

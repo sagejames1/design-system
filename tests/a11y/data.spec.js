@@ -1,6 +1,6 @@
 // The showcase renders all of its data: no section or text run is dropped, and nothing logs an error.
 import { test, expect } from "@playwright/test";
-import { brandOf, contentPaths, openShowcase, showcaseSections } from "./support.js";
+import { brandOf, contentPaths, openShowcase, showcaseSections, themeNames } from "./support.js";
 
 test("every showcase section renders, without console errors", async ({ page }) => {
   const errors = [];
@@ -16,9 +16,10 @@ test("every showcase section renders, without console errors", async ({ page }) 
 test("pages ship JavaScript only for the islands they render", async ({ page }) => {
   for (const path of ["/showcase/", ...contentPaths(brandOf())]) {
     await page.goto(path);
-    // Structured data is a script element, but data, not code. Every other script starts one island.
+    // Structured data is a script element, but data, not code. The theme script is checked below.
+    // Every other script starts one island.
     const scripts = await page
-      .locator('script:not([type="application/ld+json"])')
+      .locator('script:not([type="application/ld+json"], [data-theme-script])')
       .evaluateAll((list) => list.map((script) => script.outerHTML));
     const islands = await page
       .locator("[data-island]")
@@ -34,5 +35,28 @@ test("pages ship JavaScript only for the islands they render", async ({ page }) 
         )
         .toHaveLength(1);
     }
+  }
+});
+
+test("a brand with themes restores the visitor's theme before the page draws", async ({ page }) => {
+  const themes = themeNames(brandOf());
+  for (const path of ["/showcase/", ...contentPaths(brandOf())]) {
+    await page.goto(path);
+    // Inline and first in <head>, so it runs before any stylesheet or content
+    const scripts = await page
+      .locator("script[data-theme-script]")
+      .evaluateAll((list) =>
+        list.map((script) => ({ first: script === document.head.firstElementChild, inline: !script.src })),
+      );
+    expect(scripts, `${path}: ${themes.length ? "one theme script, first in <head>" : "no theme script"}`).toEqual(
+      themes.length ? [{ first: true, inline: true }] : [],
+    );
+  }
+  for (const theme of [...themes, "not-a-theme"]) {
+    await page.evaluate((value) => localStorage.setItem("sj-theme", value), theme);
+    await page.goto("/");
+    expect(await page.evaluate(() => document.documentElement.dataset.theme ?? null)).toBe(
+      themes.includes(theme) ? theme : null,
+    );
   }
 });

@@ -74,6 +74,23 @@ A brand component is a section only this brand needs, such as a booking widget. 
 - **Components:** `--sj-card-padding` and `--sj-card-radius`. Set these on the component, not `:root`: `[data-card] { --sj-card-radius: 0; }`
 - **Layout:** `--sj-radius`, `--sj-measure` (the longest line of prose, 65ch), plus the content widths below
 
+## Themes
+
+A brand can offer visitors extra themes beside its own look, such as a picker in its hero. Each theme is a block in `theme.css` that sets the variables it changes, on top of the brand's:
+
+```css
+[data-theme="paper"] {
+  --sj-color-primary: light-dark(#1d2a44, #ffb38a);
+  --sj-font-heading: "Fraunces", Georgia, serif;
+}
+```
+
+- The theme is on `<html data-theme="<name>">`; without the attribute the page has the brand's own look. Give each theme one plain `[data-theme="<name>"]` block for its variables, with its `@font-face` rules beside it: a browser downloads a font only once a theme uses it. Rules that variables cannot cover, such as another background image, go in their own blocks under that selector.
+- Save the visitor's choice in `localStorage` as `sj-theme`, and set or remove `data-theme` on `<html>` yourself, from the island of the component that holds the picker. Remove both to go back to the brand's look. Without JavaScript the picker cannot work, so render it `hidden` and let the island show it.
+- When `theme.css` has a theme, every page gets one small inline script, first in `<head>`, that puts the saved theme back on `<html>` before the page draws, so a new page never flashes the brand's look. It ignores names `theme.css` does not have.
+- `npm run contrast` checks each theme on its own, on top of the brand's colors, and `npm test` runs the accessibility tests in each theme too, as the projects `<theme>-light` and `<theme>-dark`.
+- Images and island code are the brand's: an island that shows themed images reads `data-theme` from `<html>`, and can watch it with a `MutationObserver` to follow a change on the same page.
+
 ## Rules
 
 - Change variables, not rules. Colors, fonts, sizes, spacing, radius and content widths are all variables. Only add a rule to `theme.css` when a variable cannot do the job.

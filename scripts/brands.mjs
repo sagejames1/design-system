@@ -5,7 +5,7 @@
 // A brand kept in its own repository sets BRAND_DIR to its folder, which the sj command does
 // (scripts/sj.mjs). It is then the only brand, and it builds to dist/ in its own folder.
 
-import { globSync } from "node:fs";
+import { globSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -24,6 +24,21 @@ export const brandNames = external
 
 /** @param {string} brand */
 export const brandDir = (brand) => external ?? path.join(coreDir, "src/brands", brand);
+
+/**
+ * The brand's extra themes: each [data-theme="<name>"] selector in its theme.css, in order. The page
+ * head restores the one a visitor picked, and the tests run in each (src/brands/README.md#themes).
+ * @param {string} brand
+ */
+export const themeNames = (brand) => [
+  ...new Set(
+    [
+      ...readFileSync(path.join(brandDir(brand), "theme.css"), "utf8")
+        .replace(/\/\*[\s\S]*?\*\//g, "")
+        .matchAll(/\[data-theme="([a-z0-9-]+)"\]/g),
+    ].map(([, name]) => name),
+  ),
+];
 
 /** @param {string} brand */
 export const outDir = (brand) => (external ? path.join(external, "dist") : path.join(coreDir, "dist", brand));

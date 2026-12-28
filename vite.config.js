@@ -2,7 +2,7 @@ import { existsSync, globSync } from "node:fs";
 import path from "node:path";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
-import { brandDir, coreDir, externalDir, outDir } from "./scripts/brands.mjs";
+import { brandDir, coreDir, externalDir, outDir, themeNames } from "./scripts/brands.mjs";
 import markdownImages from "./scripts/markdown-images.mjs";
 
 // The brand comes from the environment, such as `BRAND=acme npm run dev`, or is the outside folder
@@ -23,11 +23,30 @@ const islands = Object.fromEntries(
   ].map((file) => [`island-${path.basename(path.dirname(file))}`, file]),
 );
 
+// A brand with extra themes gets one inline script at the top of <head>, the only script a page runs
+// before it draws: it puts the theme the visitor picked, saved in localStorage as "sj-theme", on
+// <html data-theme>, so a new page never flashes the default theme. Other brands get no script.
+const themes = themeNames(brand);
+const restoreTheme = {
+  name: "restore-theme",
+  transformIndexHtml: () =>
+    themes.length
+      ? [
+          {
+            tag: "script",
+            attrs: { "data-theme-script": true },
+            children: `try{var t=localStorage.getItem("sj-theme");if(${JSON.stringify(themes)}.indexOf(t)>-1)document.documentElement.dataset.theme=t}catch(e){}`,
+            injectTo: "head-prepend",
+          },
+        ]
+      : [],
+};
+
 export default defineConfig({
   // The design system's folder, so the build works when it is run from a brand's own repository
   root: coreDir,
   // markdownImages gives each image in the brand's Markdown content its size, read from its file
-  plugins: [react(), markdownImages(dir)],
+  plugins: [react(), markdownImages(dir), restoreTheme],
   // Each brand has its own static files, such as its favicon and link-preview image
   publicDir: `${dir}public`,
   resolve: {

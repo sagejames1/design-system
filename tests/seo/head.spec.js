@@ -20,7 +20,10 @@ const isImage = async (request, path) => {
   return response.ok() && (response.headers()["content-type"] ?? "").startsWith("image/");
 };
 
-test.skip(() => test.info().project.name.startsWith("webkit"), "reads the built HTML, so the engine does not matter");
+test.skip(
+  () => test.info().project.name.startsWith("webkit") || !!test.info().project.metadata.theme,
+  "reads the built HTML, so the engine and theme do not matter",
+);
 
 test("every content page has its title, description, language, canonical and link preview", async ({
   page,
