@@ -82,7 +82,8 @@ for (const brand of brands) {
   const need = (key) => {
     if (keep.has(manifest[key].file)) return;
     keep.add(manifest[key].file);
-    for (const imported of manifest[key].imports ?? []) need(imported);
+    // dynamicImports too: an island may load a package only when it needs it, such as import("matter-js")
+    for (const imported of [...(manifest[key].imports ?? []), ...(manifest[key].dynamicImports ?? [])]) need(imported);
   };
   for (const [key, chunk] of Object.entries(manifest)) {
     if (!chunk.isEntry || !chunk.name?.startsWith("island-")) continue;
@@ -91,6 +92,15 @@ for (const brand of brands) {
   }
   rmSync(`${outDir}/.vite`, { recursive: true });
   for (const file of globSync("assets/*.js", { cwd: outDir })) if (!keep.has(file)) rmSync(`${outDir}/${file}`);
+  // Every JS file a kept file names, as ./name.js or assets/name.js, must still be there
+  for (const file of keep) {
+    for (const [, name] of readFileSync(`${outDir}/${file}`, "utf8").matchAll(
+      /["'`](?:\.\/|\/?assets\/)([\w.-]+\.js)["'`]/g,
+    )) {
+      if (!existsSync(`${outDir}/assets/${name}`))
+        throw new Error(`${brand}: ${file} loads assets/${name}, which the build deleted`);
+    }
+  }
   // A small module per island on the page, which starts it on each element marked data-island="<name>"
   const islandScripts = (body) =>
     [...new Set([...body.matchAll(/ data-island="([^"]+)"/g)].map(([, name]) => name))]
