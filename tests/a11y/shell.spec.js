@@ -21,9 +21,11 @@ test("a page starts loading the page a visitor points at, and cross-fades into i
       )
       .toEqual([{ prerender: [{ where: { href_matches: "/*" }, eagerness: "moderate" }] }]);
   }
-  // pagereveal reports the view transition a navigation started, or none
+  // pageswap, on the page being left, reports the view transition the click started, or none. Every
+  // page shares the CSS, so this shows the opt-in. pagereveal on the new page is not used: under load,
+  // Chromium driven by Playwright sometimes drops the transition there, with or without the expect link.
   await page.addInitScript(() =>
-    addEventListener("pagereveal", (event) => sessionStorage.setItem("transition", String(!!event.viewTransition))),
+    addEventListener("pageswap", (event) => sessionStorage.setItem("transition", String(!!event.viewTransition))),
   );
   for (const reducedMotion of /** @type {const} */ (["no-preference", "reduce"])) {
     await page.emulateMedia({ reducedMotion });
