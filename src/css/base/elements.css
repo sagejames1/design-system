@@ -15,6 +15,13 @@
     color-scheme: light dark;
   }
 
+  /* Pages cross-fade into each other, in browsers with cross-document view transitions */
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+      navigation: auto;
+    }
+  }
+
   /* Inherited colors were resolved in the parent's scheme, so a region repaints its own */
   [data-color-scheme] {
     color: var(--sj-color-text);

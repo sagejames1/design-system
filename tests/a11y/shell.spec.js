@@ -8,6 +8,36 @@ import { brandOf, contentPaths, openShowcase, siteOf } from "./support.js";
 
 const paths = () => ["/showcase/", ...contentPaths(brandOf())];
 
+test("a page starts loading the page a visitor points at, and cross-fades into it unless they reduce motion", async ({
+  page,
+}) => {
+  for (const path of paths()) {
+    await page.goto(path);
+    const rules = await page.locator('script[type="speculationrules"]').allTextContents();
+    expect
+      .soft(
+        rules.map((text) => JSON.parse(text)),
+        `${path}: prerender same-origin links on hover (index.html)`,
+      )
+      .toEqual([{ prerender: [{ where: { href_matches: "/*" }, eagerness: "moderate" }] }]);
+  }
+  // pagereveal reports the view transition a navigation started, or none
+  await page.addInitScript(() =>
+    addEventListener("pagereveal", (event) => sessionStorage.setItem("transition", String(!!event.viewTransition))),
+  );
+  for (const reducedMotion of /** @type {const} */ (["no-preference", "reduce"])) {
+    await page.emulateMedia({ reducedMotion });
+    await page.goto("/showcase/");
+    // The first link in the header or footer to another page of the site, such as its home page
+    const other = 'a[href^="/"]:not([href^="/showcase"], [href^="/#"]):visible';
+    await page.locator(`header ${other}, footer ${other}`).first().click();
+    await page.waitForURL((url) => url.pathname !== "/showcase/");
+    expect
+      .soft(await page.evaluate(() => sessionStorage.getItem("transition")), `with reduced motion: ${reducedMotion}`)
+      .toBe(String(reducedMotion === "no-preference"));
+  }
+});
+
 test("the skip link is the first stop, shows when focused and jumps to the main content", async ({ page }) => {
   await openShowcase(page, "/");
   await page.keyboard.press("Tab");

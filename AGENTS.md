@@ -4,6 +4,8 @@ A foundation design system for marketing sites: one shared codebase, and a folde
 
 Stack: React 19, Vite 8, and plain CSS (cascade layers, native nesting, container queries) driven by `--sj-*` variables. No Tailwind, no TypeScript and no router: pages are prerendered to static HTML, one site per brand. Accessibility tests run with Playwright and axe.
 
+Browser support: use Baseline Widely available features freely. Use a newer feature only with a fallback, or as an enhancement whose absence changes nothing else, such as speculation rules or view transitions. Popovers need a fallback for Firefox before 125, and anchor positioning one for Safari 18, put in `@supports`.
+
 ## Commands
 
 - `npm install`

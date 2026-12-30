@@ -26,6 +26,8 @@ const islands = Object.fromEntries(
 // A brand with extra themes gets one inline script at the top of <head>, the only script a page runs
 // before it draws: it puts the theme the visitor picked, saved in localStorage as "sj-theme", on
 // <html data-theme>, so a new page never flashes the default theme. Other brands get no script.
+// It runs again on pagereveal, before a page prerendered on hover is shown, since the visitor may
+// have picked another theme after it rendered.
 const themes = themeNames(brand);
 const restoreTheme = {
   name: "restore-theme",
@@ -35,7 +37,7 @@ const restoreTheme = {
           {
             tag: "script",
             attrs: { "data-theme-script": true },
-            children: `try{var t=localStorage.getItem("sj-theme");if(${JSON.stringify(themes)}.indexOf(t)>-1)document.documentElement.dataset.theme=t}catch(e){}`,
+            children: `(function(){function r(){try{var t=localStorage.getItem("sj-theme"),d=document.documentElement.dataset;if(${JSON.stringify(themes)}.indexOf(t)>-1)d.theme=t;else delete d.theme}catch(e){}}r();addEventListener("pagereveal",r)})()`,
             injectTo: "head-prepend",
           },
         ]

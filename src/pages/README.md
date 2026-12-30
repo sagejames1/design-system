@@ -17,6 +17,8 @@ How it works: `scripts/build.mjs` runs a Vite client build for the CSS and the H
 
 `npm run dev` still renders in the browser, through `src/main.jsx` and `src/App.jsx`, so edits show at once.
 
+Moving between pages: `index.html` has speculation rules that prerender a same-origin link once the visitor points at it for a moment (Chrome and Edge), so the next page opens at once, and `base/elements.css` turns on cross-document view transitions, so pages cross-fade unless the visitor asks for reduced motion (Chrome, Edge and Safari). A `<link rel="expect">` holds the first paint until `<main>` is parsed, so the fade never ends on a blank page. A prerendered page runs its scripts before the visitor sees it, so anything a page reads from the visitor's choices, such as a saved theme, must be read again on `pagereveal`. Playwright cannot test a real prerender, because Chrome turns prerendering off for a page DevTools is attached to.
+
 Write components so they can prerender:
 
 - Render the same output from the same props. Do not read `window`, `document`, `localStorage` or the current time while rendering. Use `useEffect` for anything that needs the browser.
@@ -34,7 +36,7 @@ A component that needs JavaScript in the browser, such as icons visitors can dra
 
 `vite.config.js` makes each `island.js` its own entry. `scripts/build.mjs` looks for `data-island` in each rendered page and adds a small module script that imports the island and starts it on every marked element, so only the pages that render the component load it. It keeps the chunks islands import, including those they load later with `import()`, and deletes every other JS file; the build fails if a kept file still names a deleted one. `npm run dev` starts islands the same way, from `src/App.jsx`. `tests/a11y/data.spec.js` checks that each page has one script per island it renders and no other.
 
-The one script outside islands restores a brand's extra theme: when the brand's `theme.css` has a `[data-theme]` block, `vite.config.js` puts a small inline script first in `<head>`, which sets the theme saved in `localStorage` on `<html>` before the page draws. [The brands README](../brands/README.md#themes) explains themes.
+The one script outside islands restores a brand's extra theme: when the brand's `theme.css` has a `[data-theme]` block, `vite.config.js` puts a small inline script first in `<head>`, which sets the theme saved in `localStorage` on `<html>` before the page draws, and again on `pagereveal`. [The brands README](../brands/README.md#themes) explains themes.
 
 ## Adding a page
 
